@@ -5,7 +5,7 @@ Deck `1nibaX3I7w1RdAZ_BixK_WRsc4irRvVHx6Z6-hy8AKVo`; slides `mfd01_slide` … `m
 (indexes 17–26 at the two-alloy update; the template slides tpl_space/tpl_mfg were no longer in the deck then, removed by someone else).
 All 10 render-checked from PDF exports after the last fixes.
 Sources: `/home/claude/in-space-cooling-and-manufacturing` (work/integration @ 8ea460d, "6061-T6 + L80 factory baseline"), mainly `factory_tea/`.
-Builder: `build_mfd.py` (`python3 build_mfd.py N` writes `mfdNN_k.json`; 101–111 are fix batches; 108 = two-alloy update, 109 = its render-check fixes; 110 = plain-language pass, 111 = its render-check fixes).
+Builder: `build_mfd.py` (`python3 build_mfd.py N` writes `mfdNN_k.json`; 101–112 are fix batches; 108 = two-alloy update, 109 = its render-check fixes; 110 = plain-language pass, 111 = its render-check fixes, 112 = NOAK/FOAK restored).
 Re-derived numbers: `derive_mfd.py` → `derived_mfd.json`. It imports factory_tea read-only and writes nothing to the repo.
 Neither git repo was modified (`git status` is clean).
 
@@ -186,7 +186,7 @@ Headline changes (others unchanged):
 
 Term mapping used on mfd01–mfd10:
 - semis → bought tube and strip (8/10 headline, legend, text under chart; 1/10 card).
-- NOAK → at scale / mature production; FOAK → first of a kind; NRE → one-time engineering; SG&A → overhead.
+- NRE → one-time engineering; SG&A → overhead. (NOAK/FOAK were briefly replaced, then restored on Mallory's instruction "Don't remove NOAK, FOAK"; see below.)
 - TEA → app model / cost model (file names such as icebank_tea, space_tea kept in footnotes as source paths).
 - OCTG → oil-well pipe (1/10) then well pipe; HRC → steel coil / hot-rolled coil.
 - toll → contract (toll) extrusion on first use (4/10 note), then contract extrusion / extrusion fee.
@@ -198,3 +198,14 @@ Term mapping used on mfd01–mfd10:
 Kept on purpose: CNC, LME (a source name in the 9/10 source column, no room to spell out), NIST, ASME/OSHA/EPA, file and code names in footnotes (incl. FOAK_MODS/FOAK_NRE identifiers in the 8/10 footnote).
 Layout: no font was shrunk. Cards and tables that were already 9–9.5 pt before (7/10 and 9/10 tables, 10/10 cards, 8/10 text under the chart, chart labels) stay at those sizes. Words were trimmed where text overflowed: the 8/10 text under the chart ("well pipe adds 0.92×") and the 5/10 and 6/10 footnotes. 8/10 legend spacing was widened for "Bought tube and strip". NBSPs were added to stop bad breaks in the 5/10 footnote and card and in 10/10 card 3.
 Render check: all 10 pages (18–27) after batch 110; pages 22 and 25 again after the 111 fixes. Every table still fits above its footnote. A PDF scan of pages 18–27 finds none of the listed abbreviations except the code identifiers in the 8/10 footnote and the allowed "contract (toll)" first use.
+
+## NOAK/FOAK restored (Mallory: "Don't remove NOAK, FOAK"; PLAIN_LANGUAGE.md now says keep them)
+
+Batch 112 (`fix_k`) puts back every NOAK/FOAK that batch 110 replaced; the rest of the plain-language pass stays:
+- 1/10 card 3 title: "Price and plant basis (NOAK)".
+- 6/10 table header: "Laser (wells NOAK)".
+- 8/10 chart title: "NOAK factory cost in multiples of raw material"; footnote "FOAK is a stylized pilot line, not a learning-curve fit."
+- 9/10 table header: "Input (all NOAK)".
+- 10/10 card 2: "… NOAK index moves ±0.1; FOAK and space far more." (its other plain-language edits kept).
+Kept as normal English because it was worded that way before the pass: 8/10 card title "First of a kind (pilot line)" and "at scale" in the 8/10 text under the chart.
+Render-checked pages 18, 23, 25, 26, 27; no overflow. The PDF text of pages 18–27 has 8 NOAK/FOAK hits (the 6 restored spots, the 2 in 10/10 card 2 counted separately, plus the FOAK_MODS/FOAK_NRE code names).

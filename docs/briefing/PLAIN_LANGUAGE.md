@@ -5,8 +5,7 @@ Use fewer abbreviations and less jargon that isn't universally understood. Spell
 | Instead of | Write |
 |---|---|
 | semis | semi-finished product (bought tube and strip) |
-| NOAK | mature production (or "at scale") |
-| FOAK | first of a kind |
+| NOAK, FOAK | KEEP as is (Mallory, 28 Nov: don't remove NOAK or FOAK) |
 | OCTG | standard oil-well pipe (OCTG) once, then "well pipe" |
 | SG&A | overhead |
 | TEA (as a noun) | cost model, or techno-economic analysis on first use; "Own TEA (x)" in a footnote → "Own analysis (x)" |
@@ -32,7 +31,6 @@ Use fewer abbreviations and less jargon that isn't universally understood. Spell
 | ex-drilling | excluding drilling |
 | toll extrusion | contract (toll) extrusion on first use, then "contract extrusion" |
 | ND | North Dakota |
-| Case B NOAK | case B, mature production |
 | incl. / vs / ~ / → | fine to keep |
 | Kutateladze/Wallis | flooding correlations (Kutateladze, Wallis) |
 | P90 | 90th-percentile |

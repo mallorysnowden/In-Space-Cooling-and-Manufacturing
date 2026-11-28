@@ -19,12 +19,16 @@ in `build_isd.py` from the repo files named below; nothing is typed in by hand e
   impacts 0.96→0.84, solar 0.95→0.80, optics 0.86→1.16, heat-pipe size 0.91→1.04). Best alternative: loop heat pipes at 100 kW, pumped loop
   at 500 kW and 1 MW. 1 MW results unchanged. Headlines of 7/10 and 8/10 still hold.
 - **TEA (9/10) high / low spin:** NPV +$41.6M / −$53.9M; IRR 15% / −3%; chance NPV > 0 57% / 27%; peak cash $117.9M / $184.6M; first sales
-  2032 ($580/kg) / 2037 ($260/kg); 2041 revenue $392.2M / $327.9M; at-scale cost by 2035 / 2039. NPV = 0 at an 18.1% price discount, 54 MW
+  2032 ($580/kg) / 2037 ($260/kg); 2041 revenue $392.2M / $327.9M; NOAK reached 2035 / 2039. NPV = 0 at an 18.1% price discount, 54 MW
   deployed in 2030, or $1,150/kg launch in 2030. Swings: discount +$178M to −$148M; pumped-loop pump-power cost −$30M to +$285M. Vehicle mix
   25% 1 MW / 45% 500 kW. Headline: "High spin earns +$42M NPV with 57% odds; low spin waits until 2037 and loses $54M".
+- **NOAK/FOAK restored (Mallory: "Don't remove NOAK, FOAK"):** 1/10 Metric "(NOAK hardware + kg × launch $/kg)"; 2/10 shared band
+  "NOAK factory costs"; 9/10 results row "NOAK reached" (2035 / 2039) and footnote "factory_tea v1 FOAK $1,640/tube"; 10/10 kill labels
+  "1 MW NOAK cost ÷ incumbent price ≤ 0.85" and "NOAK product cost ÷ pumped loop ≤ 0.70". Pages 5, 6, 13, 14 render-checked.
+  Pre-restore builder: `build_isd_v3_prenoak.py`.
 - **Kill metrics (10/10) high / low:** 0.82 pass / 0.96 fail; 0.62 / 0.64 pass; 0.29 pass; 2041 revenue ÷ $1B 0.39 / 0.33 fail; chance
   NPV > 0 57% pass / 27% fail. Row-1 note (cost ÷ cost 0.86 / 1.01) unchanged.
-- **Plain language** per PLAIN_LANGUAGE.md: NOAK → "mature production" / "at scale"; LHP → loop heat pipe(s); MMOD → micrometeoroid / impacts;
+- **Plain language** per PLAIN_LANGUAGE.md: NOAK and FOAK are KEPT (Mallory, 28 Nov; restored after a first pass had replaced them); LHP → loop heat pipe(s); MMOD → micrometeoroid / impacts;
   SSO → dawn-dusk sun-synchronous orbit; HX → heat exchanger; P(NPV > 0) → "Chance NPV > 0"; TEA → "Business case"; IT coolant → server
   coolant; QA → quality checks; sat. → "boils at"; MMOD margin → "Impact margin" (defined in the 3/10 footnote); Psat → vapor pressure;
   "Spin-averaged" → "Rotating". All body text ≥ 10 pt (the 10/10 note and ladder went from 9 to 10 pt); footnotes 9 pt.

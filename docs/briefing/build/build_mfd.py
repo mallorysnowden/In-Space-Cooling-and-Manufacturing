@@ -193,7 +193,7 @@ def slide1():
          "Raw = US metal price + factory NH₃. Cost adds bought tube and strip, stations, labor, energy, consumables, scrap, overhead.", size=10)
     tcard(s, f"{sid}_c2", 36 + w + gap, y0, w, hh, "Price = cost × 1.25; left out",
          "Overhead, margin (+25%), freight, install, field joints, field charge: each app model adds its own (deep dive 10/10).", size=10)
-    tcard(s, f"{sid}_c3", 36 + 2 * (w + gap), y0, w + 2, hh, "Price and plant basis (at scale)",
+    tcard(s, f"{sid}_c3", 36 + 2 * (w + gap), y0, w + 2, hh, "Price and plant basis (NOAK)",
          "Al $5.3/kg, steel coil $1.52/kg, oil-well pipe $3.03/kg; 6,000 h/yr at 75% uptime; $48/h; capital 10% over 12 yr.", size=10)
     s.text(f"{sid}_note", 36, 271, 648, 16,
            [("Units/yr = base plan: 3 ice-bank sites, 50 wells, permafrost platform, glacier program, 50k space tubes (~2035). "
@@ -427,7 +427,7 @@ def slide6():
         "Sci. Rep. 2023 (orbital friction stir, steel pipe); Materials 2021 (friction stir, 6061-T6); TWI 2005 (laser-hybrid girth welds); "
         "AWS Welding Journal Apr 2025 (in-space laser). Times and costs: assumptions anchored to geowell_tea (25 min/joint). TIG = tungsten inert gas.")
     cols = [112, 96, 104, 106]
-    cells = [["Orbital process", "TIG (wells now)", "Friction stir (glacier)", "Laser (wells at scale)"],
+    cells = [["Orbital process", "TIG (wells now)", "Friction stir (glacier)", "Laser (wells NOAK)"],
              ["6061 joint", "55–60% of tube", "70–80% of tube", "60–65% of tube"],
              ["Carbon steel", "~100%, multi-pass", "Not field-ready", "~100%, one pass"],
              ["Joint gap", "~1 mm OK", "Flush + mandrel", "Tight: <0.2 mm"],
@@ -480,8 +480,8 @@ def slide8():
         "Bought tube and strip set the index; 2.5× is conservative for pooled aluminum lines",
         "factory_tea/outputs/index_summary.csv, index_breakdown.csv, pooling.csv, results.json; src/factory_tea/factory.py "
         "(FOAK_MODS, FOAK_NRE, job-shop rule). Base volumes, job shops allowed; pooled permafrost split re-derived with "
-        "factory_tea.factory.scenario. First of a kind is a stylized pilot line, not a learning-curve fit.")
-    label(s, f"{sid}_ct", 36, 104, 410, 18, "Mature-production factory cost, in multiples of raw material", size=11, bold=True)
+        "factory_tea.factory.scenario. FOAK is a stylized pilot line, not a learning-curve fit.")
+    label(s, f"{sid}_ct", 36, 104, 410, 18, "NOAK factory cost in multiples of raw material", size=11, bold=True)
     leg = [("DARK2", "Raw metal = 1.0"), ("ACCENT1", "Bought tube and strip"), ("#9AA5B1", "Factory: stations, labor, scrap, overhead")]
     lx = [36, 130, 248]
     for i, (c, txt) in enumerate(leg):
@@ -525,7 +525,7 @@ def slide9():
         "$/unit swings re-derived with factory_tea.factory.evaluate at the same low/high values. S&P Global (Midwest premium), "
         "CRU (2025), GMK Center (well pipe), BLS (labor). The +$0.30/kg 6061 extrusion premium (slower press speed) is fixed, not swept.")
     cols = [110, 72, 92, 128]
-    cells = [["Input (at scale)", "Base", "Low / high", "Source"],
+    cells = [["Input (all NOAK)", "Base", "Low / high", "Source"],
              ["Aluminum price", "$5.3/kg", "$2.85 / $6.36", "LME + Midwest premium"],
              ["Extrusion fee", "$0.93/lb", "$0.65 / $1.20", "CRU (2025)"],
              ["Fin-strip adder", "$1.10/lb", "$0.70 / $1.60", "Assumption"],
@@ -582,7 +582,7 @@ def slide10():
           "Walls (ASME piping code, well collapse), NH₃/CO₂ vapor pressure (within 1.5% of NIST; liquid density ~15% low), metal and extrusion prices.", size=9.5,
           fill="ACCENT4")
     tcard(s, f"{sid}_c2", 36 + w + gap, y0, w, hh, "Soft: no vendor quotes",
-          "Station costs, cycles, yields, job shops, one-time engineering, fin-strip adder, $0.9M/yr crews. Index at scale moves ±0.1; first of a kind, space far more.",
+          "Station costs, cycles, yields, job shops, one-time engineering, fin-strip adder, $0.9M/yr crews. NOAK index moves ±0.1; FOAK and space far more.",
           size=9.5)
     tcard(s, f"{sid}_c3", 36 + 2 * (w + gap), y0, w + 2, hh, "Would change the answer",
           "Ice shear (not modeled); an OSHA/EPA ruling on ice-bank NH₃; job shops refusing 12 m NH₃-clean parts; Al wells via gas annulus.",
@@ -691,7 +691,15 @@ def fix_j():
             + redo_objects(slide5, ["mfd05_c1"]) + redo_objects(slide10, ["mfd10_c3"]))
 
 
-SLIDES = {111: fix_j, 110: fix_i, 109: fix_h, 108: fix_g, 107: fix_f, 106: fix_e, 105: fix_d, 104: fix_c, 7: slide7, 8: slide8, 9: slide9, 10: slide10, 103: fix_b, 1: slide1, 101: fix1, 2: slide2, 3: slide3, 102: fix_a, 4: slide4, 5: slide5, 6: slide6}
+def fix_k():
+    """Mallory: keep NOAK and FOAK. Restores them where fix_i replaced them (1/10 c3, 6/10 header, 8/10 chart title and
+    footnote, 9/10 header, 10/10 c2). '8/10 First of a kind (pilot line)' was original wording and stays."""
+    return (redo_objects(slide1, ["mfd01_c3"]) + redo_cells(slide6, "mfd06_tab", {(0, 3)})
+            + redo_objects(slide8, ["mfd08_ct"]) + replace_text("mfd08_foot", foot_of(slide8, 8))
+            + redo_cells(slide9, "mfd09_tab", {(0, 0)}) + redo_objects(slide10, ["mfd10_c2"]))
+
+
+SLIDES = {112: fix_k, 111: fix_j, 110: fix_i, 109: fix_h, 108: fix_g, 107: fix_f, 106: fix_e, 105: fix_d, 104: fix_c, 7: slide7, 8: slide8, 9: slide9, 10: slide10, 103: fix_b, 1: slide1, 101: fix1, 2: slide2, 3: slide3, 102: fix_a, 4: slide4, 5: slide5, 6: slide6}
 
 if __name__ == "__main__":
     for n in map(int, sys.argv[1:]):

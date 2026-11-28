@@ -364,7 +364,7 @@ def s1():
     v = PARAMS
     body = [("Boundary: ", "server-coolant loop to space: panels, heat transport, pumps or heat pipes, ammonia, heat exchanger, "
              "solar for pump power, spin hardware, despun optics and launch. "),
-            ("Metric: ", f"installed $/kW = (mature-production hardware + kg × launch $/kg) ÷ design kW at ${v['launch.usd_per_kg'].base:,.0f}/kg, "
+            ("Metric: ", f"installed $/kW = (NOAK hardware + kg × launch $/kg) ÷ design kW at ${v['launch.usd_per_kg'].base:,.0f}/kg, "
              f"{v['life.years'].base:g}-year life, 90th-percentile micrometeoroid margin; every option re-optimized; spun tube ÷ the cheaper alternative.")]
     s.text(f"{sid}_scope", 36, 296, 648, 60, lead_items(body, sep=""), size=10, fill="ACCENT6", valign="MIDDLE")
     return R + s.reqs
@@ -399,7 +399,7 @@ def s2():
     s.text(f"{sid}_shared", 36, 306, 648, 46, [("Same for all three: ", {"bold": True}),
            (NB(f"tube-and-fin panels radiating from both faces, AZ-93 white paint (ε {v['env.eps'].base:.2f}, α {v['env.alpha'].base:.2f}), 6061 fins, "
                f"server coolant {v['it.t_return_c'].base:g}/{v['it.t_return_c'].base - v['it.dt_glide'].base:g} °C via a {v['it.dt_hx'].base:g} K heat exchanger, "
-               "mature-production costs, 90th-percentile micrometeoroid margin. Two-phase evaporators sit at the 60 °C supply temperature."), {})],
+               "NOAK factory costs, 90th-percentile micrometeoroid margin. Two-phase evaporators sit at the 60 °C supply temperature."), {})],
            size=10, fill="ACCENT6", valign="MIDDLE")
     return R + s.reqs
 
@@ -739,7 +739,7 @@ def s9():
         title,
         "inputs/space_radiators.toml, inputs/space_radiators_lowspin.toml, inputs/conventions.toml; tea/space_radiators.py; results/space_radiators{,_lowspin}/summary.md. "
         "Capture ramp 5/15/30/40% of spin-compatible kW. ABI Research (1.54 GW in orbit by 2035); BIS Research (67% annual revenue growth); "
-        "factory_tea v1 first-of-a-kind $1,640/tube.")
+        "factory_tea v1 FOAK $1,640/tube.")
     def tv(sec, name):
         return TOML[sec][name]
     odc1, gr = tv("odc", "mw_first_year"), tv("odc", "growth")
@@ -774,7 +774,7 @@ def s9():
              ["Peak cash need", hn["Peak cash need"], ln["Peak cash need"]],
              ["First sales", f"{yr0 + fy_h} (${round(lp(fy_h), -1):,.0f}/kg)", f"{yr0 + fy_l} (${round(lp(fy_l), -1):,.0f}/kg)"],
              ["Revenue, 2041", hn["Revenue in final year"], ln["Revenue in final year"]],
-             ["At-scale cost by", str(yr0 + int(hn["NOAK reached in year"])), str(yr0 + int(ln["NOAK reached in year"]))]]
+             ["NOAK reached", str(yr0 + int(hn["NOAK reached in year"])), str(yr0 + int(ln["NOAK reached in year"]))]]
     mtable(s, f"{sid}_out", 414, 108, [104, 82, 84], right[0], right[1:], col_fill={1: "ACCENT4"})
     brk = {q: a for q, a, b in HI["brk"]}
     sens = {k: (lo, alo, hi, ahi) for k, lo, alo, hi, ahi in HI["sens"]}
@@ -802,8 +802,8 @@ def s10():
         "Tube cost and fin physics are well grounded; flooding under spin has never been measured",
         "results/space_radiators{,_lowspin}/summary.md (kill metrics); space_tea/MODEL_LIMITATIONS.md; space_tea/RESULTS.md §5–6 and "
         "trade_results.json (slide26_checks); space_tea/src/space_tea/envelope.py (tilted-rig g = sin(tilt)); docs/deck_review.md; inputs/space_radiators.toml.")
-    lab = {"MW class: our installed cost at NOAK / best non-spun alternative": "1 MW cost at scale ÷ incumbent price ≤ 0.85",
-           "MW class: NOAK product cost / pumped-loop cost": "Product cost at scale ÷ pumped loop ≤ 0.70",
+    lab = {"MW class: our installed cost at NOAK / best non-spun alternative": "1 MW NOAK cost ÷ incumbent price ≤ 0.85",
+           "MW class: NOAK product cost / pumped-loop cost": "NOAK product cost ÷ pumped loop ≤ 0.70",
            "Spin-compatible share of orbital compute (kW-weighted)": "Share of compute that can spin ≥ 0.25",
            "Probability NPV > 0": "Chance NPV > 0 ≥ 50%",
            "Revenue at full scale vs big-enough line": "2041 revenue ÷ $1B line ≥ 1"}
