@@ -1,15 +1,33 @@
 # Deck review: "Project Siphon - Backup for In-Space & Manufacturing"
 
-Status as of 28 Nov 2026. Four slides were added to the Google Slides deck; the existing slides were not changed.
+Status as of 28 Nov 2026. Five slides were added to the Google Slides deck; the existing slides were not changed.
 
 | New slide | Placed after | Kicker | Numbers from |
 |---|---|---|---|
-| 27 | 26 (BONUS · IN-SPACE THERMAL MANAGEMENT) | BONUS · IN-SPACE RADIATOR TRADE | `space_tea/outputs/trade_summary.csv`, `launch_sweep.csv`, `scenarios.csv` |
-| 28 | 27 | BONUS · IN-SPACE DESIGN, TEA & VALIDATION | `space_tea/outputs/trade_summary.csv`, `results/space_radiators/summary.md` |
+| 27 | 26 (BONUS · IN-SPACE THERMAL MANAGEMENT) | BONUS · IN-SPACE RADIATOR TRADE | `space_tea/outputs/trade_summary.csv`, `two_designs.csv`, `launch_sweep.csv`, `scenarios.csv` |
+| 28 | 27 | BONUS · IN-SPACE DESIGN, TEA & VALIDATION | `space_tea/outputs/two_designs.csv`, `results/space_radiators{,_lowspin}/summary.md` |
 | 34 | 33 (APPENDIX · MANUFACTURING & SCALE-UP) | APPENDIX · MANUFACTURING TRADES | `factory_tea/outputs/trade*_*.csv` |
 | 35 | 34 | APPENDIX · MANUFACTURING COST | `factory_tea/outputs/index_summary.csv`, `pooling.csv`, `trade3_extrusion_*.csv` |
+| 36 | 35 | APPENDIX · TWO-LINE FACTORY | `factory_tea/outputs/scenario_headlines.csv`, `scenario_lines.csv` |
 
 Slide numbers above are after insertion. The original slides 26 and 31 are now 26 and 33.
+
+### Decisions taken (28 Nov)
+
+- **100 kW anchor:** described as "consistent with early demo orbital data centers such as Suncatcher", not as Suncatcher's published size.
+- **Spin design:** slides 27–28 show both a high-spin (4.9 rpm, 0.35 g at the evaporator) and a low-spin (2.1 rpm, ≤ 0.1 g) design to bound the problem. Low spin costs within ~1–4% of high spin in hardware but is ~20% heavier, so it loses at higher launch prices: 1.01–1.09× the best alternative at $500/kg vs 0.86–0.98× for high spin. Its business TEA is NPV −$54.1M, P(NPV > 0) 31% (high spin +$64.5M, 60%).
+- **Two manufacturing lines:** slide 36 compares one all-aluminum (6063-T6) line with two lines, aluminum (6061-T6 for 80 mm product, 6063-T6 for space) plus L80 steel for wells, each carried into its application TEA:
+
+| Application | One Al line | Two lines | Today's TEA (2.5×) |
+|---|---|---|---|
+| Cold storage, $/MWh | 163 | 159 | 170 |
+| Wells (Case B NOAK), $/MWh | infeasible welded; threaded 11 mm Al 129 | 110 | 107 |
+| Permafrost (case A), $/unit | 10.7k | 10.8k | 11.0k |
+| Glacier, $/1 km unit (ex-drilling) | 72.8k | 60.5k | 81.6k |
+| In-space, $/kW at $500/kg | 4,157 | 4,159 | 4,154 |
+
+Factory capex is ~$38M either way; fixed cost is $8.1M/yr for two lines vs $7.2M for one. The key assumption is ~$0.9M/yr of crew per line. Buy plain-end L80 OCTG, and the finishing too, until ~200 wells/yr.
+- The deck's $9.7k permafrost figure (heated-slab case B) was not reproduced; slide 36 uses permafrost_tea case A.
 
 ## Suggested corrections to existing slides (not applied; Mallory to decide)
 
@@ -44,11 +62,10 @@ Slide numbers above are after insertion. The original slides 26 and 31 are now 2
 
 ## Open questions for Mallory
 
-1. Is 100 kW the right Suncatcher anchor? Google publicly says only "a data center rack" per satellite.
-2. Should the deck show the 4.9 rpm / 0.35 g design (cheapest) or a low-spin version closer to slide 26 (2.2 rpm, about 1.3 kg/kW heavier, parity with a pumped loop only at $500/kg)?
-3. Should slides 26 and 31 be corrected as above, or should the new slides stand alone?
-4. Accept steel wells, or explore a gas-filled annulus to keep an all-aluminum platform?
-5. Should the moonshot TEAs switch to a cost-level index with explicit margin, and should permafrost_tea's margin stacking be removed?
-6. Glacier field-weld logistics (~22 orbital friction-stir stations over 10 seasons): should CO₂ replace ammonia for the Antarctic permit?
-7. Get a PSM/RMP determination on whether independent sealed ice-bank units count as one process?
-8. Suncatcher-type clusters (tight formation, optical crosslinks) fit spinning worst, and Suncatcher is Alphabet's own program. How should this be framed for Google X?
+1. Should slides 26 and 31 be corrected as above, or should the new slides stand alone?
+2. Should the moonshot TEAs switch to a cost-level index with explicit margin, and should permafrost_tea's margin stacking be removed?
+3. Glacier field-weld logistics (~22 orbital friction-stir stations over 10 seasons): should CO₂ replace ammonia for the Antarctic permit?
+4. Get a PSM/RMP determination on whether independent sealed ice-bank units count as one process?
+5. Suncatcher-type clusters (tight formation, optical crosslinks) fit spinning worst, and Suncatcher is Alphabet's own program. How should this be framed for Google X?
+
+Resolved 28 Nov: the 100 kW anchor wording, which spin design to show (both), and aluminum vs steel for wells (steel, on its own line).
