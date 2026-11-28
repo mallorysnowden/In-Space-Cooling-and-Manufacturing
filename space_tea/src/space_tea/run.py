@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from .architectures import ARCH_NAMES, ARCHS
-from .cases import CASES, LAUNCH_MARKS, LAUNCH_SWEEP, PARAMS, base_values
+from .cases import CASES, LAUNCH_MARKS, LAUNCH_SWEEP, PARAMS, STARMIND_AI1, base_values
 from . import envelope
 
 OUT = Path(__file__).resolve().parents[2] / "outputs"
@@ -50,7 +50,7 @@ def calibrate_starmind(v) -> dict:
     """IT-coolant return temperature at which the pumped loop needs exactly 110 m2 (Starmind AI1 early spec)."""
     out = {}
     for label, q in (("150 kW peak", 150.0), ("120 kW average", 120.0)):
-        case = replace(CASES["starmind"], q_design_kw=q)
+        case = replace(STARMIND_AI1, q_design_kw=q)
         lo, hi = 40.0, 130.0
         for _ in range(30):
             mid = (lo + hi) / 2
@@ -119,9 +119,9 @@ def tornado(v) -> list[dict]:
 
 
 def spin_rate_trade(v) -> list[dict]:
-    """How much the spin rate (rim acceleration cap) and hub radius cost in mass and $/kW (1 MW and 250 kW cases)."""
+    """How much the spin rate (rim acceleration cap) and hub radius cost in mass and $/kW (1 MW and 500 kW cases)."""
     rows = []
-    for ck in ("starmind", "stampede"):
+    for ck in ("mid500", "stampede"):
         best_alt = min(ARCHS["pumped_loop"](CASES[ck], v)["usd_per_kw"], ARCHS["lhp"](CASES[ck], v)["usd_per_kw"])
         for hub in (2.0, 5.0, 10.0):
             for cap in (0.1, 0.2, 0.5, 1.0):
@@ -145,7 +145,7 @@ DESIGNS = {
     "low_spin": {"label": "Low spin (slide-26 regime)", "ts.hub_radius_m": 5.0, "ts.a_rim_max_g": 0.1},
 }
 DESIGN_LAUNCH = (100, 200, 500, 3600)   # $/kg: Starship target, Suncatcher threshold, base, Falcon 9 (TechCrunch)
-TEA_CLASS = {"stampede": "mw", "starmind": "mid", "suncatcher": "rack"}
+TEA_CLASS = {"stampede": "mw", "mid500": "mid", "suncatcher": "rack"}
 
 
 def _design_overrides(name: str) -> dict:
@@ -228,7 +228,7 @@ def run_two_designs(v) -> list[dict]:
 
 def product_spec(res: dict, v) -> dict:
     d = res["stampede"]["spun_ts"]
-    s = res["starmind"]["spun_ts"]
+    s = res["mid500"]["spun_ts"]
     return {
         "version": "1.0",
         "updated": "from space_tea run",
@@ -247,7 +247,7 @@ def product_spec(res: dict, v) -> dict:
                    "tube_kg_per_mw": round(d["tube_kg"] / (CASES["stampede"].q_design_kw / 1e3)),
                    "panel_m2_planform_per_mw": round(d["area_m2"] / (CASES["stampede"].q_design_kw / 1e3)),
                    "tubes_per_case": {ck: res[ck]["spun_ts"]["n_tubes"] for ck in CASES},
-                   "starmind_check": {"n_tubes": s["n_tubes"], "kw_per_tube": round(s["kw_per_tube"], 3)}},
+                   "mid500_check": {"n_tubes": s["n_tubes"], "kw_per_tube": round(s["kw_per_tube"], 3)}},
         "joints": {"factory": ["end-cap closure", "fill-tube pinch-off + seal weld", "tube-to-fin laser seam weld"], "on_orbit": "none",
                    "evaporator_interface": "outboard 1.0 m evaporator section clamped into the rim IT-coolant manifold"},
         "flight_qa": ["proof 1.5 x MDP", "He mass-spec leak per tube", "weld CT", "NCG / thermal test", "serialization", "lot qual"],

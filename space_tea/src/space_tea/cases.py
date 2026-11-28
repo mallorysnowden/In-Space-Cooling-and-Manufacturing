@@ -38,24 +38,34 @@ class Case:
 
 CASES = {
     "suncatcher": Case(
-        "suncatcher", "Google Suncatcher", 100.0, 100.0, 650.0, 3.0, 4, 1_500.0, "New Glenn (first full-size mission, early 2029)",
+        "suncatcher", "100 kW (early demo, Suncatcher-class)", 100.0, 100.0, 650.0, 3.0, 4, 1_500.0, "New Glenn (first full-size mission, early 2029)",
         "Suncatcher-class 100 kW, consistent with early demo orbital data centers such as Suncatcher (Google: 'a data center rack' per satellite). ~81-satellite clusters flying "
         "within ~1 km, free-space optical links, dawn-dusk SSO ~650 km.",
         "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/ ; "
         "https://www.dawnliphardt.com/project-suncatcher-google-tests-its-tpus-in-space/ (New Glenn, Q1 2029)"),
-    "starmind": Case(
-        "starmind", "SpaceX Starmind AI1", 250.0, 175.0, 600.0, 8.0, 4, 250.0 / 75.0 * 1000, "Starship",
-        "175 kW average / 250 kW peak, 75 kW/ton, 30 m tall, 75 m wingspan, solar 210 kW at 250 W/m2 (Aug 2026 spec). "
-        "Earlier spec (120/150 kW, 70 kW/ton): 110 m2 of liquid radiators, redundant pumped loops, MMOD shielding, ~600 km SSO.",
+    "mid500": Case(
+        "mid500", "500 kW (next-generation satellite)", 500.0, 350.0, 600.0, 11.0, 4, 500.0 / 75.0 * 1000, "Starship",
+        "Generic 500 kW orbital data center satellite: the step after SpaceX Starmind AI1 (announced 120 kW avg / 150 kW peak in "
+        "Jul 2026, raised to 175 kW avg / 250 kW peak in Aug 2026; analysts expect 350-400 kW peak for the next generation) and "
+        "below Cowboy Space's 1 MW upper stage. Assumed like Starmind: ~600 km dawn-dusk SSO, 75 kW/ton, four optical "
+        "crosslink terminals, average/peak 0.7, Starship launch.",
         "https://www.notateslaapp.com/news/4537/spacex-partners-with-nvidia-for-starmind-ai-satellites ; "
-        "https://www.notebookcheck.net/SpaceX-details-AI1-satellite-specs-and-cooling-for-Starmind-data-center-in-space.1340218.0.html"),
+        "https://www.notebookcheck.net/SpaceX-lists-AI1-satellite-cooling-specs-for-Starmind-data-center-in-space.1340218.0.html ; "
+        "https://wccftech.com/elon-musk-spacexs-next-gen-space-ai-satellites-could-boost-peak-compute-to-400kw-says-analyst-with-10000-nvidia-gpu-racks-expected-for-2028-compute-capacity/"),
     "stampede": Case(
-        "stampede", "Cowboy Space Stampede", 1000.0, 1000.0, 600.0, 15.0, 2, 22_500.0, "Big Iron upper stage (is the data center)",
+        "stampede", "1 MW (upper-stage class, Stampede-like)", 1000.0, 1000.0, 600.0, 15.0, 2, 22_500.0, "Big Iron upper stage (is the data center)",
         "~1 MW per upper stage, 20-25 t, 132 m x 73 m footprint in dawn-dusk orbit, five Vera Rubin racks, 'active thermal "
         "management'. Optical downlinks; the filing says Stampede does not use inter-satellite links.",
         "https://tech-insider.org/?p=45494 ; https://universemagazine.com/en/cowboys-chipped-in-for-a-rocket-to-launch-ai-into-orbit/ ; "
         "https://satellitetoday.com/technology/2026/05/15/cowboy-space-files-for-20000-satellite-constellation-for-data-center-services/"),
 }
+
+# SpaceX Starmind AI1 as published, kept only to calibrate the IT-coolant temperature against its 110 m2 radiator.
+STARMIND_AI1 = Case(
+    "starmind_ai1", "SpaceX Starmind AI1", 250.0, 175.0, 600.0, 8.0, 4, 250.0 / 75.0 * 1000, "Starship",
+    "175 kW average / 250 kW peak, 75 kW/ton (Aug 2026 spec). Earlier spec (120/150 kW, 70 kW/ton): 110 m2 of liquid "
+    "radiators, redundant pumped loops, ~600 km SSO.",
+    "https://www.notateslaapp.com/news/4537/spacex-partners-with-nvidia-for-starmind-ai-satellites")
 
 A = "Assumption"
 PARAMS: dict[str, P] = {

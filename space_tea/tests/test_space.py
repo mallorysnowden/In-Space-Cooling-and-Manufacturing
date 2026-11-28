@@ -90,8 +90,8 @@ def test_spun_ts_respects_flooding_and_bond_limits():
 
 
 def test_lhp_capillary_budget():
-    r = lhp(CASES["starmind"], V)
-    assert r["independent_units"] >= math.ceil(250 / V["lhp.q_max_kw"])
+    r = lhp(CASES["mid500"], V)
+    assert r["independent_units"] >= math.ceil(500 / V["lhp.q_max_kw"])
     assert r["cap_head_kpa"] == pytest.approx(2 * spin.props(r["t_sat_c"])["sigma"] / 1.2e-6 / 1e3, rel=1e-6)
 
 

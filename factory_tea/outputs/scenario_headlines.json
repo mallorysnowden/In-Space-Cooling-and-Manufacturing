@@ -473,45 +473,45 @@
    "delta_tube_usd": 0.0,
    "high_spin": {
     "our_scope_usd_kw_1mw": 636.0,
-    "Suncatcher 100 kW": 6426.0,
-    "Starmind 250 kW": 4983.0,
-    "Stampede 1 MW": 4154.0
+    "100 kW": 6426.0,
+    "500 kW": 4495.0,
+    "1 MW": 4154.0
    },
    "low_spin": {
     "our_scope_usd_kw_1mw": 661.0,
-    "Suncatcher 100 kW": 7182.0,
-    "Starmind 250 kW": 5709.0,
-    "Stampede 1 MW": 4858.0
+    "100 kW": 7182.0,
+    "500 kW": 5197.0,
+    "1 MW": 4858.0
    }
   },
   "B": {
    "delta_tube_usd": 3.773141132438809,
    "high_spin": {
     "our_scope_usd_kw_1mw": 639.3203641965462,
-    "Suncatcher 100 kW": 6429.3203641965465,
-    "Starmind 250 kW": 4986.3203641965465,
-    "Stampede 1 MW": 4157.3203641965465
+    "100 kW": 6429.3203641965465,
+    "500 kW": 4498.3203641965465,
+    "1 MW": 4157.3203641965465
    },
    "low_spin": {
     "our_scope_usd_kw_1mw": 664.2260356682352,
-    "Suncatcher 100 kW": 7185.226035668235,
-    "Starmind 250 kW": 5712.226035668235,
-    "Stampede 1 MW": 4861.226035668235
+    "100 kW": 7185.226035668235,
+    "500 kW": 5200.226035668235,
+    "1 MW": 4861.226035668235
    }
   },
   "C": {
    "delta_tube_usd": 6.021625782854471,
    "high_spin": {
     "our_scope_usd_kw_1mw": 641.2990306889119,
-    "Suncatcher 100 kW": 6431.299030688912,
-    "Starmind 250 kW": 4988.299030688912,
-    "Stampede 1 MW": 4159.299030688912
+    "100 kW": 6431.299030688912,
+    "500 kW": 4500.299030688912,
+    "1 MW": 4159.299030688912
    },
    "low_spin": {
     "our_scope_usd_kw_1mw": 666.1484900443405,
-    "Suncatcher 100 kW": 7187.14849004434,
-    "Starmind 250 kW": 5714.14849004434,
-    "Stampede 1 MW": 4863.14849004434
+    "100 kW": 7187.14849004434,
+    "500 kW": 5202.14849004434,
+    "1 MW": 4863.14849004434
    }
   }
  },
@@ -617,7 +617,7 @@
   },
   {
    "app": "space",
-   "metric": "Suncatcher 100 kW, installed (high spin)",
+   "metric": "100 kW, installed (high spin)",
    "unit": "$/kW",
    "A": 6426.0,
    "B": 6429.3203641965465,
@@ -628,18 +628,18 @@
   },
   {
    "app": "space",
-   "metric": "Starmind 250 kW, installed (high spin)",
+   "metric": "500 kW, installed (high spin)",
    "unit": "$/kW",
-   "A": 4983.0,
-   "B": 4986.3203641965465,
-   "C": 4988.299030688912,
-   "C_vs_A": 0.0010634217718066274,
-   "C_vs_B": 0.0003968189662608701,
-   "note": "low spin 5709 / 5712 / 5714"
+   "A": 4495.0,
+   "B": 4498.3203641965465,
+   "C": 4500.299030688912,
+   "C_vs_A": 0.0011788722333510027,
+   "C_vs_B": 0.0004398678466999151,
+   "note": "low spin 5197 / 5200 / 5202"
   },
   {
    "app": "space",
-   "metric": "Stampede 1 MW, installed (high spin)",
+   "metric": "1 MW, installed (high spin)",
    "unit": "$/kW",
    "A": 4154.0,
    "B": 4157.3203641965465,

@@ -2,8 +2,8 @@
 
 Built on the radiator trade in space_tea/ (per-kW product cost, mass and customer-side
 penalties for each architecture and vehicle class). Three vehicle classes follow the three
-reference cases: ~1 MW (Cowboy Space Stampede), ~250 kW (SpaceX Starmind AI1) and ~100 kW
-rack-class (Google Suncatcher).
+reference cases: 1 MW (upper-stage class, e.g. Cowboy Space Stampede), 500 kW (next-generation satellite, beyond SpaceX
+Starmind AI1's 250 kW peak) and 100 kW (early demo class, e.g. Google Suncatcher).
 
 Pricing is value-based, extending the moonshot convention (incumbent less a discount) to the
 whole installed thermal subsystem, because spinning moves cost onto the customer (despun
@@ -24,7 +24,7 @@ from .framework.uncertainty import breakeven
 
 COMPONENTS = ("hardware", "qa", "integration")
 CLASSES = ("mw", "mid", "rack")
-CLASS_NAMES = {"mw": "MW class (Stampede-like)", "mid": "250 kW class (Starmind-like)", "rack": "Rack class (Suncatcher-like)"}
+CLASS_NAMES = {"mw": "MW class (Stampede-like)", "mid": "500 kW class (next-generation satellite)", "rack": "Rack class (Suncatcher-like)"}
 FIRST_YEAR = 2027
 
 

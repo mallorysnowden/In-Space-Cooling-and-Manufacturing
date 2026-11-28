@@ -12,6 +12,24 @@ All numbers come from `PYTHONPATH=src python -m space_tea.run` at the committed 
 
 Each architecture is re-optimized for every case and launch price: tube pitch, fin thickness and, for the thermosiphon, tube diameter.
 
+
+> **Update 2026-11-28 (afternoon): the middle reference case is now a generic 500 kW satellite, not Starmind AI1 at 250 kW.**
+> The three loads are labelled by power: 100 kW (early demo, Suncatcher-class), 500 kW (next-generation satellite: the step after
+> Starmind AI1's 250 kW peak, with analysts expecting 350–400 kW next) and 1 MW (upper-stage class, Stampede-like). Starmind AI1 is kept
+> only for the radiator-temperature calibration. Tables below that still show "Starmind 250 kW" are superseded by `outputs/`:
+>
+> | Spun ÷ best alternative, high / low spin | 100 kW | 500 kW | 1 MW |
+> |---|---|---|---|
+> | $100/kg | 0.82 / 0.85 | 0.77 / 0.84 | 0.71 / 0.79 |
+> | $200/kg | 0.87 / 0.94 | 0.83 / 0.93 | 0.78 / 0.89 |
+> | $500/kg | 0.98 / 1.09 | 0.91 / 1.06 | 0.86 / 1.01 |
+> | $3,600/kg | 1.19 / 1.40 | 1.01 / 1.21 | 0.95 / 1.14 |
+>
+> 500 kW at $500/kg, high spin: pumped loop $4,921/kW, loop heat pipes $6,663/kW, spun thermosiphon $4,495/kW (6.77 kg/kW).
+> Business TEA (the mid class is now 500 kW, 45% of deployed kW): high spin NPV +$41.6M (was +$64.5M), P(NPV > 0) 57%, peak cash
+> $117.9M, first sales 2032, 2041 revenue $392M; low spin NPV −$53.9M, P 27%, peak cash $184.6M, first sales 2037, 2041 revenue $328M.
+> The NPV falls because a larger satellite's pumped loop costs less per kW ($1,297 vs $1,905/kW), so the saving per kW is smaller.
+
 ## 1. Headline: per case and architecture (base, $500/kg)
 
 | Case | Architecture | Radiator planform (m²) | Mean radiator temp (°C) | kg per kW | Hardware $/kW | Installed $/kW (incl. launch) | Pump power | Independent units |

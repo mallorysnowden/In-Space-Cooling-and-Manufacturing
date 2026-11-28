@@ -93,8 +93,8 @@ source = "Assumption: Cowboy Space plans 1 MW upper stages (20k-satellite filing
 
 [odc.share_mid_class]
 base = 0.45
-unit = "share of deployed kW in ~250 kW vehicles (Starmind-like); the rest is ~100 kW rack-class (Suncatcher-like)"
-source = "Assumption: SpaceX Starmind AI1 (175 kW avg / 250 kW peak)"
+unit = "share of deployed kW in ~500 kW vehicles (next-generation satellites); the rest is ~100 kW rack-class (Suncatcher-like)"
+source = "Assumption: next-generation satellites beyond SpaceX Starmind AI1 (175 kW avg / 250 kW peak; 350-400 kW expected next)"
 
 [spin.compat_mw]
 base = 0.60
@@ -166,11 +166,11 @@ unit = "$/kW, NOAK factory cost, MW class"
 source = "space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, rim HX, IT kit. Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube [Low spin (slide-26 regime): space_tea two_designs]"
 
 [trade.ours_cost_mid]
-base = 665
-low = 521
-high = 938
+base = 662
+low = 520
+high = 935
 unit = "$/kW"
-source = "space_tea (starmind, spun_ts) [Low spin (slide-26 regime): space_tea two_designs]"
+source = "space_tea (mid500, spun_ts) [Low spin (slide-26 regime): space_tea two_designs]"
 
 [trade.ours_cost_rack]
 base = 670
@@ -187,11 +187,11 @@ unit = "$/kW customer-side (spin control, despun optics, solar for the IT-to-rim
 source = "space_tea (stampede, spun_ts): spin_systems + solar_for_pumps [Low spin (slide-26 regime): space_tea two_designs]"
 
 [trade.ours_extra_mid]
-base = 875
-low = 400
-high = 2002
+base = 475
+low = 217
+high = 1087
 unit = "$/kW"
-source = "space_tea (starmind) [Low spin (slide-26 regime): space_tea two_designs]"
+source = "space_tea (mid500) [Low spin (slide-26 regime): space_tea two_designs]"
 
 [trade.ours_extra_rack]
 base = 2076
@@ -208,7 +208,7 @@ unit = "kg/kW"
 source = "space_tea trade_summary.csv; range from outputs/scenarios.csv [Low spin (slide-26 regime): space_tea two_designs]"
 
 [trade.ours_kg_mid]
-base = 8.34
+base = 8.12
 unit = "kg/kW"
 source = "space_tea [Low spin (slide-26 regime): space_tea two_designs]"
 
@@ -225,11 +225,11 @@ unit = "$/kW incumbent cost (pumped NH3 loop: panels, QA, lines, valves, pumps, 
 source = "space_tea (stampede, pumped_loop)"
 
 [trade.pl_cost_mid]
-base = 1_905
-low = 1_300
-high = 3_000
+base = 1297
+low = 885
+high = 2043
 unit = "$/kW"
-source = "space_tea (starmind, pumped_loop); pump packages are a fixed cost per loop"
+source = "space_tea (mid500, pumped_loop); pump packages are a fixed cost per loop"
 
 [trade.pl_cost_rack]
 base = 3_734
@@ -251,7 +251,7 @@ unit = "kg/kW"
 source = "space_tea"
 
 [trade.pl_kg_mid]
-base = 6.32
+base = 6.52
 unit = "kg/kW"
 source = "space_tea"
 
@@ -273,7 +273,7 @@ unit = "kg/kW"
 source = "space_tea"
 
 [trade.lhp_kg_mid]
-base = 6.05
+base = 6.17
 unit = "kg/kW"
 source = "space_tea"
 

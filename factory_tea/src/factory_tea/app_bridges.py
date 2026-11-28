@@ -218,12 +218,13 @@ def glacier(ix: dict) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------ space
-# space_tea (IN-SPACE worker, work/in-space @ d52cf5b, outputs/two_designs.csv), base $500/kg launch.
+# space_tea (outputs/two_designs.csv), base $500/kg launch. Loads: 100 kW (early demo, Suncatcher-class), 500 kW
+# (next-generation satellite), 1 MW (upper-stage class, Stampede-like).
 SPACE_A = {
     "high_spin": {"tubes_per_mw": 880, "our_scope_usd_kw_1mw": 636,
-                  "installed_usd_kw": {"Suncatcher 100 kW": 6426, "Starmind 250 kW": 4983, "Stampede 1 MW": 4154}},
+                  "installed_usd_kw": {"100 kW": 6426, "500 kW": 4495, "1 MW": 4154}},
     "low_spin": {"tubes_per_mw": 855, "our_scope_usd_kw_1mw": 661,
-                 "installed_usd_kw": {"Suncatcher 100 kW": 7182, "Starmind 250 kW": 5709, "Stampede 1 MW": 4858}},
+                 "installed_usd_kw": {"100 kW": 7182, "500 kW": 5197, "1 MW": 4858}},
 }
 
 
@@ -266,7 +267,7 @@ def table(ix, ib, gw, pf, gl, sp) -> list[dict]:
         "$/unit", "hardware + 83 FSW joints x $150 + $10/kg freight")
     add("glacier", "per km2 (60 units)", gl["A"]["usd_per_km2"], gl["B"]["usd_per_km2"], gl["C"]["usd_per_km2"], "$/km2")
     add("glacier", "Thwaites (~19,000 units)", gl["A"]["thwaites_usd"], gl["B"]["thwaites_usd"], gl["C"]["thwaites_usd"], "$")
-    for anchor in ("Suncatcher 100 kW", "Starmind 250 kW", "Stampede 1 MW"):
+    for anchor in ("100 kW", "500 kW", "1 MW"):
         add("space", f"{anchor}, installed (high spin)", sp["A"]["high_spin"][anchor], sp["B"]["high_spin"][anchor],
             sp["C"]["high_spin"][anchor], "$/kW",
             f"low spin {sp['A']['low_spin'][anchor]:.0f} / {sp['B']['low_spin'][anchor]:.0f} / {sp['C']['low_spin'][anchor]:.0f}")
@@ -326,7 +327,7 @@ def section(ix, ib, gw, pf, gl, sp, lines_base, lines_near) -> str:
                  f"2.50 / {B['glacier']['index_price']:.2f} / {C['glacier']['index_price']:.2f} | {lab} | "
                  f"{fmt(gl['A'][key])} | {fmt(gl['B'][key])} | {fmt(gl['C'][key])} | "
                  f"{_pct(gl['C'][key] / gl['A'][key] - 1)} | {_pct(gl['C'][key] / gl['B'][key] - 1)} |")
-    for anchor in ("Suncatcher 100 kW", "Starmind 250 kW", "Stampede 1 MW"):
+    for anchor in ("100 kW", "500 kW", "1 MW"):
         a, b, c = (sp[s_]["high_spin"][anchor] for s_ in ("A", "B", "C"))
         lo = [sp[s_]["low_spin"][anchor] for s_ in ("A", "B", "C")]
         L.append(f"| In-space | 6061-T6 1.25 mm (all) | Al (cleanroom cell) | tube ${sp['baseline_tube_usd']:.0f} / "
