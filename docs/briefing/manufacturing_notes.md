@@ -5,7 +5,7 @@ Deck `1nibaX3I7w1RdAZ_BixK_WRsc4irRvVHx6Z6-hy8AKVo`; slides `mfd01_slide` … `m
 (indexes 17–26 at the two-alloy update; the template slides tpl_space/tpl_mfg were no longer in the deck then, removed by someone else).
 All 10 render-checked from PDF exports after the last fixes.
 Sources: `/home/claude/in-space-cooling-and-manufacturing` (work/integration @ 8ea460d, "6061-T6 + L80 factory baseline"), mainly `factory_tea/`.
-Builder: `build_mfd.py` (`python3 build_mfd.py N` writes `mfdNN_k.json`; 101–109 are fix batches; 108 = two-alloy update, 109 = its render-check fixes).
+Builder: `build_mfd.py` (`python3 build_mfd.py N` writes `mfdNN_k.json`; 101–111 are fix batches; 108 = two-alloy update, 109 = its render-check fixes; 110 = plain-language pass, 111 = its render-check fixes).
 Re-derived numbers: `derive_mfd.py` → `derived_mfd.json`. It imports factory_tea read-only and writes nothing to the repo.
 Neither git repo was modified (`git status` is clean).
 
@@ -173,3 +173,28 @@ Request: two factory alloys, 6061-T6 for every aluminum product (now including i
 - **Decision:** the 6/10 glacier fusion wall stays at 5.3 mm (D2, still the model's value) even though trade6_field_joints.csv says 5.1 mm. I briefly set it to 5.1 during the render check, then restored 5.3.
 - **Decision:** the 5/10 wells fill stays at geowell's ~770 kg (D5 labeling), not trade-4's 402 kg.
 - **Not mine:** tpl_space and tpl_mfg were no longer in the deck at this update. My batches never delete slides.
+
+## Plain-language pass (PLAIN_LANGUAGE.md, 28 Nov; factory_tea @ 1ebbfe0)
+
+Request (coordinator, for Mallory): fewer abbreviations and less jargon on every slide body, table, chart label and footnote; company load names become power levels. The 1ebbfe0 bridge re-run changes only the 500 kW (ex-Starmind) row of scenario_headlines.csv; the 1 MW numbers ($4,154 / $4,159 per kW) are unchanged and no 500 kW figure appears on my slides.
+
+Headline changes (others unchanged):
+- 4/10: "Buy extruded tube: contract extrusion at $2.48/kg beats an $18M press below ~4,200 t/yr".
+- 6/10: "Field joining, not the factory, limits the glacier: 83 orbital friction-stir welds per unit".
+- 8/10: "Bought tube and strip set the index; 2.5× is conservative for pooled aluminum lines".
+- 10/10: "Factory numbers move each app's cost by single digits, except glacier (−26%)"; kicker "INTO THE APP COST MODELS, AND TRUST".
+
+Term mapping used on mfd01–mfd10:
+- semis → bought tube and strip (8/10 headline, legend, text under chart; 1/10 card).
+- NOAK → at scale / mature production; FOAK → first of a kind; NRE → one-time engineering; SG&A → overhead.
+- TEA → app model / cost model (file names such as icebank_tea, space_tea kept in footnotes as source paths).
+- OCTG → oil-well pipe (1/10) then well pipe; HRC → steel coil / hot-rolled coil.
+- toll → contract (toll) extrusion on first use (4/10 note), then contract extrusion / extrusion fee.
+- FSW → friction stir / friction-stir welds; HAZ → heat-affected zone; UTS → "% of tube" (joint strength as a share of tube strength); fit-up → joint gap.
+- Psat → vapor pressure; NCG → trapped gas (7/10); OEE → uptime; OD → diameter; QA → quality checks / flight checks; B31.3-style → ASME piping code; PSM/RMP → OSHA/EPA ammonia rules (1910.119, 40 CFR 68); ex-drilling → excludes drilling.
+- He, DI, IR, SS spelled out (helium, deionized, infrared, stainless). "TIG" kept (Mallory's term), spelled out once in the 6/10 footnote. "design P" → pressure. "capex" → cost / capital.
+- "Stampede 1 MW" → "1 MW" (10/10 footnote). No Suncatcher/Starmind/Stampede left on my slides.
+
+Kept on purpose: CNC, LME (a source name in the 9/10 source column, no room to spell out), NIST, ASME/OSHA/EPA, file and code names in footnotes (incl. FOAK_MODS/FOAK_NRE identifiers in the 8/10 footnote).
+Layout: no font was shrunk. Cards and tables that were already 9–9.5 pt before (7/10 and 9/10 tables, 10/10 cards, 8/10 text under the chart, chart labels) stay at those sizes. Words were trimmed where text overflowed: the 8/10 text under the chart ("well pipe adds 0.92×") and the 5/10 and 6/10 footnotes. 8/10 legend spacing was widened for "Bought tube and strip". NBSPs were added to stop bad breaks in the 5/10 footnote and card and in 10/10 card 3.
+Render check: all 10 pages (18–27) after batch 110; pages 22 and 25 again after the 111 fixes. Every table still fits above its footnote. A PDF scan of pages 18–27 finds none of the listed abbreviations except the code identifiers in the 8/10 footnote and the allowed "contract (toll)" first use.

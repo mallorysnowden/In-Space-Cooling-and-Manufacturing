@@ -32,3 +32,9 @@ Mallory chose two factory alloys: 6061-T6 for every aluminum product (in-space i
 - Base extrusion plan ~3,400 t/yr (was ~3,600).
 - Slide 36: one line and two lines differ only in wells; the glacier saving is 26% against today's TEA, not 17% against a 6063 line.
 - Briefing deep dive 3/10 is now a 6061-vs-L80 table (qualitative and quantitative reasons per application); the other screened alloys are a footnote.
+
+## Power-level loads and plain language (28 Nov, late afternoon)
+
+- The in-space middle case is now a generic **500 kW** next-generation satellite (was SpaceX Starmind AI1 at 250 kW). Tables and labels use 100 kW, 500 kW and 1 MW; company names appear only in footnotes and on the mapping table (briefing deep dive 1/10), which shows the announced programs each load stands for: Google Suncatcher (early demos), Starmind's growth from ~100 to 250 kW peak with 350–400 kW expected next, and Cowboy Space Stampede (~1 MW upper stage).
+- Re-run at work/integration 1ebbfe0: 500 kW spun ÷ best alternative is 0.77 / 0.91 / 1.01 (high spin at $100 / $500 / $3,600 per kg). Business case: high spin NPV +$41.6M (57% chance > 0, 2041 revenue $392M); low spin −$53.9M (27%, $328M). It is lower than before because a 500 kW satellite's pumped loop is cheaper per kW.
+- Plain-language pass on every slide in both decks, following `PLAIN_LANGUAGE.md` (e.g. semis → bought tube and strip; NOAK → at scale; OCTG → well pipe; MMOD → micrometeoroid; TEA → cost model).

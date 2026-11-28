@@ -14,8 +14,9 @@ Slide numbers above are after insertion. The original slides 26 and 31 are now 2
 
 ### Decisions taken (28 Nov)
 
+- **Reference loads (28 Nov):** 100 kW, 500 kW and 1 MW, labelled by power. 500 kW replaces Starmind AI1's 250 kW as the next-generation step; see the mapping table in the briefing deck (in-space deep dive 1/10).
 - **100 kW anchor:** described as "consistent with early demo orbital data centers such as Suncatcher", not as Suncatcher's published size.
-- **Spin design:** slides 27–28 show both a high-spin (4.9 rpm, 0.35 g at the evaporator) and a low-spin (2.1 rpm, ≤ 0.1 g) design to bound the problem. Low spin costs within ~1–4% of high spin in hardware but is ~20% heavier, so it loses at higher launch prices: 1.01–1.09× the best alternative at $500/kg vs 0.86–0.98× for high spin. Its business TEA is NPV −$54.1M, P(NPV > 0) 31% (high spin +$64.5M, 60%).
+- **Spin design:** slides 27–28 show both a high-spin (4.9 rpm, 0.35 g at the evaporator) and a low-spin (2.1 rpm, ≤ 0.1 g) design to bound the problem. Low spin costs within ~1–4% of high spin in hardware but is ~20% heavier, so it loses at higher launch prices: 1.01–1.09× the best alternative at $500/kg vs 0.86–0.98× for high spin. With the 500 kW middle case, its business case is NPV −$53.9M, 27% chance NPV > 0 (high spin +$41.6M, 57%).
 - **Factory alloys (decided 28 Nov):** 6061-T6 for every aluminum product, including the in-space tube (6063-T6 is the fallback if its integral-saddle extrusion or laser seam weld gives trouble), and L80 for wells. The model, slides 34–36 and the briefing deck all use this basis.
 - **Two manufacturing lines:** slide 36 compares one all-aluminum 6061-T6 line with two lines (6061-T6 plus L80 steel for wells), each carried into its application TEA. Both use 6061-T6, so they differ only in the wells and the second line's crew:
 

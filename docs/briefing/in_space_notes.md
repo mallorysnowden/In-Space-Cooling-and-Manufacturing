@@ -1,10 +1,41 @@
 # In-space deep dive: notes (builder: space-brief)
 
 Deck `1nibaX3I7w1RdAZ_BixK_WRsc4irRvVHx6Z6-hy8AKVo`; slides `isd01_slide` … `isd10_slide` (duplicated from `tpl_space`), now at
-indexes 4–13, right after `tpl_space`. They explain the summary slides `spc1_slide` (radiator trade) and `spc2_slide` (design, TEA, validation).
-Repo `/home/claude/in-space-cooling-and-manufacturing` @ work/integration `cca9ac4` (read-only, unchanged). Builder: `build_isd.py`
+pages 5–14 (templates since deleted by the coordinator). They explain the summary slides `spc1_slide` (radiator trade) and `spc2_slide` (design, TEA, validation).
+Repo `/home/claude/in-space-cooling-and-manufacturing` @ work/integration `1ebbfe0` (read-only, unchanged; v1/v2 used `cca9ac4`). Builder: `build_isd.py`
 (`python3 build_isd.py N` writes the request batches for slide N; `retext(n, oid)` regenerates one box). Every number is read or derived
 in `build_isd.py` from the repo files named below; nothing is typed in by hand except labels.
+
+## v3 (21:00Z+): 100 kW / 500 kW / 1 MW relabel, mapping table, plain language
+
+- **Cases are labelled by power everywhere** (headers, labels, headlines): 100 kW (`suncatcher`), 500 kW (`mid500`, generic next-generation
+  satellite, replaces the 250 kW Starmind anchor), 1 MW (`stampede`). Company names appear only on the 1/10 mapping table and in footnotes.
+- **1/10 is now SCOPE & REFERENCE LOADS** with the mapping table (Reference load | Real program it represents | Announced power per satellite
+  (version, date) | Why this load) using the coordinator's facts and sources, then the "Modeled:" line (650/600/600 km dawn-dusk
+  sun-synchronous orbit; 4/4/2 optical terminals; 1.5/6.7/22.5 t spun) and the Boundary/Metric band.
+- **500 kW numbers (all re-read at 1ebbfe0):** launch sweep high spin 0.77/0.83/0.91/0.96/1.00/1.01 ($100…$3,600/kg); break-even high spin
+  ~$600 (100 kW) / ~$2,200 (500 kW) / >$22k/kg (1 MW), low spin ~$300 / ~$330 / ~$470; spin tax without despun optics 100 kW 0.98→0.63,
+  500 kW 0.91→0.82, 1 MW 0.86→0.84; tornado 500 kW column (launch 0.77→1.01, structure 0.85→1.05, rim cap 1.04→0.84, pump mass 0.95→0.74,
+  impacts 0.96→0.84, solar 0.95→0.80, optics 0.86→1.16, heat-pipe size 0.91→1.04). Best alternative: loop heat pipes at 100 kW, pumped loop
+  at 500 kW and 1 MW. 1 MW results unchanged. Headlines of 7/10 and 8/10 still hold.
+- **TEA (9/10) high / low spin:** NPV +$41.6M / −$53.9M; IRR 15% / −3%; chance NPV > 0 57% / 27%; peak cash $117.9M / $184.6M; first sales
+  2032 ($580/kg) / 2037 ($260/kg); 2041 revenue $392.2M / $327.9M; at-scale cost by 2035 / 2039. NPV = 0 at an 18.1% price discount, 54 MW
+  deployed in 2030, or $1,150/kg launch in 2030. Swings: discount +$178M to −$148M; pumped-loop pump-power cost −$30M to +$285M. Vehicle mix
+  25% 1 MW / 45% 500 kW. Headline: "High spin earns +$42M NPV with 57% odds; low spin waits until 2037 and loses $54M".
+- **Kill metrics (10/10) high / low:** 0.82 pass / 0.96 fail; 0.62 / 0.64 pass; 0.29 pass; 2041 revenue ÷ $1B 0.39 / 0.33 fail; chance
+  NPV > 0 57% pass / 27% fail. Row-1 note (cost ÷ cost 0.86 / 1.01) unchanged.
+- **Plain language** per PLAIN_LANGUAGE.md: NOAK → "mature production" / "at scale"; LHP → loop heat pipe(s); MMOD → micrometeoroid / impacts;
+  SSO → dawn-dusk sun-synchronous orbit; HX → heat exchanger; P(NPV > 0) → "Chance NPV > 0"; TEA → "Business case"; IT coolant → server
+  coolant; QA → quality checks; sat. → "boils at"; MMOD margin → "Impact margin" (defined in the 3/10 footnote); Psat → vapor pressure;
+  "Spin-averaged" → "Rotating". All body text ≥ 10 pt (the 10/10 note and ladder went from 9 to 10 pt); footnotes 9 pt.
+- **Render fixes after the first v3 render:** 1/10 last mapping row trimmed to two lines ("…Filed May 2026; launch by end 2028.");
+  4/10 rim and wall lines reworded so units don't split; 6/10 saving band made full width, one line; 7/10 spin-tax card restructured into
+  one line per case (card 210–352 pt); 10/10 "r ≈" → "… m radius". Google Slides ignores U+00A0 when wrapping, so units are kept together by
+  rewording, checked with a wrap simulator (`/tmp/wrapsim.py`, Arial metrics) that matched the renders.
+- **Method:** templates are gone, so each slide was rebuilt in place: body objects deleted and recreated under the same ids, kicker/title/
+  num/foot kept and retexted (`rebuild_v3.py` → `rbNN_k.json`). Writes unguarded, own `isd*` objects only. All ten pages (5–14)
+  render-checked after the fixes. Pre-v3 builder: `build_isd_v2_pre500.py`; pre-v3 notes: `in_space_notes_v2.md`.
+- The per-slide notes below are from v2 (250 kW Starmind, old TEA numbers); where they differ, this section wins.
 
 ## Outline (final)
 
@@ -87,7 +118,7 @@ in `build_isd.py` from the repo files named below; nothing is typed in by hand e
 
 ## Decisions made for Mallory
 
-1. **Reference case.** Deep dives 3–6 and 8 use the 1 MW (Stampede) case at $500/kg, because the summary slides headline it and it is 48% of 2041 revenue. Small-case behavior is shown where it differs (7, 8).
+1. **Reference case.** Deep dives 3–6 and 8 use the 1 MW case at $500/kg, because the summary slides headline it and it is 51% of 2041 revenue at 1ebbfe0 (500 kW class 36%). Small-case behavior is shown where it differs (7, 8).
 2. **High spin is the base everywhere; low spin is the bound**, as in the repo and the summary slides.
 3. **Break-even launch price (7/10)** is computed in closed form as hardware gap ÷ mass gap using the $500/kg designs (my derivation). Linear interpolation of the launch sweep gives ~$630 (Suncatcher) and ~$1,330 (Starmind) for high spin; both are within the sweep brackets. I picked the closed form because it explains why Stampede has no crossing (spun is lighter too).
 4. **Tube cost.** Manufacturing owns it, so the slides show space_tea's $365 fit next to factory_tea's $369. The trade numbers ($816/kW etc.) use $365, as the summary slides do. Logged in `xchange.md`.
@@ -109,8 +140,6 @@ in `build_isd.py` from the repo files named below; nothing is typed in by hand e
 ## Unfinished / caveats
 - No charts: all ten slides use tables and text. Images cannot be inserted; drawn bar charts were not needed for an expert reading deck.
 - Slide-number references between deep-dive slides use "n/10" kickers only; no cross-references to final deck numbers.
-EOF
-date -u +%H:%M
 ## Fact-check changes (review/factcheck.md, applied 12:27Z)
 
 | # | Deep dive | Change |
