@@ -143,6 +143,34 @@ def sensitivity_rows(key: str = "icebank") -> list[dict]:
     return rows
 
 
+def interface_json(summary: list[dict], space: dict) -> dict:
+    """The index file shared with the other Project Siphon worker and the moonshot TEAs."""
+    pooled = {r["line"]: r["index_pooled"] for r in pooling_rows()
+              if r["mix"] == "base volumes" and r["equipment"] == "job shops allowed"}
+    lines = {}
+    for r in summary:
+        lines[r["line"]] = {k: r[k] for k in ("unit", "base_units_per_yr", "raw_usd", "factory_cost_usd", "index_noak",
+                                              "index_low_volume", "index_high_volume", "index_foak_production",
+                                              "index_foak_incl_nre", "price_level_index_plus_25pct")}
+        lines[r["line"]]["index_noak_pooled_one_factory"] = pooled.get(r["line"])
+    lines["space"].update({"usd_per_tube_flight_grade": space["flight_usd_per_tube"],
+                           "usd_per_tube_industrial_grade": space["industrial_usd_per_tube"],
+                           "flight_qa_premium_usd_per_tube": space["flight_premium_usd_per_tube"],
+                           "flight_qa_premium_low_high_usd_per_tube": [100, 600],
+                           "usd_per_kw_at_420_tubes_per_mw": space["usd_per_kw_at_420_tubes_per_mw"],
+                           "note": "Raw is ~$28/tube: cost space hardware per tube, not as raw x index."})
+    return {"version": "v1.1", "owner": "MANUFACTURING (factory_tea, work/manufacturing)",
+            "definition": ("Factory-gate manufactured cost / raw-material cost (metal at US prices + factory-charged "
+                           "fluid). Includes semis conversion, stations, labour, energy, consumables, scrap, 5% plant "
+                           "overhead. Excludes SG&A + margin (+25% for a price), freight, installation, field joints "
+                           "and field charging. Not invariant to metal price: at world Al ($2.85/kg) the same ice-bank "
+                           "unit is ~2.3x."),
+            "recommendation_for_moonshot": ("Aluminium lines: NOAK 1.6-1.8x cost-level (2.0-2.2x with SG&A+margin) "
+                                            "when pooled; 2.5x is conservative. Wells (steel): 2.0-2.1x (2.5-2.6x "
+                                            "price-level). FOAK incl. NRE 3.8-6.5x for low-volume first units."),
+            "lines": lines}
+
+
 # --------------------------------------------------------------------------------------------- charts
 def _plt():
     try:
@@ -272,6 +300,7 @@ def main() -> dict:
                "material_recommendation": {k: v[0] for k, v in T.RECOMMENDED_MATERIAL.items()},
                "fluid_verdict": T.FLUID_VERDICT}
     (OUT / "results.json").write_text(json.dumps(results, indent=1))
+    (OUT / "finished_raw_index.json").write_text(json.dumps(interface_json(summary, space), indent=1))
     figs = charts(curves, extr, summary)
     write_results_md(summary, bd, pool, sens, common, mats, extr, fluids, ff, glp, tech, joints, space, lever, figs)
     return results

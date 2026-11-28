@@ -3,19 +3,19 @@ base volumes,own dedicated stations only,icebank,64554,1.78,1.75
 base volumes,own dedicated stations only,wells,50,2.18,2.18
 base volumes,own dedicated stations only,permafrost,1000,10.64,3.48
 base volumes,own dedicated stations only,glacier,1000,1.61,1.56
-base volumes,own dedicated stations only,space,50000,14.36,14.36
+base volumes,own dedicated stations only,space,50000,19.28,19.28
 base volumes,job shops allowed,icebank,64554,1.71,1.71
 base volumes,job shops allowed,wells,50,2.06,2.06
 base volumes,job shops allowed,permafrost,1000,2.81,1.94
 base volumes,job shops allowed,glacier,1000,1.56,1.55
-base volumes,job shops allowed,space,50000,14.18,14.18
+base volumes,job shops allowed,space,50000,19.02,19.02
 near-term volumes,own dedicated stations only,icebank,21518,2.13,2.11
 near-term volumes,own dedicated stations only,wells,10,2.85,2.85
 near-term volumes,own dedicated stations only,permafrost,300,31.53,7.73
 near-term volumes,own dedicated stations only,glacier,20,5.53,1.7
-near-term volumes,own dedicated stations only,space,5000,32.9,32.9
+near-term volumes,own dedicated stations only,space,5000,45.85,45.85
 near-term volumes,job shops allowed,icebank,21518,1.75,1.75
 near-term volumes,job shops allowed,wells,10,2.16,2.16
 near-term volumes,job shops allowed,permafrost,300,5.28,2.57
 near-term volumes,job shops allowed,glacier,20,2.1,1.7
-near-term volumes,job shops allowed,space,5000,16.64,16.64
+near-term volumes,job shops allowed,space,5000,22.55,22.55

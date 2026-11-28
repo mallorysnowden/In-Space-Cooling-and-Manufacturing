@@ -126,19 +126,23 @@ GLACIER = Line(
           "joints per unit; leak test and charge in the field."))
 
 # -------------------------------------------------------------------------------------------------- space
-SPACE_FIN_AREA = 0.15 * 11.9   # m2 planform per tube
+SPACE_FIN_AREA = 1.605         # m2 planform per tube (space_product_spec.json v1.0: 0.15 m pitch, net of the tube)
+SPACE_FIN_T = 0.0003           # 0.3 mm 6061-T6 fin sheet (v1.0; was 0.6 mm in v0.1)
 SPACE = Line(
-    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.8 m2 fin)",
-    al_tube_kg=0.189 * 11.9, al_strip_kg=0.0006 * SPACE_FIN_AREA * 2700, al_misc_kg=0.1, fluid_kg_factory=0.040,
+    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
+    al_tube_kg=0.189 * 11.9, al_strip_kg=SPACE_FIN_T * SPACE_FIN_AREA * 2700, al_misc_kg=0.1, fluid_kg_factory=0.1028,
     steps=[Step("clean_flight", 2.0, 1.0, 2.0, 1.0, 0.999), Step("end_close_flight", 3.0, 1.0, 3.0, 1.0, 0.99),
-           Step("fsw_panel", 15.0, 0.5, 4.0, 6.0, 0.99), Step("leak_flight", 6.0, 0.5, 3.0, 1.0, 0.99),
+           Step("fsw_panel", 15.0, 0.5, 4.0, 6.0, 0.99),   # tube-to-fin seam join (laser seam weld on a 0.3 mm sheet)
+           Step("leak_flight", 6.0, 0.5, 3.0, 1.0, 0.99),
            Step("bake_charge_flight", 4.0, 0.5, 5.0, 3.0, 0.995),
            Step("coat_flight", 6.0, 1.0, 30.0 * 2 * SPACE_FIN_AREA, 4.0, 0.98),
            Step("flight_qa", 12.0, 1.0, 20.0, 3.0, 0.98), Step("mark_pack_flight", 2.0, 1.0, 5.0, 0.2, 1.0)],
     family="flight", flight=True,
     volume={"foak": 500, "low": 5_000, "base": 50_000, "high": 500_000},
-    note=("Placeholder volume pending space_tea: 50,000 tubes/yr ~ 120 MW/yr at ~420 tubes/MW. Coating "
-          "material ~$30/m2 of radiating area (white silicate class; AZ-93 in small lots costs more)."))
+    note=("space_product_spec.json v1.0 (878 tubes/MW). Placeholder volume pending space_tea: 50,000 tubes/yr ~ 57 MW/yr. "
+          "Coating material ~$30/m2 of radiating area, both faces (white silicate class; AZ-93 in small lots costs more). "
+          "A 0.3 mm fin is too thin to friction-stir: the tube-to-fin join is costed as a laser seam weld to an "
+          "extruded tube saddle (same station time)."))
 
 # Same space element built to industrial (non-flight) standards: used only to split out the flight-QA premium.
 SPACE_IND = Line(

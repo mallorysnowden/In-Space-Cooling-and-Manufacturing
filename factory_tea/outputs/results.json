@@ -62,25 +62,25 @@
   },
   {
    "line": "space",
-   "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.8 m2 fin)",
+   "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
    "base_units_per_yr": 50000,
-   "raw_usd": 27.8,
-   "factory_cost_usd": 394.07,
-   "index_noak": 14.18,
-   "index_low_volume": 16.64,
-   "index_high_volume": 13.11,
-   "index_noak_dedicated_alone": 14.36,
-   "index_foak_production": 60.01,
-   "index_foak_incl_nre": 117.57,
-   "price_level_index_plus_25pct": 17.72,
+   "raw_usd": 19.4,
+   "factory_cost_usd": 368.95,
+   "index_noak": 19.02,
+   "index_low_volume": 22.55,
+   "index_high_volume": 17.48,
+   "index_noak_dedicated_alone": 19.28,
+   "index_foak_production": 84.54,
+   "index_foak_incl_nre": 167.01,
+   "price_level_index_plus_25pct": 23.77,
    "extrusion": "toll"
   }
  ],
  "space": {
-  "flight_usd_per_tube": 394,
-  "industrial_usd_per_tube": 224,
-  "flight_premium_usd_per_tube": 170,
-  "usd_per_kw_at_420_tubes_per_mw": 165
+  "flight_usd_per_tube": 369,
+  "industrial_usd_per_tube": 200,
+  "flight_premium_usd_per_tube": 169,
+  "usd_per_kw_at_420_tubes_per_mw": 155
  },
  "extrusion": {
   "breakeven_t": 4239,

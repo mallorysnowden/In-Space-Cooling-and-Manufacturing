@@ -6,7 +6,7 @@ Segment length,12 m,12 m,12 m,12 m,11.9 m,Common: 40 ft container / fairing
 Working fluid,NH3,NH3,NH3,NH3 (CO2 option),NH3,Common
 End closure,friction-welded caps,bottom plug + top header,friction-welded caps,bottom cap only,friction/EB caps,Common friction welder (4 of 5)
 Internal features,plain / grooves,stepped reflux (SS),plain,plain (reflux TBD),plain bore,Mostly common; wells unique
-Condenser,25 m2 wound fins,heat-pump evaporator,6-20 m2 wound fins,~10 m2 wound fins,FSW fin panel,Common fin winder (3); space panel unique
+Condenser,25 m2 wound fins,heat-pump evaporator,6-20 m2 wound fins,~10 m2 wound fins,"0.3 mm fin sheet, laser seam-welded",Common fin winder (3); space panel unique
 Coating / insulation,none,factory aerogel,buried-section coat,none,white AZ-93 class,Unique per app
 Leak test,"He, factory","gas decay, field","He, factory","gas decay, field","He 1e-9, flight",Two classes: factory He / field decay
 Charging,factory,field,field (long units),field,factory (flight purity),Common station design; location differs
