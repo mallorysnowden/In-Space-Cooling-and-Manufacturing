@@ -104,7 +104,7 @@ PERMAFROST = Line(
     al_tube_kg=_tube_kg(0.080, 0.003, 15.0), al_strip_kg=6 * 0.474, al_misc_kg=1.5, fluid_kg_field=0.033 * 12,
     steps=[Step("cut_prep", 1.2, 0.5, 0.5, 0.3, 0.998), Step("clean", 0.9, 0.5, 1.0, 3.0, 0.999),
            Step("end_close", 1.5, 0.5, 3.0, 0.8, 0.995), Step("fin_wind", 1.0, 0.5, 0.2, 0.6, 0.995),
-           Step("coat_buried", 2.0, 0.5, 15.0, 6.0, 0.995), Step("leak_he", 1.5, 0.5, 0.8, 0.5, 0.99),
+           Step("coat_buried", 2.0, 0.5, 30.0, 6.0, 0.995), Step("leak_he", 1.5, 0.5, 0.8, 0.5, 0.99),
            Step("mark_pack", 1.0, 0.5, 3.0, 0.2, 1.0)],
     volume={"foak": 100, "low": 300, "base": 1_000, "high": 3_000},
     note=("Volume from moonshot inputs/thermosyphon_platform.toml at full ramp: foundations ~24,000 m2/yr "
@@ -138,8 +138,10 @@ SPACE = Line(
            Step("coat_flight", 6.0, 1.0, 30.0 * 2 * SPACE_FIN_AREA, 4.0, 0.98),
            Step("flight_qa", 12.0, 1.0, 20.0, 3.0, 0.98), Step("mark_pack_flight", 2.0, 1.0, 5.0, 0.2, 1.0)],
     family="flight", flight=True,
-    volume={"foak": 500, "low": 5_000, "base": 50_000, "high": 500_000},
-    note=("space_product_spec.json v1.0 (878 tubes/MW). Placeholder volume pending space_tea: 50,000 tubes/yr ~ 57 MW/yr. "
+    volume={"foak": 500, "low": 6_200, "base": 50_000, "high": 308_000},
+    note=("space_product_spec.json v1.0.1 (878 tubes/MW). Volumes from space_tea (siphon-shared/space_tube_volumes.json): "
+          "no sales before 2032 (value price clears NOAK cost only below ~$600/kg launch); ~6.2k tubes in 2032, ~44k in "
+          "2035, ~308k in 2041; base 50k/yr ~ 2035-36. "
           "Coating material ~$30/m2 of radiating area, both faces (white silicate class; AZ-93 in small lots costs more). "
           "A 0.3 mm fin is too thin to friction-stir: the tube-to-fin join is costed as a laser seam weld to an "
           "extruded tube saddle (same station time)."))

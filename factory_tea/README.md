@@ -14,18 +14,18 @@ Python 3.11+, numpy and scipy; matplotlib is optional (charts). Start with **`RE
 
 | | Ice bank | Wells | Permafrost | Glacier | In-space |
 |---|---|---|---|---|---|
-| NOAK index, factory cost (pooled "one factory") | **1.7×** | **2.1×** | **1.9×** (2.8× alone) | **1.55×** | $369/tube (raw is only $19) |
-| Price-level index (+25% SG&A and margin) | 2.1× | 2.6× | 2.4× | 1.9× | $461/tube |
+| NOAK index, factory cost (pooled "one factory") | **1.7×** | **2.1×** | **2.0×** (2.9× alone) | **1.55×** | $369/tube (raw is only $19) |
+| Price-level index (+25% SG&A and margin) | 2.1× | 2.6× | 2.5× | 1.9× | $461/tube |
 | FOAK index incl. tooling/qualification NRE | 3.8× | 4.7× | 19× at 100 units/yr | 6.5× | ~$3,200/tube |
 | Tube material | 6061-T6 (6063-T6 today) | **L80 steel** | 6061-T6 / 6063-T6 | 6061-T6 | 6063-T6 |
 | Fluid | NH3 (CO2 fallback) | NH3 only | NH3 (CO2 option) | NH3 (CO2 option) | NH3 only |
 | Field joints per unit | 0 | 249 | 0–2 | **83** | 0 |
 
-1. **The repo's 2.5× is conservative for aluminum products and about right for steel.** Bottom-up NOAK factory cost is 1.55–1.9× raw for the aluminum lines and 2.1× for the steel well string. Adding 25% SG&A and margin gives 1.9–2.6× at price level. `permafrost_tea` applies 2.5× and then adds a 25% margin, which double-counts; `icebank_tea` applies 2.5× with no margin.
+1. **The repo's 2.5× is conservative for aluminum products and about right for steel.** Bottom-up NOAK factory cost is 1.55–2.0× raw for the aluminum lines (pooled) and 2.1× for the steel well string. Adding 25% SG&A and margin gives 1.9–2.6× at price level. `permafrost_tea` applies 2.5×, adds $12/m of bought-in coating, then adds a 25% margin, about 1.6× this model's price-level hardware cost. That's conservative: it understates the platform's advantage over the incumbent. `icebank_tea` applies 2.5× with no margin, which is slightly conservative as a price (2.1× here).
 2. **The index is not invariant to metal price.** Most conversion cost is fixed dollars, so the same ice-bank unit reads 2.3× at the world aluminum price ($2.85/kg) and 1.7× at the US tariff price. TEAs should carry conversion as $/kg or $/unit, not only as a multiplier.
 3. **Wells stay steel, and deck slide 31 should change.** In a 3 km water-filled annulus, collapse sets the wall. L80 needs 6 mm (reproducing geowell). 6061-T6 aluminum needs 11 mm with no weld softening, and 22–27 mm at welded joints. That costs 3× more per meter, shrinks the bore, and makes the string anodic to the steel casing in brine.
 4. **The common platform is the 80 mm aluminum family plus a shared NH3 charging, test and orbital-weld kit.** Ice bank, permafrost and glacier can share one alloy (6061-T6), one die set and most stations. Wells share only charging know-how and the orbital weld station concept. In-space shares the alloy family and extrusion supply, but needs its own cleanroom cell.
-5. **Pooling matters for the small lines, not the ice bank.** Permafrost alone costs 2.8× (5.3× at near-term volumes). Pooled with ice-bank stations it costs 1.9× (2.6×), and a glacier pilot drops from 2.1× to 1.7×. The ice bank has scale by itself.
+5. **Pooling matters for the small lines, not the ice bank.** Permafrost alone costs 2.9× (5.4× at near-term volumes). Pooled with ice-bank stations it costs 2.0× (2.7×), and a glacier pilot drops from 2.1× to 1.7×. The ice bank has scale by itself.
 6. **Buy extrusion first.** Toll extrusion costs $2.48/kg above metal (CRU conversion $0.90–0.95/lb plus the 2026 billet upcharge). One in-house 7–8 inch line breaks even at ~4,200 t/yr of tube. The base mix (3 ice-bank sites a year, a glacier program, 50k space tubes) is ~3,600 t/yr. Own the dies and profiles, dual-source, and revisit above ~5 kt/yr.
 7. **Glacier units need ~83 field joints each, not one** (slide 31). The full Thwaites program is ~1.6M orbital-FSW joints and ~210 station-seasons, i.e. ~22 field weld stations for 10 seasons. Field joining, not the factory, is the glacier bottleneck.
 

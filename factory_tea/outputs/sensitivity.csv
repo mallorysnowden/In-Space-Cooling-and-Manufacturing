@@ -19,7 +19,7 @@ glacier,OEE (0.85 / 0.60),1.56,1.56,1.56,0.0
 glacier,Fin strip conversion ($0.70 / $1.60 per lb),1.56,1.56,1.56,0.0
 space,Aluminium price (world $2.85 / US x1.2 $6.36),19.02,34.4,16.02,18.38
 space,Station capex (x0.5 / x2),19.02,16.17,24.69,8.52
-space,Volume (low / high scenario),19.02,22.55,17.48,5.07
+space,Volume (low / high scenario),19.02,22.1,17.54,4.56
 space,OEE (0.85 / 0.60),19.02,17.51,19.66,2.15
 space,Labour $/h (35 / 65),19.02,18.38,19.85,1.47
 space,Plant overhead (2% / 10%),19.02,18.5,19.87,1.37
