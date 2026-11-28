@@ -1,0 +1,82 @@
+{
+ "version": "v1.1",
+ "owner": "MANUFACTURING (factory_tea, work/manufacturing)",
+ "definition": "Factory-gate manufactured cost / raw-material cost (metal at US prices + factory-charged fluid). Includes semis conversion, stations, labour, energy, consumables, scrap, 5% plant overhead. Excludes SG&A + margin (+25% for a price), freight, installation, field joints and field charging. Not invariant to metal price: at world Al ($2.85/kg) the same ice-bank unit is ~2.3x.",
+ "recommendation_for_moonshot": "Aluminium lines: NOAK 1.6-1.8x cost-level (2.0-2.2x with SG&A+margin) when pooled; 2.5x is conservative. Wells (steel): 2.0-2.1x (2.5-2.6x price-level). FOAK incl. NRE 3.8-6.5x for low-volume first units.",
+ "lines": {
+  "icebank": {
+   "unit": "sealed unit (80 mm x 12 m, 25 m2 wound fins)",
+   "base_units_per_yr": 64554,
+   "raw_usd": 168.75,
+   "factory_cost_usd": 289.06,
+   "index_noak": 1.71,
+   "index_low_volume": 1.75,
+   "index_high_volume": 1.69,
+   "index_foak_production": 2.95,
+   "index_foak_incl_nre": 3.78,
+   "price_level_index_plus_25pct": 2.14,
+   "index_noak_pooled_one_factory": 1.71
+  },
+  "wells": {
+   "unit": "well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",
+   "base_units_per_yr": 50,
+   "raw_usd": 100065.28,
+   "factory_cost_usd": 205989.5,
+   "index_noak": 2.06,
+   "index_low_volume": 2.16,
+   "index_high_volume": 2.04,
+   "index_foak_production": 2.69,
+   "index_foak_incl_nre": 4.69,
+   "price_level_index_plus_25pct": 2.57,
+   "index_noak_pooled_one_factory": 2.06
+  },
+  "permafrost": {
+   "unit": "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",
+   "base_units_per_yr": 1000,
+   "raw_usd": 178.8,
+   "factory_cost_usd": 519.06,
+   "index_noak": 2.9,
+   "index_low_volume": 5.37,
+   "index_high_volume": 2.2,
+   "index_foak_production": 13.53,
+   "index_foak_incl_nre": 19.13,
+   "price_level_index_plus_25pct": 3.63,
+   "index_noak_pooled_one_factory": 2.03
+  },
+  "glacier": {
+   "unit": "1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser)",
+   "base_units_per_yr": 1000,
+   "raw_usd": 12078.04,
+   "factory_cost_usd": 18821.22,
+   "index_noak": 1.56,
+   "index_low_volume": 2.1,
+   "index_high_volume": 1.53,
+   "index_foak_production": 4.01,
+   "index_foak_incl_nre": 6.5,
+   "price_level_index_plus_25pct": 1.95,
+   "index_noak_pooled_one_factory": 1.55
+  },
+  "space": {
+   "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
+   "base_units_per_yr": 50000,
+   "raw_usd": 19.4,
+   "factory_cost_usd": 368.95,
+   "index_noak": 19.02,
+   "index_low_volume": 22.1,
+   "index_high_volume": 17.54,
+   "index_foak_production": 84.54,
+   "index_foak_incl_nre": 167.01,
+   "price_level_index_plus_25pct": 23.77,
+   "index_noak_pooled_one_factory": 19.02,
+   "usd_per_tube_flight_grade": 369,
+   "usd_per_tube_industrial_grade": 200,
+   "flight_qa_premium_usd_per_tube": 169,
+   "flight_qa_premium_low_high_usd_per_tube": [
+    100,
+    600
+   ],
+   "usd_per_kw_at_878_tubes_per_mw": 324,
+   "note": "Raw is ~$19.4/tube: cost space hardware per tube, not as raw x index."
+  }
+ }
+}

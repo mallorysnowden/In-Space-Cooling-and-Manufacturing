@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory_tea"
+version = "0.1.0"
+description = "Thermosiphon manufacturing: process trade studies across the five Project Siphon applications and a bottom-up factory cost model that derives the NOAK finished/raw index"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+charts = ["matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

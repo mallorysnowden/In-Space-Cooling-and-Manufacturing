@@ -1,0 +1,126 @@
+# space_tea results
+
+All numbers come from `PYTHONPATH=src python -m space_tea.run` at the committed inputs (`src/space_tea/cases.py`). Most cost and mass inputs are **assumptions**. Read `MODEL_LIMITATIONS.md` before quoting anything.
+
+**Base case:**
+- IT coolant at 70 °C return / 60 °C supply, with a 4 K interface heat-exchanger approach.
+- Dawn-dusk SSO environment.
+- Launch at $500/kg.
+- 5-year life.
+- P90 margin for MMOD losses.
+- NOAK factory costs on the factory_tea v1 basis.
+
+Each architecture is re-optimized for every case and launch price: tube pitch, fin thickness and, for the thermosiphon, tube diameter.
+
+## 1. Headline: per case and architecture (base, $500/kg)
+
+| Case | Architecture | Radiator planform (m²) | Mean radiator temp (°C) | kg per kW | Hardware $/kW | Installed $/kW (incl. launch) | Pump power | Independent units |
+|---|---|---|---|---|---|---|---|---|
+| Suncatcher, 100 kW | Pumped NH3 loop | 117 | 60.5 | 6.54 | 4,097 | 7,366 | 2.4 kW | 8 valve zones in 2 loops |
+| | Loop heat pipes | 117 | 51.0 | **5.85** | 3,649 | 6,575 | 0 | 35 LHPs |
+| | Spun thermosiphon | 141 | 53.5 | 7.42 | **2,714** | **6,426** | 0.4 kW | 88 tubes |
+| Starmind AI1, 250 kW peak | Pumped NH3 loop | 310 | 60.5 | 6.32 | 2,268 | 5,430 | 6.1 kW | 8 zones |
+| | Loop heat pipes | 294 | 51.0 | **6.05** | 3,597 | 6,623 | 0 | 86 LHPs |
+| | Spun thermosiphon | 353 | 53.5 | 6.94 | **1,512** | **4,983** | 1.0 kW | 220 tubes |
+| Stampede, 1 MW | Pumped NH3 loop | 1,320 | 60.5 | 6.84 | 1,395 | 4,817 | 24 kW | 8 zones |
+| | Loop heat pipes | 1,171 | 51.0 | **6.55** | 3,573 | 6,850 | 0 | 341 LHPs |
+| | Spun thermosiphon | 1,409 | 53.5 | 6.68 | **816** | **4,154** | 4.0 kW | 878 tubes |
+
+Spun-thermosiphon installed cost ÷ best non-spun option: **0.98 (Suncatcher), 0.92 (Starmind), 0.86 (Stampede)**.
+
+What the table says:
+
+- **The spun thermosiphon wins on hardware cost, not on mass.**
+  - It is the cheapest hardware in every case: 25–40% below the pumped loop, because it has no pump packages, no valves and no loop QA, and its tubes are cheap factory extrusions.
+  - Loop heat pipes are the lightest in every case.
+  - All three architectures sit at 5.9–7.4 kg/kW.
+- **With a common IT-coolant boundary, the pumped loop radiates hottest (60.5 °C mean).** Its counterflow glide follows the IT coolant down. Two-phase evaporators are pinched at the IT supply temperature (53.5 °C thermosiphon, 51 °C LHP).
+  - The isothermal-radiator advantage of two-phase systems only shows up when the evaporator sits on the chips (direct-to-chip, §3).
+- **Robustness:**
+  - The pumped loop has 8 valve-isolated zones, so a P90 MMOD margin costs it 15–23% extra area.
+  - The thermosiphon has 88–878 independent sealed tubes and needs under 1%.
+- **Pump power:** the pumped loop draws 2.4% of IT power. The thermosiphon's only pumping is carrying IT coolant out to the rim (0.4%).
+
+## 2. Launch price decides the margin
+
+Spun thermosiphon ÷ best non-spun option, installed $/kW (`outputs/launch_sweep.csv`):
+
+| Launch $/kg | Suncatcher | Starmind | Stampede |
+|---|---|---|---|
+| 100 (Starship target) | 0.82 | 0.76 | **0.71** |
+| 200 (Suncatcher threshold) | 0.87 | 0.82 | 0.78 |
+| 500 | 0.98 | 0.92 | 0.86 |
+| 1,000 | 1.07 | 0.98 | 0.91 |
+| 3,600 (Falcon 9, TechCrunch) | 1.19 | 1.06 | 0.95 |
+
+At low launch prices hardware dominates, and hardware is where the thermosiphon wins. At Falcon 9 prices mass dominates, and loop heat pipes win for the smaller vehicles.
+
+## 3. Scenarios (`outputs/scenarios.csv`, ratio at $500/kg)
+
+| Scenario | Suncatcher | Starmind | Stampede |
+|---|---|---|---|
+| Base | 0.98 | 0.92 | 0.86 |
+| Direct-to-chip (no interface HX) | 1.04 | 0.93 | 0.88 |
+| Terrestrial-class coolant (55/45 °C) | 1.00 | 0.95 | 0.89 |
+| Hot coolant (80/70 °C) | 0.97 | 0.90 | 0.85 |
+| Lighter panels | 0.99 | 0.93 | 0.88 |
+| 10 kW loop heat pipes | 1.49 | 1.15 | 0.95 |
+| 3× MMOD flux | 0.96 | 0.87 | **0.77** |
+| Spin cap 1.0 g (instead of 0.5 g) | 0.97 | 0.91 | 0.85 |
+| No despun optics needed | **0.63** | **0.75** | 0.84 |
+
+The biggest single lever for the small vehicles is spin integration: despinning four optical terminals costs about $200k per satellite. Stampede-type vehicles have optical downlinks and no crosslinks, so they suit spinning best.
+
+Tornado (`outputs/tornado_ts_ratio.csv`, one input at a time across its range):
+
+- **Stampede:** the ratio stays at or below 1.0 for every input. The largest swings are launch price, spun-panel structure mass, the rim-acceleration cap, pump mass and MMOD flux.
+- **Suncatcher and Starmind:** the despun-optics cost and LHP capacity per unit can flip the result.
+
+## 4. Spun-thermosiphon design point (all three cases)
+
+| Item | Value |
+|---|---|
+| Tube | 6063-T6, 19.05 × 1.25 mm, 11.9 m sealed (plain bore), NH3 ~0.1 kg each |
+| Panel | 0.3 mm 6061 fin, 0.15 m pitch, laser seam weld to an integral tube saddle, AZ-93 on both faces; 3.6 kg/m² planform |
+| Geometry | 2 m hub + 11.9 m radial tubes → 13.9 m rim; evaporator is the outboard 1 m in the rim IT-coolant manifold |
+| Spin | **4.9 rpm**: 0.35 g at the evaporator, 0.38 g at the rim (cap 0.5 g), 0.054 g at the inboard end |
+| Capacity | 1.14 kW per tube; flooding-limited at 60% of the Kutateladze/Wallis limit; Bond number at the inboard end is 5.9 (minimum 4), so the Bond constraint is close behind |
+| Coriolis on the vapour | 9% of the local centrifugal field: a secondary effect, but it needs testing |
+| Cost | ~$365 per flight-grade tube (factory_tea v1: $369) → $324/kW of tubes; $816/kW of hardware in all |
+
+**Spin-rate trade** (`outputs/spin_rate_trade.csv`, 1 MW case, $500/kg):
+
+| Hub radius | Rim cap | Tube OD | rpm | g at evaporator / inboard end | kg/kW | Installed $/kW | vs best alternative |
+|---|---|---|---|---|---|---|---|
+| 2 m | 0.1 g | n/a | n/a | infeasible: inboard Bond < 4 | n/a | n/a | n/a |
+| 5 m | 0.1 g (slide 26's regime) | 25.4 mm | 2.2 | 0.082 / 0.026 | 8.03 | 4,858 | 1.01 |
+| 2 m | 0.2 g | 25.4 mm | 3.0 | 0.130 / 0.020 | 7.91 | 4,779 | 0.99 |
+| 2 m | 0.5 g (base) | 19.05 mm | 4.9 | 0.351 / 0.054 | 6.68 | 4,154 | 0.86 |
+
+A low-spin design is feasible with fatter tubes and a bigger hub, but it costs ~1.3 kg/kW and brings Stampede to parity with the pumped loop at $500/kg. At $100–200/kg it still wins on hardware (~$840/kW). Spinning faster (~5 rpm) is what buys the mass.
+
+Flooding sets the spin rate, with the inboard Bond number close behind; the pressure head is never limiting. Envelope tables are in `outputs/envelope_*.csv` and `outputs/spun_ts_flooding_envelope.png`.
+
+## 5. Checks of deck slide 26
+
+| Claim on slide 26 | Finding | Suggested wording |
+|---|---|---|
+| "2–4 rpm gives 0.02–0.1 g at the hub for a ~70 m, 1 MW disk" | True only at r ≈ 4.5–5.6 m, the **inboard** (condenser) end of a 30 m tube. At the 35 m rim, where the evaporator must be (outboard = 'down' when spinning), 2–4 rpm gives **0.16–0.63 g**. | "2–4 rpm gives 0.16–0.6 g at the rim of a ~70 m disk (0.02–0.1 g at the inboard end)" |
+| "~270× the pumping pressure of a wick, so 30 m tubes work" | Correct against an axially grooved heat-pipe wick: **136–542×** (14.7–58.8 kPa vs ~0.11 kPa). But a loop heat pipe's sintered wick already gives **~23 kPa**, so a spun tube is only **0.7–2.6×** an LHP. Pressure is not the limit; counter-current flooding is. 30 m tubes also fit no fairing (Starship extended ≤ 22 m), so they would need an on-orbit joint. | "~100–500× a grooved heat-pipe wick; flooding, not pressure, sets the spin. 12 m sealed tubes fit the fairing." |
+| "First test: finned thermosiphon on a turntable, 0.02–0.2 g" | The g range suits the inboard end (Bond 2–22 for a 16.6 mm bore). But on a ground turntable, Earth's 1 g acts **across** a horizontal tube and dominates the film, so it cannot show flooding at low axial g. The design point also needs ~0.35 g at the evaporator. | "First tests: tilted-tube rig (axial 0.02–0.5 g) for flooding, turntable for Coriolis and start-up, then parabolic flight" |
+
+## 6. Calibration checks
+
+- **Starmind AI1 (early spec, 110 m² of liquid radiators for 120 kW average / 150 kW peak).**
+  - Our pumped loop at the base boundary needs 135 m² (120 kW) or 171 m² (150 kW).
+  - Matching 110 m² needs a mean radiator temperature of **~81 °C at 120 kW** (IT return ~91 °C), or ~102 °C at the 150 kW peak.
+  - So SpaceX likely sizes for average load and runs its radiators hot. Our 70/60 °C boundary is conservative for every architecture alike.
+- **ISS heritage.** The six HRS radiators reject 70 kW. Three of them weigh ~7,500 lb ([Lockheed Martin via GlobalSecurity](https://www.globalsecurity.org/space/library/news/2002/space-021009-lockheed-martin01.htm)), i.e. ~1,130 kg per 23 m (75 ft) deployed radiator.
+  - Assuming a ~3.4 m panel width (not sourced), that is ~14 kg/m², about 4× our new-space panels (2.9–3.6 kg/m²).
+  - The ISS Pump Module is 353 kg ([Space.com](https://www.space.com/8900-faq-international-space-station-cooling-system-pump-failure.html)).
+  - Our base assumes mass-produced hardware, not ISS heritage.
+- **Vehicle mass.** Starmind's 75 kW/ton means 13.3 kg/kW for the whole satellite. Our thermal subsystems at ~6–7 kg/kW would be ~half of that, so SpaceX's radiators must be hotter and/or lighter than our base. That points to lighter, hotter panels for every architecture, not to a different winner.
+
+## 7. Files
+
+`trade_summary.csv`, `mass_breakdown.csv`, `cost_breakdown.csv`, `launch_sweep.csv`, `scenarios.csv`, `tornado_ts_ratio.csv`, `envelope_g_vs_rpm.csv`, `envelope_flooding.csv`, `envelope_pumping_heads.csv`, `trade_results.json` (everything above plus the slide-26 checks, calibration and product spec), `installed_cost_vs_launch.png`, `mass_per_kw.png`, `spun_ts_flooding_envelope.png`.

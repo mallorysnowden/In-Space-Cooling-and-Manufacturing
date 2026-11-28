@@ -1,0 +1,6 @@
+line,unit,base_units_per_yr,raw_usd,factory_cost_usd,index_noak,index_low_volume,index_high_volume,index_noak_dedicated_alone,index_foak_production,index_foak_incl_nre,price_level_index_plus_25pct,extrusion
+icebank,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",64554,168.75,289.06,1.71,1.75,1.69,1.78,2.95,3.78,2.14,toll
+wells,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",50,100065.28,205989.5,2.06,2.16,2.04,2.18,2.69,4.69,2.57,n/a
+permafrost,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,519.06,2.9,5.37,2.2,10.73,13.53,19.13,3.63,toll
+glacier,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),1000,12078.04,18821.22,1.56,2.1,1.53,1.61,4.01,6.5,1.95,toll
+space,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,368.95,19.02,22.1,17.54,19.28,84.54,167.01,23.77,toll
