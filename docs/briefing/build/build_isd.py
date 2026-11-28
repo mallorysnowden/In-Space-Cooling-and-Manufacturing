@@ -636,7 +636,7 @@ def s7():
         "High spin wins every case below ~$600/kg; at Falcon 9 prices only 1 MW still wins",
         "space_tea/outputs/launch_sweep.csv, two_designs.csv, scenarios.csv ('no despun optics needed'), trade_summary.csv; space_tea/src/space_tea/cases.py "
         "(spin.fso_*). Break-even = hardware gap ÷ mass gap at the $500/kg designs. Launch: TechCrunch (Feb 2026), Satnews (Aug 2026).")
-    labels = {100: "$100 (Starship)", 3600: "$3,600 (Falcon 9)"}
+    labels = {100: "$100 (Starship Goal)", 3600: "$3,600 (Falcon 9)"}
     prices = sorted({int(r["launch_usd_per_kg"]) for r in SWEEP})
     cells = [["Launch $/kg"] + [LBL[c] for c in KEYS]]
     fills = {}
