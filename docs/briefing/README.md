@@ -38,3 +38,8 @@ Mallory chose two factory alloys: 6061-T6 for every aluminum product (in-space i
 - The in-space middle case is now a generic **500 kW** next-generation satellite (was SpaceX Starmind AI1 at 250 kW). Tables and labels use 100 kW, 500 kW and 1 MW; company names appear only in footnotes and on the mapping table (briefing deep dive 1/10), which shows the announced programs each load stands for: Google Suncatcher (early demos), Starmind's growth from ~100 to 250 kW peak with 350–400 kW expected next, and Cowboy Space Stampede (~1 MW upper stage).
 - Re-run at work/integration 1ebbfe0: 500 kW spun ÷ best alternative is 0.77 / 0.91 / 1.01 (high spin at $100 / $500 / $3,600 per kg). Business case: high spin NPV +$41.6M (57% chance > 0, 2041 revenue $392M); low spin −$53.9M (27%, $328M). It is lower than before because a 500 kW satellite's pumped loop is cheaper per kW.
 - Plain-language pass on every slide in both decks, following `PLAIN_LANGUAGE.md` (e.g. semis → bought tube and strip; OCTG → well pipe; MMOD → micrometeoroid; TEA → cost model). NOAK and FOAK are kept as is, per Mallory (28 Nov); they were restored on every slide where the first pass had replaced them.
+
+## Kelvin-wave preview (28 Nov, afternoon)
+- New backup slide 4 and briefing page 28 on the 2026 West Coast Kelvin wave as a preview for glacier stabilization; see `kelvin_wave_notes.md` and `build/build_kelvin.py`.
+- Backup slide numbers after slide 3 shift by +1: summaries are now 28–29 and 35–37. Earlier notes in this folder use the old numbers (27–28, 34–36).
+- Briefing review page is now 29.
