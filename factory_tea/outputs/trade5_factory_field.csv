@@ -1,0 +1,6 @@
+app,factory,field,field_joints_per_unit,charged,field_weld_station_hours_per_unit
+icebank,"extrude, cut, clean, caps, fins, He leak, bake, charge, seal, NCG test, racks of 36",crane racks into the pit (no welds),0,factory,0.0
+wells,"buy OCTG, trim/bevel, reflux internals, aerogel ending before each weld seam, clean, cap/purge","orbital weld + PAUT at the wellhead, lower, gas strength/decay test (no He), evacuate, charge ~770 kg NH3",249,field,103.8
+permafrost,units <= 12 m sealed and charged; longer units as capped segments with coated buried section,drill/place; long units: 1-2 orbital FSW joints + local charge/test,1,factory (<=12 m) / field,0.2
+glacier,"12 m 6061 segments, end prep, bottom cap, condenser with fins","hot-water drill; 83 orbital FSW joints + PAUT while lowering; leak test, evacuate, charge on site",83,field,16.6
+space,"everything: sealed, charged, tested tube-fin panels in a cleanroom cell",launch-site integration; on-orbit deployment only (no on-orbit welds),0,factory,0.0

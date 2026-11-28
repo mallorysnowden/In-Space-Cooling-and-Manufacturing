@@ -1,0 +1,9 @@
+criterion,orbital TIG,orbital FSW,orbital laser
+"Joint efficiency, 6xxx Al (% parent UTS)",~55-60% (ADM welded minimum 57%),"~70-80% (solid state, no porosity)",~60-65% (narrower HAZ; porosity risk)
+"Joint efficiency, carbon steel",~100% (overmatched filler); multi-pass,"Feasibility only: pcBN tools, 45-50 kN, exit hole unsolved",~100%; 6-9 mm in one pass (hybrid)
+Fit-up tolerance,Tolerant (~1 mm gap with filler),"Flush ends, rigid clamps, internal backing mandrel",Tight: <0.1-0.2 mm (autogenous); ~1 mm with hybrid arc
+Equipment capex per station,$80-150k,$0.6-1.5M (Al),"$0.8-2M (6-10 kW fibre source, chiller, enclosure)"
+Wind / cold field use,Needs gas-shield enclosure; steel preheat in cold,"Insensitive (no gas, no arc)",Enclosure for gas and laser safety
+In vacuum (on orbit),No: needs shielding gas,"Process works, but reaction frame + internal mandrel impractical on sealed tubes",Yes: flown in reduced-gravity tests; metal vapour fouls optics
+Inspection,PAUT / RT,PAUT (kissing bonds hard to see on RT),PAUT / RT
+Maturity for pipe girth welds,Mature (steel and Al),Mature in factories for Al; field orbital is niche,Field-trialled on steel pipelines

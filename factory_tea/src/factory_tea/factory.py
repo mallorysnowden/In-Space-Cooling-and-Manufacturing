@@ -46,6 +46,7 @@ STATIONS = {
 FOAK_MODS = dict(capex=0.4, cycle=3.0, ops=3.0, yield_pow=3.0, hours=4000.0, oee=0.6)
 JOBSHOP_UTIL = 0.60    # a contract shop keeps shared equipment ~60% busy across customers (assumption)
 JOBSHOP_MARKUP = 1.25  # shop overhead and profit on machine time (assumption)
+JOBSHOP_SETUP_YR = 25_000.0  # per outsourced step per year: set-ups, fixtures, first-article, lot charges (assumption)
 
 
 @dataclass
@@ -146,6 +147,7 @@ def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: st
         dedicated = annual * own / minutes[s.station] / volume
         js = one[s.station][1] / (avail / (FOAK_MODS["oee"] if foak else plant.oee) * JOBSHOP_UTIL) \
             * s.cycle * cyc * JOBSHOP_MARKUP
+        js += JOBSHOP_SETUP_YR / volume
         if jobshop_ok := (jobshop and js < dedicated):
             jobshop_steps.append(s.station)
         capital += js if jobshop_ok else dedicated

@@ -1,0 +1,6 @@
+app,desc,orbital TIG,orbital FSW,orbital laser,recommend,why
+wells,L80 136 x 6 mm girth weld at the wellhead (250/well),25.0,,12.0,orbital TIG now; laser-hybrid at NOAK,Steel: TIG is proven and fit-up tolerant (geowell base: ~25 min incl. PAUT). Laser-hybrid halves the cycle if factory bevels hold fit-up. Steel FSW is not field-ready.
+glacier,"6061-T6 80 x 3.5 mm at the borehole head, -30 degC, wind (83/unit)",14.0,12.0,11.0,orbital FSW,"Best Al joint efficiency, so the collapse-governed wall is thinnest (3.5 vs 5.1 mm fusion); no gas or arc in wind; matches the repo's friction-stir field joint."
+permafrost,6063/6061 80 x 3 mm joint on long units (1-2/unit),13.0,12.0,11.0,orbital FSW (shared kit with glacier),"Few joints, so share the glacier FSW kit; repo prices it at $150/joint incl. local charge and test."
+space,6063-T6 19 x 1.25 mm on orbit (default: none),,,8.0,none by design; orbital laser only if forced,"Sealed tubes sized to the fairing need no joints. On orbit TIG cannot shield and FSW needs a mandrel; laser is the only candidate, and it then needs on-orbit leak test + charge."
+icebank,none (factory-sealed 12 m units),,,,none,"Sealed, charged and tested in the factory."

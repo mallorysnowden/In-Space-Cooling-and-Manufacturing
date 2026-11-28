@@ -1,0 +1,14 @@
+step,chosen,alternatives,why
+Tube forming,"Porthole-die extrusion, 6063-T6 press-quenched + aged (6061-T6 for glacier)",Seamless (drawn) tube for higher codes; steel: buy OCTG (wells),Lowest cost per kg; internal grooves/stepped profiles in one pass; seam welds acceptable at these pressures (code check)
+Cutting / end prep,Cold saw + CNC end-prep (cap seat or weld bevel),Laser/plasma cut,Repeatable bevels hold fit-up for orbital welds
+Cleaning / drying,Alkaline clean + deoxidise + DI rinse + hot-air dry (precision clean for space),Solvent vapour degrease,NH3 tolerates no water/oil: residues make non-condensable gas
+End closure,Rotary friction welding of machined caps (EB or friction for flight),TIG cap welds,"Solid state, ~45 s, no porosity, fully automatic"
+Fill port and seal,Al fill tube: cold-weld pinch-off + TIG/laser tip seal,Crimp + ultrasonic seal,Heat-pipe industry standard; helium re-check after seal
+Fins / panels,"Helical tension-wound 1100/3003 strip (ice bank, permafrost, glacier); FSW tube-to-6061 sheet (space)",Extruded integral-fin tube; brazed panels,Winding is fast and cheap; FSW gives a metallurgical tube-fin bond without braze furnaces
+Internal features,Extruded grooves; SS stepped-reflux rings + guide pipe (wells),Inserted wick screens,No wick needed in gravity/centrifugal thermosiphons
+Leak test,"Hard-vacuum helium (sealed units; 1e-9 mbar L/s for flight); gas strength + decay test in the field (wells, glacier)",Accumulation He; bubble,He is fastest/most sensitive in the factory; Mallory chose compressed gas (no He) at the wellhead
+Bake-out and charging,Multi-port vacuum bake (80-120 degC) + gravimetric NH3 charge,Volumetric charge,Charge accuracy sets both performance and the sealed-tube pressure (charge-limited design)
+NCG / function test,"Hot-bath evaporator + IR camera on condenser, 100% of sealed units",Sample testing,Catches NCG and dry-out before shipping
+Coating / insulation,PEO or epoxy powder on buried sections; factory aerogel + low-e film ending at weld bands (wells); white silicate/AZ-93 class spray (space),Field wrap,"Factory quality, less field time"
+"Inspection, marking, packing","Laser serial + QR, data record per unit; racks of 36 in 40 ft containers",Labels,Traceability for warranty and failure analysis
+Field joints,See field-weld comparison (orbital TIG steel; orbital FSW aluminium; none in space),-,"Limited to orbital TIG, orbital FSW, orbital laser"
