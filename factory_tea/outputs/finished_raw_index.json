@@ -75,8 +75,8 @@
     100,
     600
    ],
-   "usd_per_kw_at_420_tubes_per_mw": 155,
-   "note": "Raw is ~$28/tube: cost space hardware per tube, not as raw x index."
+   "usd_per_kw_at_878_tubes_per_mw": 324,
+   "note": "Raw is ~$19.4/tube: cost space hardware per tube, not as raw x index."
   }
  }
 }

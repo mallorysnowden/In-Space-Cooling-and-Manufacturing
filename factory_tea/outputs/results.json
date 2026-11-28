@@ -80,7 +80,9 @@
   "flight_usd_per_tube": 369,
   "industrial_usd_per_tube": 200,
   "flight_premium_usd_per_tube": 169,
-  "usd_per_kw_at_420_tubes_per_mw": 155
+  "raw_usd_per_tube": 19.4,
+  "tubes_per_mw": 878,
+  "usd_per_kw_at_878_tubes_per_mw": 324
  },
  "extrusion": {
   "breakeven_t": 4239,
