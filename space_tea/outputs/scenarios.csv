@@ -1,0 +1,28 @@
+scenario,case,pumped_loop_usd_per_kw,lhp_usd_per_kw,spun_ts_usd_per_kw,pumped_loop_kg_per_kw,lhp_kg_per_kw,spun_ts_kg_per_kw,ts_vs_best_alternative
+"base (CDU interface, 70/60 degC IT coolant)",suncatcher,7366,6575,6426,6.54,5.85,7.42,0.977
+"base (CDU interface, 70/60 degC IT coolant)",starmind,5430,6623,4983,6.32,6.05,6.94,0.918
+"base (CDU interface, 70/60 degC IT coolant)",stampede,4817,6850,4154,6.84,6.55,6.68,0.862
+direct-to-chip (no interface HX),suncatcher,6797,5745,5976,5.56,4.45,6.68,1.04
+direct-to-chip (no interface HX),starmind,4854,5792,4527,5.33,4.65,6.19,0.933
+direct-to-chip (no interface HX),stampede,4215,6017,3695,5.81,5.15,5.92,0.877
+terrestrial-class coolant (55/45 degC),suncatcher,7857,7090,7117,7.38,6.69,8.55,1.004
+terrestrial-class coolant (55/45 degC),starmind,5958,7140,5666,7.18,6.89,8.06,0.951
+terrestrial-class coolant (55/45 degC),stampede,5456,7378,4834,7.88,7.4,7.79,0.886
+hot coolant (80/70 degC),suncatcher,7108,6302,6099,6.12,5.41,6.89,0.968
+hot coolant (80/70 degC),starmind,5151,6349,4635,5.86,5.61,6.37,0.9
+hot coolant (80/70 degC),stampede,4483,6575,3795,6.29,6.11,6.09,0.846
+"lighter panels (struct 0.5, deploy 15%)",suncatcher,6842,6037,5945,5.73,5.02,6.68,0.985
+"lighter panels (struct 0.5, deploy 15%)",starmind,4867,6085,4502,5.46,5.22,6.2,0.925
+"lighter panels (struct 0.5, deploy 15%)",stampede,4186,6313,3674,5.87,5.73,5.94,0.878
+10 kW loop heat pipes,suncatcher,7366,4312,6426,6.54,5.6,7.42,1.49
+10 kW loop heat pipes,starmind,5430,4345,4983,6.32,5.71,6.94,1.147
+10 kW loop heat pipes,stampede,4817,4381,4154,6.84,5.83,6.68,0.948
+3x MMOD flux,suncatcher,7606,6765,6462,6.96,6.02,7.48,0.955
+3x MMOD flux,starmind,5754,6840,5012,6.9,6.24,6.99,0.871
+3x MMOD flux,stampede,5419,7093,4176,7.87,6.77,6.71,0.771
+spin cap 1.0 g,suncatcher,7366,6575,6362,6.54,5.85,6.97,0.968
+spin cap 1.0 g,starmind,5430,6623,4919,6.32,6.05,6.48,0.906
+spin cap 1.0 g,stampede,4817,6850,4090,6.84,6.55,6.22,0.849
+no despun optics needed,suncatcher,7366,6575,4126,6.54,5.85,6.82,0.628
+no despun optics needed,starmind,5430,6623,4063,6.32,6.05,6.7,0.748
+no despun optics needed,stampede,4817,6850,4039,6.84,6.55,6.65,0.839

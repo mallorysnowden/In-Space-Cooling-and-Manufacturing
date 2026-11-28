@@ -19,7 +19,7 @@ from . import envelope
 OUT = Path(__file__).resolve().parents[2] / "outputs"
 SCALAR_KEYS = ("arch", "mode", "area_m2", "t_rad_mean_c", "q_w_m2", "areal_kg_m2", "kg_per_kw", "total_kg", "hw_usd_per_kw",
                "usd_per_kw", "pump_kw", "pump_frac", "independent_units", "capacity_lost_eol", "pitch_m", "fin_mm", "tube_od_mm",
-               "wall_mm", "n_tubes", "kw_per_tube", "rpm", "rim_radius_m", "a_evap_g", "a_rim_g", "a_inner_g", "coriolis_ratio",
+               "wall_mm", "tube_id_mm", "t_sat_c", "n_tubes", "kw_per_tube", "rpm", "rim_radius_m", "a_evap_g", "a_rim_g", "a_inner_g", "coriolis_ratio",
                "centrifugal_head_kpa", "condenser_branches", "q_abs_w_m2", "usd_per_tube_flight")
 
 
@@ -118,6 +118,25 @@ def tornado(v) -> list[dict]:
     return rows
 
 
+def spin_rate_trade(v) -> list[dict]:
+    """How much the spin rate (rim acceleration cap) and hub radius cost in mass and $/kW (1 MW and 250 kW cases)."""
+    rows = []
+    for ck in ("starmind", "stampede"):
+        best_alt = min(ARCHS["pumped_loop"](CASES[ck], v)["usd_per_kw"], ARCHS["lhp"](CASES[ck], v)["usd_per_kw"])
+        for hub in (2.0, 5.0, 10.0):
+            for cap in (0.1, 0.2, 0.5, 1.0):
+                r = ARCHS["spun_ts"](CASES[ck], {**v, "ts.a_rim_max_g": cap, "ts.hub_radius_m": hub})
+                row = {"case": ck, "hub_radius_m": hub, "rim_cap_g": cap}
+                if r is None:
+                    rows.append({**row, "feasible": False})
+                    continue
+                rows.append({**row, "feasible": True, "tube_od_mm": r["tube_od_mm"], "rpm": round(r["rpm"], 2),
+                             "a_evap_g": round(r["a_evap_g"], 3), "a_inner_g": round(r["a_inner_g"], 3), "n_tubes": r["n_tubes"],
+                             "kg_per_kw": round(r["kg_per_kw"], 2), "hw_usd_per_kw": round(r["hw_usd_per_kw"]),
+                             "usd_per_kw": round(r["usd_per_kw"]), "vs_best_alternative": round(r["usd_per_kw"] / best_alt, 3)})
+    return rows
+
+
 def product_spec(res: dict, v) -> dict:
     d = res["stampede"]["spun_ts"]
     s = res["starmind"]["spun_ts"]
@@ -131,7 +150,7 @@ def product_spec(res: dict, v) -> dict:
                  "design_pressure_mpa": round(envelope.spin.props(v["ts.design_c"])["p"] / 1e6, 2),
                  "design_pressure_note": f"NH3 saturation at {v['ts.design_c']:g} degC non-operating hot case; wall = P D / (2 x 43 MPa), min 1.0 mm"},
         "panel": {"fin_alloy": "6061-T6 sheet", "fin_thickness_mm": d["fin_mm"], "tube_pitch_m": d["pitch_m"],
-                  "joining": "friction-stir welded tube saddle to fin sheet (factory)", "coating": "AZ-93-class white, both faces",
+                  "joining": "laser seam weld of the 0.3 mm fin sheet to an extruded integral tube saddle/flange (factory; 0.3 mm is below the ~0.5-1 mm FSW floor, per factory_tea)", "coating": "AZ-93-class white, both faces",
                   "radiating_sides": 2, "panel_kg_per_m2_planform": round(d["areal_kg_m2"], 2),
                   "planform_m2_per_tube": round(d["pitch_m"] * (v["ts.segment_m"] - v["ts.l_evap_m"] - v["ts.l_adiabatic_m"]), 3)},
         "fluid": {"name": "ammonia 99.999%", "charge_g_per_tube": round(d["mass"]["ammonia"] / d["n_tubes"] * 1e3, 1)},
@@ -140,7 +159,7 @@ def product_spec(res: dict, v) -> dict:
                    "panel_m2_planform_per_mw": round(d["area_m2"] / (CASES["stampede"].q_design_kw / 1e3)),
                    "tubes_per_case": {ck: res[ck]["spun_ts"]["n_tubes"] for ck in CASES},
                    "starmind_check": {"n_tubes": s["n_tubes"], "kw_per_tube": round(s["kw_per_tube"], 3)}},
-        "joints": {"factory": ["end-cap closure", "fill-tube pinch-off + seal weld", "tube-to-fin FSW"], "on_orbit": "none",
+        "joints": {"factory": ["end-cap closure", "fill-tube pinch-off + seal weld", "tube-to-fin laser seam weld"], "on_orbit": "none",
                    "evaporator_interface": "outboard 1.0 m evaporator section clamped into the rim IT-coolant manifold"},
         "flight_qa": ["proof 1.5 x MDP", "He mass-spec leak per tube", "weld CT", "NCG / thermal test", "serialization", "lot qual"],
         "volumes": "See results/space_radiators (TEA): tubes/yr = kW deployed x tubes_per_mw / 1000",
@@ -228,6 +247,7 @@ def main(quick: bool = False) -> None:
     _csv(OUT / "launch_sweep.csv", sweep)
     sc = scenarios(v)
     _csv(OUT / "scenarios.csv", sc)
+    _csv(OUT / "spin_rate_trade.csv", spin_rate_trade(v))
     T = res["stampede"]["spun_ts"]["t_sat_c"]
     _csv(OUT / "envelope_g_vs_rpm.csv", [{k: _r(x) for k, x in r.items()} for r in envelope.g_table()])
     _csv(OUT / "envelope_flooding.csv", [{k: _r(x) for k, x in r.items()} for r in envelope.flooding_table(T)])

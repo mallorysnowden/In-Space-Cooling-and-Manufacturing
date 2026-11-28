@@ -1,0 +1,8 @@
+device,pressure_kpa
+"Grooved heat pipe, r_p 0.5 mm",0.0533
+"Grooved heat pipe, r_p 0.25 mm",0.1067
+"Grooved heat pipe, r_p 0.1 mm",0.2667
+"LHP sintered wick, r_p 2 um",13.3356
+"LHP sintered wick, r_p 1 um",26.6712
+Spun disk 5->35 m at 2 rpm (slide 26),14.6468
+Spun disk 5->35 m at 4 rpm (slide 26),58.5871

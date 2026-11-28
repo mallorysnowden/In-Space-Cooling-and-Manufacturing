@@ -1,0 +1,366 @@
+{
+ "ratio_ts_vs_best_alternative": {
+  "suncatcher": 0.977,
+  "starmind": 0.918,
+  "stampede": 0.862
+ },
+ "slide26_checks": {
+  "a": {
+   "claim": "2-4 rpm gives 0.02-0.1 g at the hub for a ~70 m, 1 MW disk",
+   "rim_g_2rpm": 0.15655415414285317,
+   "rim_g_4rpm": 0.6262166165714127,
+   "radius_m_for_0p02g_at_2rpm": 4.4712962350475935,
+   "radius_m_for_0p1g_at_4rpm": 5.589120293809492,
+   "verdict": "True only at r ~ 4.5-5.6 m, i.e. the inboard (condenser) end of a 30 m tube. At the 35 m rim, where the evaporator must be, 2-4 rpm gives 0.16-0.63 g. Say 'at the inboard end'."
+  },
+  "b": {
+   "claim": "~270x the pumping pressure of a wick, so 30 m tubes work",
+   "centrifugal_kpa_2rpm": 14.646777410902574,
+   "centrifugal_kpa_4rpm": 58.5871096436103,
+   "grooved_wick_kpa": 0.10668463720478019,
+   "lhp_wick_kpa": 22.225966084329208,
+   "ratio_vs_grooved": [
+    137.29040839111838,
+    549.1616335644735
+   ],
+   "ratio_vs_lhp": [
+    0.6589939602773681,
+    2.6359758411094725
+   ],
+   "verdict": "Holds against an axially grooved heat pipe (137-549x at 2-4 rpm), but a loop heat pipe's sintered wick already gives ~22 kPa, so the spun tube is only 0.7-2.6x an LHP. Pressure head is not what limits a spun tube: counter-current flooding is. 30 m tubes also do not fit any fairing (Starship extended volume <= 22 m), so they would need an on-orbit joint.",
+   "design_note": "Our 1 MW design uses 19.1 mm x 11.9 m tubes at 1.14 kW each; flooding sets the spin at 4.9 rpm (0.35 g at the evaporator, 0.054 g at the inboard end)."
+  },
+  "c": {
+   "claim": "First test: finned thermosiphon on a turntable, 0.02-0.2 g",
+   "bond_at_0p02g_id16p6": 2.186223225988599,
+   "verdict": "Right range for the inboard-end physics (Bond number ~2-22 for a 16.6 mm bore at 0.02-0.2 g), but on a ground turntable Earth's 1 g acts ACROSS a horizontal radial tube and dominates the film, so it cannot reproduce flooding at 0.02-0.2 g axial. Pair it with a tilted-tube rig (axial g = sin(tilt): 1.1-11.5 deg gives 0.02-0.2 g) for the flooding and Bond maps, use the turntable for Coriolis and start-up, and plan a parabolic-flight or rideshare test before claiming flight performance. Flooding needs ~0.3-0.4 g at the evaporator for ~1 kW per 16.6 mm tube, so test up to ~0.5 g, not 0.2 g."
+  }
+ },
+ "starmind_calibration": {
+  "150 kW peak": {
+   "it_return_c": 111.38643017038703,
+   "radiator_mean_c": 101.88643017038703,
+   "area_m2": 109.99999996431445,
+   "area_at_base_boundary_m2": 170.6066395901622
+  },
+  "120 kW average": {
+   "it_return_c": 90.54812260903418,
+   "radiator_mean_c": 81.04812260903418,
+   "area_m2": 109.9999999984757,
+   "area_at_base_boundary_m2": 134.50039784196466
+  },
+  "note": "SpaceX published 110 m2 of liquid radiators for the 120/150 kW AI1. The model matches that only with radiators near the temperatures above, so the base IT boundary (70 degC return) is on the cool side of what SpaceX implies."
+ },
+ "fairings_m": {
+  "Falcon 9 (standard fairing)": 11.0,
+  "Starship (standard bay, 8 m usable diameter)": 17.0,
+  "Starship (extended volume)": 22.0
+ },
+ "fairing_sources": {
+  "Falcon 9 (standard fairing)": "Assumption from the Falcon user's guide envelope (~11 m usable): https://www.spacex.com/media/falcon-users-guide-2025-05-09.pdf",
+  "Starship (standard bay, 8 m usable diameter)": "Assumption (~17 m); the guide gives 8 m usable diameter: https://www.spacex.com/media/starship_users_guide_v1.pdf",
+  "Starship (extended volume)": "Starship user's guide: extended volume 'up to 22 m of height': https://www.spacex.com/media/starship_users_guide_v1.pdf"
+ },
+ "product_spec": {
+  "version": "1.0",
+  "updated": "from space_tea run",
+  "owner": "IN-SPACE worker (space_tea)",
+  "status": "Design chosen by the space_tea optimiser at the base case (min installed $/kW at $500/kg launch). Same element for all three reference cases.",
+  "tube": {
+   "alloy": "6063-T6 extrusion",
+   "internal_profile": "plain bore (spun: centrifugal return); no grooves",
+   "od_mm": 19.05,
+   "wall_mm": 1.25,
+   "id_mm": 16.55,
+   "segment_length_m": 11.9,
+   "design_pressure_mpa": 4.64,
+   "design_pressure_note": "NH3 saturation at 85 degC non-operating hot case; wall = P D / (2 x 43 MPa), min 1.0 mm"
+  },
+  "panel": {
+   "fin_alloy": "6061-T6 sheet",
+   "fin_thickness_mm": 0.3,
+   "tube_pitch_m": 0.15,
+   "joining": "laser seam weld of the 0.3 mm fin sheet to an extruded integral tube saddle/flange (factory; 0.3 mm is below the ~0.5-1 mm FSW floor, per factory_tea)",
+   "coating": "AZ-93-class white, both faces",
+   "radiating_sides": 2,
+   "panel_kg_per_m2_planform": 3.61,
+   "planform_m2_per_tube": 1.605
+  },
+  "fluid": {
+   "name": "ammonia 99.999%",
+   "charge_g_per_tube": 102.8
+  },
+  "counts": {
+   "kw_per_tube": 1.144,
+   "tubes_per_mw": 878,
+   "tube_kg_per_mw": 1972,
+   "panel_m2_planform_per_mw": 1409,
+   "tubes_per_case": {
+    "suncatcher": 88,
+    "starmind": 220,
+    "stampede": 878
+   },
+   "starmind_check": {
+    "n_tubes": 220,
+    "kw_per_tube": 1.144
+   }
+  },
+  "joints": {
+   "factory": [
+    "end-cap closure",
+    "fill-tube pinch-off + seal weld",
+    "tube-to-fin laser seam weld"
+   ],
+   "on_orbit": "none",
+   "evaporator_interface": "outboard 1.0 m evaporator section clamped into the rim IT-coolant manifold"
+  },
+  "flight_qa": [
+   "proof 1.5 x MDP",
+   "He mass-spec leak per tube",
+   "weld CT",
+   "NCG / thermal test",
+   "serialization",
+   "lot qual"
+  ],
+  "volumes": "See results/space_radiators (TEA): tubes/yr = kW deployed x tubes_per_mw / 1000"
+ },
+ "results": {
+  "suncatcher": {
+   "pumped_loop": {
+    "arch": "pumped_loop",
+    "mode": "cdu",
+    "area_m2": 116.7654,
+    "t_rad_mean_c": 60.5,
+    "q_w_m2": 856.4182,
+    "areal_kg_m2": 2.8802,
+    "kg_per_kw": 6.5388,
+    "total_kg": 653.8798,
+    "hw_usd_per_kw": 4096.8636,
+    "usd_per_kw": 7366.2624,
+    "pump_kw": 2.4209,
+    "pump_frac": 0.0242,
+    "independent_units": 8.0,
+    "capacity_lost_eol": 0.1272,
+    "pitch_m": 0.08,
+    "fin_mm": 0.3,
+    "tube_od_mm": 5.4,
+    "wall_mm": 0.7,
+    "q_abs_w_m2": 53.2791
+   },
+   "lhp": {
+    "arch": "lhp",
+    "mode": "cdu",
+    "area_m2": 117.377,
+    "t_rad_mean_c": 51.0,
+    "q_w_m2": 851.9555,
+    "areal_kg_m2": 3.0671,
+    "kg_per_kw": 5.8522,
+    "total_kg": 585.2199,
+    "hw_usd_per_kw": 3649.0307,
+    "usd_per_kw": 6575.1303,
+    "pump_kw": 0.0,
+    "pump_frac": 0.0,
+    "independent_units": 35.0,
+    "capacity_lost_eol": 0.0268,
+    "pitch_m": 0.08,
+    "fin_mm": 0.3,
+    "tube_od_mm": 6.35,
+    "wall_mm": 0.875,
+    "t_sat_c": 52.0,
+    "condenser_branches": 3.0,
+    "q_abs_w_m2": 53.2791
+   },
+   "spun_ts": {
+    "arch": "spun_ts",
+    "mode": "cdu",
+    "area_m2": 141.24,
+    "t_rad_mean_c": 53.5,
+    "q_w_m2": 708.0147,
+    "areal_kg_m2": 3.6077,
+    "kg_per_kw": 7.4236,
+    "total_kg": 742.3625,
+    "hw_usd_per_kw": 2714.2894,
+    "usd_per_kw": 6426.1018,
+    "pump_kw": 0.4006,
+    "pump_frac": 0.004,
+    "independent_units": 88.0,
+    "capacity_lost_eol": 0.0087,
+    "pitch_m": 0.15,
+    "fin_mm": 0.3,
+    "tube_od_mm": 19.05,
+    "wall_mm": 1.25,
+    "tube_id_mm": 16.55,
+    "t_sat_c": 54.5,
+    "n_tubes": 88.0,
+    "kw_per_tube": 1.1463,
+    "rpm": 4.9447,
+    "rim_radius_m": 13.9,
+    "a_evap_g": 0.3527,
+    "a_rim_g": 0.38,
+    "a_inner_g": 0.0547,
+    "coriolis_ratio": 0.087,
+    "centrifugal_head_kpa": 14.1164,
+    "q_abs_w_m2": 70.6344,
+    "usd_per_tube_flight": 365.2652
+   }
+  },
+  "starmind": {
+   "pumped_loop": {
+    "arch": "pumped_loop",
+    "mode": "cdu",
+    "area_m2": 310.1499,
+    "t_rad_mean_c": 60.5,
+    "q_w_m2": 806.0619,
+    "areal_kg_m2": 2.9819,
+    "kg_per_kw": 6.3228,
+    "total_kg": 1580.6966,
+    "hw_usd_per_kw": 2268.4764,
+    "usd_per_kw": 5429.8695,
+    "pump_kw": 6.0522,
+    "pump_frac": 0.0242,
+    "independent_units": 8.0,
+    "capacity_lost_eol": 0.1283,
+    "pitch_m": 0.1,
+    "fin_mm": 0.3,
+    "tube_od_mm": 6.0,
+    "wall_mm": 1.0,
+    "q_abs_w_m2": 55.1216
+   },
+   "lhp": {
+    "arch": "lhp",
+    "mode": "cdu",
+    "area_m2": 293.6062,
+    "t_rad_mean_c": 51.0,
+    "q_w_m2": 851.4808,
+    "areal_kg_m2": 3.0671,
+    "kg_per_kw": 6.0516,
+    "total_kg": 1512.9048,
+    "hw_usd_per_kw": 3597.224,
+    "usd_per_kw": 6623.0336,
+    "pump_kw": 0.0,
+    "pump_frac": 0.0,
+    "independent_units": 86.0,
+    "capacity_lost_eol": 0.0238,
+    "pitch_m": 0.08,
+    "fin_mm": 0.3,
+    "tube_od_mm": 6.35,
+    "wall_mm": 0.875,
+    "t_sat_c": 52.0,
+    "condenser_branches": 3.0,
+    "q_abs_w_m2": 55.1216
+   },
+   "spun_ts": {
+    "arch": "spun_ts",
+    "mode": "cdu",
+    "area_m2": 353.1,
+    "t_rad_mean_c": 53.5,
+    "q_w_m2": 708.0147,
+    "areal_kg_m2": 3.6077,
+    "kg_per_kw": 6.9426,
+    "total_kg": 1735.6506,
+    "hw_usd_per_kw": 1511.8479,
+    "usd_per_kw": 4983.1492,
+    "pump_kw": 1.0016,
+    "pump_frac": 0.004,
+    "independent_units": 220.0,
+    "capacity_lost_eol": 0.0063,
+    "pitch_m": 0.15,
+    "fin_mm": 0.3,
+    "tube_od_mm": 19.05,
+    "wall_mm": 1.25,
+    "tube_id_mm": 16.55,
+    "t_sat_c": 54.5,
+    "n_tubes": 220.0,
+    "kw_per_tube": 1.1436,
+    "rpm": 4.9329,
+    "rim_radius_m": 13.9,
+    "a_evap_g": 0.351,
+    "a_rim_g": 0.3782,
+    "a_inner_g": 0.0544,
+    "coriolis_ratio": 0.087,
+    "centrifugal_head_kpa": 14.0493,
+    "q_abs_w_m2": 72.1263,
+    "usd_per_tube_flight": 365.2652
+   }
+  },
+  "stampede": {
+   "pumped_loop": {
+    "arch": "pumped_loop",
+    "mode": "cdu",
+    "area_m2": 1320.2755,
+    "t_rad_mean_c": 60.5,
+    "q_w_m2": 757.4177,
+    "areal_kg_m2": 3.3164,
+    "kg_per_kw": 6.844,
+    "total_kg": 6844.0336,
+    "hw_usd_per_kw": 1394.8177,
+    "usd_per_kw": 4816.8345,
+    "pump_kw": 24.2089,
+    "pump_frac": 0.0242,
+    "independent_units": 8.0,
+    "capacity_lost_eol": 0.1849,
+    "pitch_m": 0.1,
+    "fin_mm": 0.3,
+    "tube_od_mm": 7.0,
+    "wall_mm": 1.5,
+    "q_abs_w_m2": 55.1216
+   },
+   "lhp": {
+    "arch": "lhp",
+    "mode": "cdu",
+    "area_m2": 1171.0993,
+    "t_rad_mean_c": 51.0,
+    "q_w_m2": 853.8986,
+    "areal_kg_m2": 3.0671,
+    "kg_per_kw": 6.5531,
+    "total_kg": 6553.1444,
+    "hw_usd_per_kw": 3573.1621,
+    "usd_per_kw": 6849.7342,
+    "pump_kw": 0.0,
+    "pump_frac": 0.0,
+    "independent_units": 341.0,
+    "capacity_lost_eol": 0.0211,
+    "pitch_m": 0.08,
+    "fin_mm": 0.3,
+    "tube_od_mm": 6.35,
+    "wall_mm": 0.875,
+    "t_sat_c": 52.0,
+    "condenser_branches": 3.0,
+    "q_abs_w_m2": 55.1216
+   },
+   "spun_ts": {
+    "arch": "spun_ts",
+    "mode": "cdu",
+    "area_m2": 1409.19,
+    "t_rad_mean_c": 53.5,
+    "q_w_m2": 709.6275,
+    "areal_kg_m2": 3.6077,
+    "kg_per_kw": 6.6752,
+    "total_kg": 6675.1984,
+    "hw_usd_per_kw": 816.4233,
+    "usd_per_kw": 4154.0225,
+    "pump_kw": 4.0064,
+    "pump_frac": 0.004,
+    "independent_units": 878.0,
+    "capacity_lost_eol": 0.0043,
+    "pitch_m": 0.15,
+    "fin_mm": 0.3,
+    "tube_od_mm": 19.05,
+    "wall_mm": 1.25,
+    "tube_id_mm": 16.55,
+    "t_sat_c": 54.5,
+    "n_tubes": 878.0,
+    "kw_per_tube": 1.1438,
+    "rpm": 4.9341,
+    "rim_radius_m": 13.9,
+    "a_evap_g": 0.3512,
+    "a_rim_g": 0.3784,
+    "a_inner_g": 0.0544,
+    "coriolis_ratio": 0.087,
+    "centrifugal_head_kpa": 14.0559,
+    "q_abs_w_m2": 72.1263,
+    "usd_per_tube_flight": 365.2652
+   }
+  }
+ }
+}

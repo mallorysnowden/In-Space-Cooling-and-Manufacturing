@@ -1,0 +1,10 @@
+case,arch,panels,panel_qa,lines,pumps,ammonia,interface_hx,solar_for_pumps,hardware_usd,launch_usd,lhp_units,tubes_and_fins,flight_qa,coating_structure,rim_hx,it_coolant_to_rim,spin_systems
+suncatcher,pumped_loop,42714,7006,67639,250000,14,6000,36313,409686,326940,,,,,,,
+suncatcher,lhp,43735,,159,,9,6000,,364903,292610,315000,,,,,,
+suncatcher,spun_ts,,,,,,,6010,271429,371181,,8709,14960,33925,6000,312,201514
+starmind,pumped_loop,109911,18609,67763,265000,53,15000,90783,567119,790348,,,,,,,
+starmind,lhp,109399,,880,,27,15000,,899306,756452,774000,,,,,,
+starmind,spun_ts,,,,,,,15024,377962,867825,,21772,37400,84812,15000,481,203472
+stampede,pumped_loop,483938,79217,68204,340000,326,60000,363134,1394818,3422017,,,,,,,
+stampede,lhp,436356,,7616,,191,60000,,3573162,3276572,3069000,,,,,,
+stampede,spun_ts,,,,,,,60096,816423,3337599,,86891,149260,338478,60000,942,120756
