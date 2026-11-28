@@ -182,11 +182,11 @@ def slide1():
         "NH₃ as costed (each TEA's charge; ice bank liquid only); deep dive 5/10 sizes the fill. Prices: S&P Global, GMK Center, BLS, EIA.")
     cols = [78, 172, 140, 86, 58, 52, 62]
     cells = [["Product", "Unit costed", "Tube", "NH₃ costed", "Units/yr", "Raw", "Factory"],
-             ["Cold storage", "12 m sealed, 25 m² wound fins", "80 × 2.4 mm 6063-T6", "0.3 kg, factory", "64,554", "$169", "$289"],
+             ["Cold storage", "12 m sealed, 25 m² wound fins", "80 × 1.9 mm 6061-T6", "0.3 kg, factory", "64,554", "$148", "$262"],
              ["Wells", "3 km string, 250 × 12 m segments", "136 × 6 mm L80 steel", "770 kg, field", "50", "$100k", "$206k"],
-             ["Permafrost", "12 m + 3 m riser, 6 m² fins", "80 × 3 mm 6063-T6", "0.4 kg, field", "1,000", "$179", "$363*"],
-             ["Glacier", "1 km unit, 84 × 12 m segments", "80 × 3.5 mm 6061-T6", "50 kg, field", "1,000", "$12.1k", "$18.8k"],
-             ["In-space", "11.9 m tube + 1.6 m² 0.3 mm fin", "19.05 × 1.25 mm 6063-T6", "0.1 kg, factory", "50,000", "$19", "$369"]]
+             ["Permafrost", "12 m + 3 m riser, 6 m² fins", "80 × 3 mm 6061-T6", "0.4 kg, field", "1,000", "$179", "$373*"],
+             ["Glacier", "1 km unit, 84 × 12 m segments", "80 × 3.5 mm 6061-T6", "50 kg, field", "1,000", "$12.1k", "$19.5k"],
+             ["In-space", "11.9 m tube + 1.6 m² 0.3 mm fin", "19.05 × 1.25 mm 6061-T6", "0.1 kg, factory", "50,000", "$19", "$370"]]
     ltable(s, f"{sid}_tab", 36, 108, cols, [24] * 6, cells, bold_cols=(0, 6))
     y0, hh, w, gap = 289, 64, 210, 9
     tcard(s, f"{sid}_c1", 36, y0, w, hh, "Index = factory-gate cost ÷ raw",
@@ -197,7 +197,7 @@ def slide1():
          "Al $5.3/kg, HRC $1.52/kg, OCTG $3.03/kg; 6,000 h/yr at OEE 0.75; $48/h; capital at 10% over 12 yr.", size=10)
     s.text(f"{sid}_note", 36, 271, 648, 16,
            [("Units/yr = base plan: 3 ice-bank sites, 50 wells, permafrost platform, glacier program, 50k space tubes (~2035). "
-             "*Pooled; $519 alone.", {})], size=9, color_="ACCENT3")
+             "*Pooled; $529 alone.", {})], size=9, color_="ACCENT3")
     reqs += s.reqs
     return reqs
 
@@ -222,11 +222,10 @@ def slide2():
         2, "COMMON VS UNIQUE (TRADE 1)",
         "Three products share one 80 mm aluminum tube; wells and space stay unique",
         "factory_tea/RESULTS.md section A1; outputs/trade1_commonality.csv, pooling.csv; src/factory_tea/products.py, trades.py. "
-        "6061-T6 for the 80 mm family is the trade-2 recommendation; the index model (deep dive 8/10) still uses the TEAs' 6063-T6 "
-        "for ice bank and permafrost.")
+        "Two factory alloys: 6061-T6 for every aluminum product, L80 for wells (trade 2, deep dive 3/10).")
     cols = [104, 252, 292]
     cells = [["Element", "Shared (who shares it)", "Unique (and why)"],
-             ["Alloy and die", "6xxx Al for 4 of 5; one 80 mm die for 3", "Wells: L80 steel, 136 mm; space: 6063-T6, 19.05 mm"],
+             ["Alloy and die", "6061-T6 for 4 of 5; one 80 mm die for 3", "Wells: L80 steel, 136 mm; space: 19.05 mm die"],
              ["Segment, caps", "12 m segments; friction-welded caps (4 of 5)", "Wells: bottom plug, top header, SS reflux rings"],
              ["Condenser", "Wound Al fins: ice bank, permafrost, glacier", "Wells: heat pump; space: 0.3 mm laser-welded fin"],
              ["Fluid and test", "NH₃ in all five; one charge and He-test design", "Field charge and decay test: wells, glacier"],
@@ -236,36 +235,50 @@ def slide2():
     s.text(f"{sid}_band", 36, 304, 648, 46,
            [("Pay-off: ", {"bold": True}),
             ("one alloy, one die set, one weld procedure and one station set for three products, so permafrost rides on "
-             "ice-bank stations (2.9× alone → 2.0× pooled). Wells share only the charging know-how and the weld-station idea.", {})],
+             "ice-bank stations (3.0× alone → 2.1× pooled). Wells share only the charging know-how and the weld-station idea.", {})],
            size=11, fill="ACCENT6", kind="ROUND_RECTANGLE")
     KEEP_ALIGN.add(f"{sid}_band")
-    check_box(f"{sid}_band", "Pay-off: one alloy, one die set, one weld procedure and one station set for three products, so permafrost rides on ice-bank stations (2.9× alone → 2.0× pooled). Wells share only the charging know-how and the weld-station idea.", 11, 648, 46)
+    check_box(f"{sid}_band", "Pay-off: one alloy, one die set, one weld procedure and one station set for three products, so permafrost rides on ice-bank stations (3.0× alone → 2.1× pooled). Wells share only the charging know-how and the weld-station idea.", 11, 648, 46)
     reqs += s.reqs
     return reqs
 
 
 # ------------------------------------------------------------------ slide 3: material and wall
 def slide3():
+    """6061 vs L80 table (Mallory's request, 2026-11-28; factory_tea @ 8ea460d trade2_materials.csv)."""
     sid, reqs, s = new_slide(
-        3, "MATERIAL AND WALL (TRADE 2)",
-        "The load that sets the wall picks the alloy: 6061 for 80 mm tube, L80 for wells",
-        "factory_tea/outputs/trade2_materials.csv; src: mechanics.py, trades.py. B31.3-style allowables, ADM welded minimums; "
-        "collapse per geowell_tea (SF 1.125); delivered = tube + freight ($0.2–10/kg; space $1,000/kg). *2.5 mm = factory_tea, 41 MPa "
-        "welded 6063 (icebank_tea: 2.4 mm at 43 MPa). In-space: 4.2 MPa at 80 °C here; space_tea uses 85 °C (4.6 MPa); 1.25 mm floor in both.")
-    cols = [76, 150, 196, 58, 168]
-    cells = [["App", "Load that sets the wall", "Wall by candidate (mm)", "Pick", "Why"],
-             ["Cold storage", "Pressure: NH₃ at 60 °C, 2.6 MPa", "6063 2.5* · 6061 1.9 · 6005A 1.9 · A333 2.0", "6061-T6", "−22% tube Al (−$33/unit); same alloy as glacier"],
-             ["Wells", "Collapse: 3 km water annulus, 29 MPa", "L80 6.0 · J55 7.8 · 6061: 11 unwelded, 22 FSW, fails fusion", "L80", "Al tube 3.5× $/m, anodic in brine; J55 fails corrosion"],
-             ["Permafrost", "Handling floor 3 mm (2.0 MPa)", "All candidates 3.0", "6061-T6", "6063 is 4% cheaper, but one alloy, one die"],
-             ["Glacier", "Collapse: ice at 1 km, 9.0 MPa", "6061 FSW 3.5 · 6063 FSW 4.6 · 6061 fusion 5.3 · A333 2.4", "6061-T6", "$41/m delivered vs $60 steel at $10/kg freight"],
-             ["In-space", "Burst 2.5 × 4.2 MPa needs 0.85; floor 1.25", "6063 1.25 · 6061 1.25 · 304L 0.5 (too heavy)", "6063-T6", "Density wins at any launch price; best to extrude"]]
-    ltable(s, f"{sid}_tab", 36, 108, cols, [27] + [37] * 5, cells, bold_cols=(0, 3), fills={(1, 3, 5, 1): "ACCENT4"})
-    s.text(f"{sid}_band", 36, 332, 648, 20,
-           [("Screens: ", {"bold": True}),
-            ("NH₃, wall ≤ 15% OD, −40 °C toughness, corrosion, space mass; then cheapest $/m, overridden for one 80 mm alloy", {})],
-           size=9.5)
+        3, "MATERIAL: 6061 VS L80 (TRADE 2)",
+        "6061 wins four of five on weight, toughness and cost; L80 wins wells on collapse",
+        "factory_tea/outputs/trade2_materials.csv (delivered = tube + freight, $0.2–10/kg; space $1,000/kg). Also screened, none better: "
+        "A333 Gr 6 low-temperature steel (+23–46% delivered), 304L (>2×), J55 (+22%, not sour-rated), duplex 2205 (~3×). "
+        "L80 is sold only in well-pipe sizes, so 80 and 19 mm L80 are notional.")
+    cols = [92, 52, 252, 252]
+    cells = [["Application", "Pick", "Why it wins (qualitative)", "6061 vs L80 (quantitative)"],
+             ["Cold storage", "6061", "All-Al unit, no galvanic couple with the fins; one alloy and die with permafrost, glacier",
+              "$10.4 vs $12.8/m delivered (−19%); 1.24 vs 3.85 kg/m; 167 vs 45 W/m·K"],
+             ["Wells", "L80", "Collapse sets the wall (29 MPa annulus); sour-service rated; matches the steel casing",
+              "6061 needs 27 mm (>15% of OD, fails) vs L80 6.0 mm; $208 vs $62/m; 25 vs 19 kg/m"],
+             ["Permafrost", "6061", "L80 fails −40 °C toughness; shared 80 mm tube; coated Al suits the wet active layer",
+              "$19.8 vs $28.7/m (−31%); 1.96 vs 5.7 kg/m; freight $3.9 vs $11.4/m"],
+             ["Glacier", "6061", "L80 fails low-T toughness; takes orbital friction-stir joints; freight decides",
+              "$41 vs $60/m (−31%); at the gate $18 vs $14/m, but freight $23 vs $46/m (2.3 vs 4.6 kg/m)"],
+             ["In-space", "6061", "L80 fails the flight-mass screen; NH₃–Al flight heritage; same alloy as the fin sheet",
+              "$190 vs $229/m at $1,000/kg; 0.19 vs 0.23 kg/m even at a 0.5 mm L80 wall"]]
+    ltable(s, f"{sid}_tab", 36, 108, cols, [27] + [39] * 5, cells, bold_cols=(0, 1), fills={(1, 1, 5, 1): "ACCENT4"})
     reqs += s.reqs
     return reqs
+
+
+def fix_alloy3():
+    """Replace deep dive 3 body with the 6061-vs-L80 table."""
+    reqs = slide3()
+    out = [{"deleteObject": {"objectId": o}} for o in ("mfd03_tab", "mfd03_band")]
+    for r in reqs:
+        k = next(iter(r))
+        if k == "duplicateObject":
+            continue
+        out.append(r)
+    return out
 
 
 def redo_objects(fn, oids):
@@ -359,15 +372,15 @@ def slide4():
     # markers: base plan 3,637 t/yr and break-even 4,239 t/yr (between category columns)
     def xv(t):
         return x0 + cw / 2 + (t / 1000 - 1) * pitch if t <= 6000 else x0 + cw / 2 + 6 * pitch
-    for oid, tv, txt, col in ((f"{sid}_mb", 3637, "Base plan\n3,637 t", "DARK2"), (f"{sid}_me", 4239, "Break-even\n4,239 t", "ACCENT2")):
+    for oid, tv, txt, col in ((f"{sid}_mb", 3383, "Base plan\n3,383 t", "DARK2"), (f"{sid}_me", 4239, "Break-even\n4,239 t", "ACCENT2")):
         xx = xv(tv)
         s.line(oid, xx, 140, xx, 226, color_=col, weight=1, dash="DOT")   # stops above the 4k bar
-    label(s, f"{sid}_mbl", xv(3637) - 72, 134, 70, 28, "Base plan\n3,637 t/yr", size=9, col="DARK2", align="END")
+    label(s, f"{sid}_mbl", xv(3383) - 72, 134, 70, 28, "Base plan\n3,383 t/yr", size=9, col="DARK2", align="END")
     label(s, f"{sid}_mel", xv(4239) + 2, 134, 76, 28, "Break-even\n4,239 t/yr", size=9, col="ACCENT2")
     label(s, f"{sid}_xl", 66, ybot + 15, 354, 16, "Al tube, kt/yr (in-house at 1k t/yr is $8.03/kg, off scale)", size=9, col="ACCENT3", align="CENTER")
-    notes = [("Toll price: ", "CRU conversion $0.90–0.95/lb (2025) plus ~$0.20/lb 2026 billet upcharge."),
+    notes = [("Toll price: ", "CRU conversion $0.90–0.95/lb (2025) plus ~$0.20/lb 2026 billet upcharge; 6061 adds $0.30/kg either way."),
              ("In-house line (assumed): ", "$18M for 8 kt/yr net (anchors $12–30M), 8 crew × 3 shifts, 85% recovery."),
-             ("Tonnage: ", "near-term 473 t/yr, base 3,637, high 9,402 (in-house then saves $1.6M/yr: $2.31 vs $2.48/kg)."),
+             ("Tonnage: ", "near-term 389 t/yr, base 3,383, high 8,558 (in-house then saves only $0.14M/yr: $2.46 vs $2.48/kg)."),
              ("So: ", "a second-order lever (≤ 5% of ice-bank unit cost). Own dies and profiles, dual-source, revisit above ~5 kt/yr.")]
     y = 108
     for i, (a, b) in enumerate(notes):
@@ -384,22 +397,22 @@ def slide5():
     sid, reqs, s = new_slide(
         5, "AMMONIA VS CO₂ (TRADE 4)",
         "NH₃ in all five: CO₂ thickens walls or cannot condense; glacier is the open case",
-        "factory_tea/outputs/trade4_fluids.csv; src: fluids.py, trades.py. Fill = vapor + liquid share at the warmest operating point. "
-        "Peng–Robinson: Psat within 1.5% of NIST, liquid density ~10–15% low, so fills read low. Deep dive 1/10 shows the charge as costed "
-        "by each TEA (ice bank 0.3 kg, liquid only); wells: geowell_tea ~770 kg. OSHA 1910.119 App. A; EPA 40 CFR 68.130.")
+        "factory_tea/outputs/trade4_fluids.csv (6061 walls); src: fluids.py, trades.py. Peng–Robinson: Psat within 1.5% of NIST, liquid "
+        "density ~10–15% low, so fills read low. Deep dive 1/10: charge as costed by each TEA (ice bank 0.3 kg, liquid only); wells: geowell "
+        "~770 kg. In-space at 80 °C; space_tea uses 85 °C (4.6 MPa); 1.25 mm floor in both. OSHA PSM; EPA RMP.")
     cols = [84, 176, 200, 188]
     cells = [["App", "NH₃: design P · Al wall · fill", "CO₂: design P · Al wall · fill", "Verdict"],
-             ["Cold storage", "2.6 MPa · 2.5 mm · 0.54 kg", "6.6 MPa · 6.0 mm · 6.3 kg", "NH₃; CO₂ is the permit fallback"],
+             ["Cold storage", "2.6 MPa · 1.9 mm · 0.56 kg", "6.6 MPa · 4.55 mm · 6.9 kg", "NH₃; CO₂ is the permit fallback"],
              ["Wells", "7.6 MPa · L80 6.0 mm · ~770 kg", "Cannot condense above 31 °C", "NH₃ only (tops run 25–50 °C)"],
-             ["Permafrost", "2.0 MPa · 3.0 mm · 0.58 kg", "5.0 MPa · 4.6 mm · 6.3 kg", "NH₃; CO₂ as customer option"],
+             ["Permafrost", "2.0 MPa · 3.0 mm · 0.58 kg", "5.0 MPa · 3.5 mm · 6.7 kg", "NH₃; CO₂ as customer option"],
              ["Glacier", "1.2 MPa · 3.5 mm · 40 kg", "7.2 MPa · 5.0 mm · 392 kg", "NH₃ base; CO₂ inert in the ice"],
              ["In-space", "4.2 MPa · 1.25 mm · 0.07 kg", "Supercritical at radiator temps", "NH₃ only (flight heritage)"]]
     ltable(s, f"{sid}_tab", 36, 108, cols, [27] * 6, cells, fills={(1, 3, 5, 1): "ACCENT4"})
     tcard(s, f"{sid}_c1", 36, 280, 318, 72, "Ammonia rules: 10,000 lb (4.5 t) per process",
-          "Ice-bank site: 6.4 t in icebank_tea (liquid only), ~11.6 t with vapor (0.54 kg × 21,518 units). "
+          "Ice-bank site: 6.4 t in icebank_tea (liquid only), ~12.1 t with vapor (0.56 kg × 21,518 units). "
           "Over the line either way if sealed units count as one process. Wells: ~770 kg each.", size=10)
     tcard(s, f"{sid}_c2", 366, 280, 318, 72, "Lever, not a recommendation",
-          "Sealed at minimum fill, an ice-bank unit sees only 1.5 MPa, not 2.6 MPa, at 60 °C: the 6063 wall drops from 2.5 mm to the 1.5 mm floor. "
+          "Sealed at minimum fill, an ice-bank unit sees only 1.5 MPa, not 2.6 MPa, at 60 °C: the 6061 wall drops from 1.9 mm to the 1.5 mm floor. "
           "Codes may demand relief or charge controls.", size=10)
     reqs += s.reqs
     return reqs
@@ -415,7 +428,7 @@ def slide6():
         "AWS Welding Journal Apr 2025 (in-space laser). Times and capex are assumptions anchored to geowell_tea (25 min/joint).")
     cols = [112, 96, 104, 106]
     cells = [["Orbital process", "TIG (wells now)", "Friction stir (glacier)", "Laser (wells NOAK)"],
-             ["6xxx Al joint", "55–60% of UTS", "70–80% of UTS", "60–65% of UTS"],
+             ["6061 joint", "55–60% of UTS", "70–80% of UTS", "60–65% of UTS"],
              ["Carbon steel", "~100%, multi-pass", "Not field-ready", "~100%, one pass"],
              ["Fit-up", "~1 mm gap OK", "Flush + mandrel", "<0.2 mm (hybrid 1)"],
              ["Capex/station", "$80–150k", "$0.6–1.5M", "$0.8–2M"],
@@ -447,7 +460,7 @@ def slide7():
              ["Cut, end prep", "Cold saw + CNC cap seat or weld bevel", "Laser or plasma", "Bevels hold orbital-weld fit-up", "0.8 min · $0.3M"],
              ["Clean, dry", "Alkaline, deoxidize, DI rinse, hot air", "Solvent degrease", "Residue becomes NCG in NH₃", "0.6 min · $1.5M"],
              ["End caps", "Rotary friction weld, ~45 s", "TIG cap weld", "Solid state, no porosity", "1.5 min · $0.9M"],
-             ["Fins", "Tension-wound 1100/3003 strip", "Extruded fin tube", "Fast, cheap (space: laser seam)", "2.5 min · $0.7M"],
+             ["Fins", "Tension-wound Al fin strip", "Extruded fin tube", "Fast, cheap (space: laser seam)", "2.5 min · $0.7M"],
              ["Leak test", "Hard-vacuum He (flight 1e-9 mbar·L/s)", "Bubble, sniffer", "Fastest, most sensitive", "1.5 min · $1.4M"],
              ["Charge, seal", "Vacuum bake, weighed NH₃, pinch-off", "Volumetric fill", "Charge sets duty and pressure", "2.0 min · $1.8M"],
              ["NCG test", "Hot bath + IR camera, every unit", "Sampling", "Catches NCG and dry-out", "0.8 min · $0.6M"]]
@@ -474,9 +487,9 @@ def slide8():
     for i, (c, txt) in enumerate(leg):
         rect(s, f"{sid}_lg{i}", lx[i], 128, 10, 10, c)
         label(s, f"{sid}_lt{i}", lx[i] + 12, 124, 210 if i == 2 else 90, 18, txt, size=9, col="ACCENT3")
-    rows = [("Cold storage", 1.0, 0.464, 0.249, "1.71×"), ("Wells (steel)", 1.0, 0.915, 0.144, "2.06×"),
-            ("Permafrost alone", 1.0, 0.467, 1.436, "2.90×"), ("Permafrost pooled", 1.0, 0.467, 0.564, "2.03×"),
-            ("Glacier", 1.0, 0.468, 0.090, "1.56×")]
+    rows = [("Cold storage", 1.0, 0.493, 0.281, "1.77×"), ("Wells (steel)", 1.0, 0.915, 0.144, "2.06×"),
+            ("Permafrost alone", 1.0, 0.516, 1.440, "2.96×"), ("Permafrost pooled", 1.0, 0.516, 0.568, "2.08×"),
+            ("Glacier", 1.0, 0.524, 0.094, "1.62×")]
     x0, k = 146, 96.0
     for r, (name, a, b, c, v) in enumerate(rows):
         y = 150 + 32 * r
@@ -489,16 +502,16 @@ def slide8():
     xr = x0 + 2.5 * k
     s.line(f"{sid}_ref", xr, 142, xr, 304, color_="ACCENT2", weight=1.25, dash="DASH")
     label(s, f"{sid}_refl", xr - 60, 304, 120, 14, "2.5× assumed in TEAs", size=9, col="ACCENT2", align="CENTER")
-    s.text(f"{sid}_take", 36, 320, 424, 30,
-           [("Semis add 0.46× to every Al product ", {"bold": True}), ("($2.48/kg toll on $5.3/kg metal); OCTG over HRC adds 0.92×. "
-             "Our own factory adds 0.09–0.25× at scale (pooled permafrost 0.56×).", {})], size=9)
+    s.text(f"{sid}_take", 36, 318, 424, 36,
+           [("Semis add 0.49–0.52× to every Al product ", {"bold": True}), ("($2.78/kg toll incl. the 6061 premium, on $5.3/kg metal); "
+             "OCTG over HRC adds 0.92×. Our factory adds 0.09–0.28× at scale (pooled permafrost 0.57×).", {})], size=9)
     tcard(s, f"{sid}_c1", 470, 104, 214, 66, "Price level = cost × 1.25",
-          "Ice bank 2.14×, wells 2.57×, permafrost 2.54× (pooled), glacier 1.95×.", size=10)
+          "Ice bank 2.22×, wells 2.57×, glacier 2.02×; permafrost 2.60× pooled (its TEA adds 25% on top of 2.5×).", size=10)
     tcard(s, f"{sid}_c2", 470, 176, 214, 94, "First of a kind (pilot line)",
-          "Cycle ×3, crew ×3, scrap cubed, capex ×0.4, plus NRE: ice bank 3.8×, wells 4.7×, glacier 6.5×, permafrost 19× (100/yr alone).",
+          "Cycle ×3, crew ×3, scrap cubed, capex ×0.4, plus NRE: ice bank 4.1×, wells 4.7×, glacier 6.6×, permafrost 19× (100/yr alone).",
           size=10, fill="ACCENT5")
-    tcard(s, f"{sid}_c3", 470, 276, 214, 78, "In-space: $369 per tube",
-          "Raw $19; consumables $138 (coating $96); capital $119; labor $41. Flight premium $169 over $200 industrial.", size=10)
+    tcard(s, f"{sid}_c3", 470, 276, 214, 78, "In-space: $370 per tube",
+          "Raw $19; consumables $138 (coating $96); capital $119; labor $41. Flight premium $169 over $201 industrial.", size=10)
     reqs += s.reqs
     return reqs
 
@@ -507,10 +520,10 @@ def slide8():
 def slide9():
     sid, reqs, s = new_slide(
         9, "ASSUMPTIONS AND SENSITIVITY",
-        "Metal price swings ice-bank cost −27%/+12%; no factory input moves it more than 5%",
+        "Metal price swings ice-bank cost −26%/+11%; no other input moves it more than 6%",
         "factory_tea/src/factory_tea/prices.py, factory.py, extrusion.py, scenarios.py; outputs/sensitivity.csv (index swings). "
         "$/unit swings re-derived with factory_tea.factory.evaluate at the same low/high values. S&P Global (Midwest premium), "
-        "CRU (2025), GMK Center (OCTG), BLS (labor).")
+        "CRU (2025), GMK Center (OCTG), BLS (labor). The +$0.30/kg 6061 extrusion premium (slower press speed) is fixed, not swept.")
     cols = [110, 72, 92, 128]
     cells = [["Input (all NOAK)", "Base", "Low / high", "Source"],
              ["Aluminum price", "$5.3/kg", "$2.85 / $6.36", "LME + Midwest premium"],
@@ -523,10 +536,10 @@ def slide9():
              ["Flight QA", "$169/tube", "$100 / $600", "Bottom-up estimate"]]
     ltable(s, f"{sid}_tab", 36, 108, cols, [24] * 9, cells, size=9, header_size=9)
     # tornado (ice bank, $/unit)
-    label(s, f"{sid}_tt", 450, 104, 234, 30, "Ice-bank unit cost, $ (base $289)\nat each input's low / high value", size=10, bold=True)
-    torn = [("Al price", 210.66, 322.98), ("Toll fee", 275.86, 302.26), ("Fin strip", 277.66, 303.31),
-            ("Station capex", 282.61, 301.96), ("No job shops", 289.06, 300.34), ("Volume", 284.50, 296.08)]
-    base, lo_v, sc, xb0 = 289.06, 208.0, 1.07, 528
+    label(s, f"{sid}_tt", 450, 104, 234, 30, "Ice-bank unit cost, $ (base $262)\nat each input's low / high value", size=10, bold=True)
+    torn = [("Al price", 193.71, 292.19), ("Fin strip", 251.05, 276.70), ("Toll fee", 251.84, 273.05),
+            ("Station capex", 256.00, 275.35), ("No job shops", 262.45, 273.72), ("Volume", 257.88, 269.46)]
+    base, lo_v, sc, xb0 = 262.45, 186.0, 1.07, 528
     xbase = xb0 + (base - lo_v) * sc
     for i, (nm, a, b) in enumerate(torn):
         y = 142 + 24 * i
@@ -541,9 +554,9 @@ def slide9():
         label(s, f"{sid}_tv{i}b", xbase + (hi - base) * sc + 1, y - 2, 36, 20, f"${hi:.0f}", size=9)
     s.line(f"{sid}_tbase", xbase, 138, xbase, 284, color_="DARK1", weight=0.75)
     s.text(f"{sid}_tn", 446, 290, 238, 62,
-           [("Also: ", {"bold": True}), ("labor $287–291, overhead $286–295, OEE none. ", {}),
-            ("Glacier: ", {"bold": True}), ("Al price $13.2k–21.2k vs $18.8k; pilot volume (20/yr) $25.3k. ", {}),
-            ("Space: ", {"bold": True}), ("station capex $314–479 per tube.", {})], size=9)
+           [("Also: ", {"bold": True}), ("labor $261–265, overhead $259–268, OEE none. ", {}),
+            ("Glacier: ", {"bold": True}), ("Al price $14.0k–22.0k vs $19.5k; pilot volume (20/yr) $26.0k. ", {}),
+            ("Space: ", {"bold": True}), ("station capex $315–480 per tube.", {})], size=9)
     reqs += s.reqs
     return reqs
 
@@ -553,13 +566,13 @@ def slide10():
     sid, reqs, s = new_slide(
         10, "INTO THE APP TEAS, AND TRUST",
         "Factory numbers move the app TEAs by single digits, except glacier (−26%)",
-        "factory_tea/src/factory_tea/app_bridges.py, scenarios.py; outputs/scenario_headlines.csv; MODEL_LIMITATIONS.md; "
-        "docs/deck_review.md. Two lines = Al (6061-T6 80 mm, 6063-T6 space) + L80 steel, price level, base volumes; "
-        "today = each TEA at 2.5×. In-space: Stampede 1 MW, high spin, $500/kg launch.")
+        "factory_tea/src/factory_tea/app_bridges.py, scenarios.py; outputs/scenario_headlines.csv; MODEL_LIMITATIONS.md. Today = each TEA "
+        "at 2.5× on its own walls (6063 for ice bank, permafrost, glacier). One all-6061 line gives the same aluminum-product costs (±0.5%), "
+        "so one vs two lines differs only in wells. Price level, base volumes; in-space Stampede 1 MW, high spin, $500/kg.")
     cols = [80, 222, 150, 196]
     cells = [["App", "What changes in the TEA", "Two lines vs today", "Caveat"],
              ["Cold storage", "2.25× on 6061 at 1.9 mm; re-optimized", "$159 vs $170/MWh (−6%)", "icebank_tea adds no margin"],
-             ["Wells", "2.95× on string, internals, guide only", "$110 vs $107/MWh (+3%)", "2.5× is not conservative for steel"],
+             ["Wells", "2.95× on string, internals, guide only", "$110 vs $107/MWh (+3%)", "One Al line: threaded string, $130/MWh"],
              ["Permafrost", "2.12× cost incl. coating, +25% margin (2.65×)", "$10.8k vs $11.0k (−3%)", "Case A; deck's $9.7k not reproduced"],
              ["Glacier", "2.05× + 83 joints × $150 + $10/kg freight", "$60.5k vs $81.6k (−26%)", "Ex-drilling, crew, camp: a floor"],
              ["In-space", "+$6 per tube (line-crew allocation)", "$4,159 vs $4,154/kW", "space_tea not re-run"]]
@@ -618,7 +631,39 @@ def fix_c():
     return out
 
 
-SLIDES = {107: fix_f, 106: fix_e, 105: fix_d, 104: fix_c, 7: slide7, 8: slide8, 9: slide9, 10: slide10, 103: fix_b, 1: slide1, 101: fix1, 2: slide2, 3: slide3, 102: fix_a, 4: slide4, 5: slide5, 6: slide6}
+def text_of(fn, oid):
+    return [r for r in fn() if "insertText" in r and r["insertText"]["objectId"] == oid and "cellLocation" not in r["insertText"]][0]["insertText"]["text"]
+
+
+def fix_g():
+    """Two factory alloys (6061-T6 + L80), factory_tea @ 8ea460d."""
+    out = []
+    out += redo_cells(slide1, "mfd01_tab", {(1, 2), (1, 5), (1, 6), (3, 2), (3, 6), (4, 6), (5, 2), (5, 6)}) + redo_objects(slide1, ["mfd01_note"])
+    out += redo_cells(slide2, "mfd02_tab", {(1, 1), (1, 2)}) + redo_objects(slide2, ["mfd02_band"]) + replace_text("mfd02_foot", foot_of(slide2, 2))
+    out += replace_text("mfd03_kicker", text_of(slide3, "mfd03_kicker")) + replace_text("mfd03_title", title_of(slide3, 3))
+    out += replace_text("mfd03_foot", foot_of(slide3, 3))
+    out += [r for r in fix_alloy3() if not any(isinstance(v, dict) and v.get("objectId") in ("mfd03_kicker", "mfd03_title", "mfd03_foot")
+                                                for v in r.values())]
+    out += redo_objects(slide4, ["mfd04_n0", "mfd04_n2", "mfd04_mb", "mfd04_mbl"])
+    out += redo_cells(slide5, "mfd05_tab", {(1, 1), (1, 2), (3, 2)}) + redo_objects(slide5, ["mfd05_c1", "mfd05_c2"]) + replace_text("mfd05_foot", foot_of(slide5, 5))
+    out += redo_cells(slide6, "mfd06_tab", {(1, 0)})
+    out += redo_cells(slide7, "mfd07_tab", {(5, 1)})
+    ids8 = [f"mfd08_s{r}{j}" for r in range(5) for j in range(3)] + [f"mfd08_rv{r}" for r in range(5)] + ["mfd08_take", "mfd08_c1", "mfd08_c2", "mfd08_c3"]
+    out += redo_objects(slide8, ids8)
+    ids9 = ["mfd09_tt"] + [f"mfd09_tl{i}" for i in range(6)] + [f"mfd09_ta{i}" for i in (0, 1, 2, 3, 5)] + [f"mfd09_tb{i}" for i in range(6)] \
+        + ["mfd09_tv0a"] + [f"mfd09_tv{i}b" for i in range(6)] + ["mfd09_tbase", "mfd09_tn"]
+    out += replace_text("mfd09_title", title_of(slide9, 9)) + replace_text("mfd09_foot", foot_of(slide9, 9)) + redo_objects(slide9, ids9)
+    out += redo_cells(slide10, "mfd10_tab", {(2, 3)}) + replace_text("mfd10_foot", foot_of(slide10, 10))
+    return out
+
+
+def fix_h():
+    """Render-check fixes after fix_g: 3/10 wells cell order (6061 first) and NBSPs. 6/10 c2 was briefly set to 5.1 mm and
+    restored to 5.3 mm (D2: mechanics.wall_for_collapse re-derived at 8ea460d still gives 5.3 mm)."""
+    return redo_cells(slide3, "mfd03_tab", {(1, 3), (2, 3)}) + redo_objects(slide6, ["mfd06_c2"])
+
+
+SLIDES = {109: fix_h, 108: fix_g, 107: fix_f, 106: fix_e, 105: fix_d, 104: fix_c, 7: slide7, 8: slide8, 9: slide9, 10: slide10, 103: fix_b, 1: slide1, 101: fix1, 2: slide2, 3: slide3, 102: fix_a, 4: slide4, 5: slide5, 6: slide6}
 
 if __name__ == "__main__":
     for n in map(int, sys.argv[1:]):

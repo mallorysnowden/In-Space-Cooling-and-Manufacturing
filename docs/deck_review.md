@@ -16,14 +16,15 @@ Slide numbers above are after insertion. The original slides 26 and 31 are now 2
 
 - **100 kW anchor:** described as "consistent with early demo orbital data centers such as Suncatcher", not as Suncatcher's published size.
 - **Spin design:** slides 27–28 show both a high-spin (4.9 rpm, 0.35 g at the evaporator) and a low-spin (2.1 rpm, ≤ 0.1 g) design to bound the problem. Low spin costs within ~1–4% of high spin in hardware but is ~20% heavier, so it loses at higher launch prices: 1.01–1.09× the best alternative at $500/kg vs 0.86–0.98× for high spin. Its business TEA is NPV −$54.1M, P(NPV > 0) 31% (high spin +$64.5M, 60%).
-- **Two manufacturing lines:** slide 36 compares one all-aluminum (6063-T6) line with two lines, aluminum (6061-T6 for 80 mm product, 6063-T6 for space) plus L80 steel for wells, each carried into its application TEA:
+- **Factory alloys (decided 28 Nov):** 6061-T6 for every aluminum product, including the in-space tube (6063-T6 is the fallback if its integral-saddle extrusion or laser seam weld gives trouble), and L80 for wells. The model, slides 34–36 and the briefing deck all use this basis.
+- **Two manufacturing lines:** slide 36 compares one all-aluminum 6061-T6 line with two lines (6061-T6 plus L80 steel for wells), each carried into its application TEA. Both use 6061-T6, so they differ only in the wells and the second line's crew:
 
-| Application | One Al line | Two lines | Today's TEA (2.5×) |
+| Application | One Al line | Two lines | Today's TEA (2.5×, own materials) |
 |---|---|---|---|
-| Cold storage, $/MWh | 163 | 159 | 170 |
-| Wells (Case B NOAK), $/MWh | infeasible welded; threaded 11 mm Al 129 | 110 | 107 |
-| Permafrost (case A), $/unit | 10.7k | 10.8k | 11.0k |
-| Glacier, $/1 km unit (ex-drilling) | 72.8k | 60.5k | 81.6k |
+| Cold storage, $/MWh | 159 | 159 | 170 |
+| Wells (Case B NOAK), $/MWh | infeasible fusion-welded; threaded 11 mm Al 130 | 110 | 107 |
+| Permafrost (case A), $/unit | 10.8k | 10.8k | 11.0k |
+| Glacier, $/1 km unit (ex-drilling) | 60.4k | 60.5k | 81.6k |
 | In-space, $/kW at $500/kg | 4,157 | 4,159 | 4,154 |
 
 Factory capex is ~$38M either way; fixed cost is $8.1M/yr for two lines vs $7.2M for one. The key assumption is ~$0.9M/yr of crew per line. Buy plain-end L80 OCTG, and the finishing too, until ~200 wells/yr.
@@ -50,8 +51,8 @@ A 28-page briefing deck explains the assumptions and analyses behind the five ne
 | "Extrude 6000-series aluminum tube" (all lines) | True for 4 of 5 lines. Wells are priced and sized as **L80 steel** in geowell_tea, and the trade supports steel: in a 3 km water-filled annulus, collapse needs ~6 mm of L80 vs ~11 mm of unwelded Al or ~22 mm with friction-stir joints; with fusion-welded joints no Al wall up to the model's 27 mm search cap passes. Aluminum would work for wells only with a gas-filled or pressure-balanced annulus. |
 | "Wells: 114 mm tube" | geowell_tea Case B uses 136 mm OD in 7-inch casing (Case A 134 mm). |
 | "glacier units >12 m get one field joint" | A ~1 km unit in 12 m segments has ~83 field joints, about 1.6M for Thwaites. Field welding, not the factory, is the glacier bottleneck. |
-| "Space: 10–25 mm grooved tube; electron-beam or friction seals; friction-stir-welded radiator panels" | Design is a plain-bore 19.05 × 1.25 mm 6063-T6 tube (grooves not needed when spun), with a 0.3 mm 6061 fin laser seam-welded to it (too thin to friction-stir). |
-| "Cost target: NOAK ≈ 2.5× raw material (range 2–3.5×)" | Bottom-up NOAK factory cost is 1.6–2.1× (1.9–2.6× with 25% SG&A and margin); FOAK with tooling is 3.8–6.5×. |
+| "Space: 10–25 mm grooved tube; electron-beam or friction seals; friction-stir-welded radiator panels" | Design is a plain-bore 19.05 × 1.25 mm 6061-T6 tube (grooves not needed when spun), with a 0.3 mm 6061 fin laser seam-welded to it (too thin to friction-stir). |
+| "Cost target: NOAK ≈ 2.5× raw material (range 2–3.5×)" | Bottom-up NOAK factory cost is 1.6–2.1× (2.0–2.6× with 25% SG&A and margin); FOAK with tooling is 4.1–6.6×. |
 
 ### Slide 32 (likely questions)
 

@@ -22,5 +22,13 @@
 
 - 27: the pumped-loop MMOD area penalty is 15–23% (was "~20%"). "No single point of failure" now reads "no shared vapor space", because the rim coolant lines are shared. High spin is 4.9–5.2 rpm.
 - 28: the headline says "Modeled" tubes. The pumping head is ~14 kPa, about 0.6× an LHP wick; "0.7–2.6×" applied to slide 26's disk. The kill threshold is below ~1 kW, which is half the predicted 1.9 kW.
-- 35: the headline now reads cost 1.6–2.1×, or 1.9–2.6× with margin, which brackets the 2.5× assumed. Wells are 2.57× at price level.
+- 35: the headline now reads cost 1.6–2.1×, or 2.0–2.6× with margin, which brackets the 2.5× assumed. Wells are 2.57× at price level.
 - 36: aluminum wells fail collapse only with fusion-welded joints; 27 mm was the search cap, and friction-stir joints pass at ~22 mm. The glacier −17% comes from 6061, not from the second line. Capex is quoted on toll extrusion.
+
+## 6061 + L80 simplification (28 Nov, afternoon)
+
+Mallory chose two factory alloys: 6061-T6 for every aluminum product (in-space included; 6063-T6 is the fallback) and L80 for wells. `factory_tea` was re-run on that basis (work/manufacturing 321467d): ice bank 6061-T6 at 1.89 mm; a +$0.30/kg 6061 extrusion premium on every aluminum line; one-line scenario all-6061. Changed numbers on the slides:
+- NOAK index: ice bank 1.8× (was 1.7×), permafrost pooled 2.1× (3.0× alone), glacier 1.6×, wells 2.1×. Price level 2.0–2.6×; FOAK 4.1–6.6×; space tube $370.
+- Base extrusion plan ~3,400 t/yr (was ~3,600).
+- Slide 36: one line and two lines differ only in wells; the glacier saving is 26% against today's TEA, not 17% against a 6063 line.
+- Briefing deep dive 3/10 is now a 6061-vs-L80 table (qualitative and quantitative reasons per application); the other screened alloys are a footnote.
