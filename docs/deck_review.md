@@ -29,6 +29,10 @@ Slide numbers above are after insertion. The original slides 26 and 31 are now 2
 Factory capex is ~$38M either way; fixed cost is $8.1M/yr for two lines vs $7.2M for one. The key assumption is ~$0.9M/yr of crew per line. Buy plain-end L80 OCTG, and the finishing too, until ~200 wells/yr.
 - The deck's $9.7k permafrost figure (heated-slab case B) was not reproduced; slide 36 uses permafrost_tea case A.
 
+### Overnight review (28 Nov)
+
+A 28-page briefing deck explains the assumptions and analyses behind the five new slides (see `docs/briefing/`). An independent fact-check led to wording fixes on new slides 27, 28, 35 and 36 in the backup deck; they are listed in `docs/briefing/README.md`. Open items are on the briefing deck's last page.
+
 ## Suggested corrections to existing slides (not applied; Mallory to decide)
 
 ### Slide 26 (in-space)
@@ -36,14 +40,14 @@ Factory capex is ~$38M either way; fixed cost is $8.1M/yr for two lines vs $7.2M
 | Current text | Suggested | Why |
 |---|---|---|
 | "2–4 rpm gives 0.02–0.1 g at the hub for a ~70 m, 1 MW disk" | "gives 0.16–0.6 g at the rim of a ~70 m disk (0.02–0.1 g near the hub)" | ω²r at the 35 m rim is 0.16–0.63 g; 0.02–0.1 g holds only at r ≈ 4.5–5.6 m. The evaporator must sit outboard, where g is highest. |
-| "~270× the pumping pressure of a wick, so 30 m tubes work" | "~100–500× a grooved heat-pipe wick; sealed 12 m tubes fit the fairing" | A loop-heat-pipe wick already gives ~23 kPa, so the spun tube is only 0.7–2.6× that. Flooding, not head, sets the spin. 30 m tubes fit no fairing (Starship ≤ ~22 m extended). |
+| "~270× the pumping pressure of a wick, so 30 m tubes work" | "~100–500× a grooved heat-pipe wick; sealed 12 m tubes fit the fairing" | A loop-heat-pipe wick already gives ~23 kPa, so slide 26's disk is only 0.7–2.6× that, and the 12 m design tube (~14 kPa) is ~0.6×. Flooding, not head, sets the spin. 30 m tubes fit no fairing (Starship ≤ ~22 m extended). |
 | "First test: finned thermosiphon on a turntable, 0.02–0.2 g. No TEA or market sizing yet." | "First tests: tilted-tube flooding rig, then turntable and parabolic flight. TEA: next slide." | On a ground turntable, Earth's 1 g acts across the tube, so the flooding limit can't be tested at the design point (~0.35 g axial). |
 
 ### Slide 31 (manufacturing appendix)
 
 | Current text | Finding |
 |---|---|
-| "Extrude 6000-series aluminum tube" (all lines) | True for 4 of 5 lines. Wells are priced and sized as **L80 steel** in geowell_tea, and the trade supports steel: in a 3 km water-filled annulus, collapse needs ~6 mm of L80 vs ~11 mm of Al, or 22–27 mm at welded joints. Aluminum would work for wells only with a gas-filled or pressure-balanced annulus. |
+| "Extrude 6000-series aluminum tube" (all lines) | True for 4 of 5 lines. Wells are priced and sized as **L80 steel** in geowell_tea, and the trade supports steel: in a 3 km water-filled annulus, collapse needs ~6 mm of L80 vs ~11 mm of unwelded Al or ~22 mm with friction-stir joints; with fusion-welded joints no Al wall up to the model's 27 mm search cap passes. Aluminum would work for wells only with a gas-filled or pressure-balanced annulus. |
 | "Wells: 114 mm tube" | geowell_tea Case B uses 136 mm OD in 7-inch casing (Case A 134 mm). |
 | "glacier units >12 m get one field joint" | A ~1 km unit in 12 m segments has ~83 field joints, about 1.6M for Thwaites. Field welding, not the factory, is the glacier bottleneck. |
 | "Space: 10–25 mm grooved tube; electron-beam or friction seals; friction-stir-welded radiator panels" | Design is a plain-bore 19.05 × 1.25 mm 6063-T6 tube (grooves not needed when spun), with a 0.3 mm 6061 fin laser seam-welded to it (too thin to friction-stir). |
