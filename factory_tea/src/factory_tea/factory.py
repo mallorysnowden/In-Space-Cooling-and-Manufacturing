@@ -41,6 +41,8 @@ STATIONS = {
     "flight_qa": Station(3.5e6, 150, True), "mark_pack_flight": Station(0.3e6, 60, True),
     # industrial-grade versions of the space element (same hardware, no cleanroom or flight QA)
     "fsw_panel_ind": Station(2.0e6, 120), "coat_ind": Station(0.8e6, 150),
+    # scenario B only (scenarios.py): shrink-fit steel tool joints on threaded aluminium well segments
+    "tool_joint_al": Station(0.8e6, 120),
 }
 
 FOAK_MODS = dict(capex=0.4, cycle=3.0, ops=3.0, yield_pow=3.0, hours=4000.0, oee=0.6)
@@ -90,12 +92,13 @@ def _step_mods(foak: bool):
     return (m["cycle"], m["ops"], m["capex"], m["yield_pow"]) if foak else (1.0, 1.0, 1.0, 1.0)
 
 
-def station_minutes(volumes: dict, foak: bool = False) -> dict:
+def station_minutes(volumes: dict, foak: bool = False, lines: dict | None = None) -> dict:
     """Total machine minutes per station type for a {line: units/yr} mix."""
+    lines = lines or LINES
     cyc, *_ = _step_mods(foak)
     out: dict[str, float] = {}
     for key, v in volumes.items():
-        for s in LINES[key].steps:
+        for s in lines[key].steps:
             out[s.station] = out.get(s.station, 0.0) + s.cycle * cyc * v
     return out
 
@@ -114,8 +117,9 @@ def station_annual_cost(minutes: dict, plant: P.Plant, foak: bool) -> dict:
     return out
 
 
-def al_tube_tonnes(volumes: dict) -> float:
-    return sum(LINES[k].al_tube_kg * v for k, v in volumes.items()) / 1000
+def al_tube_tonnes(volumes: dict, lines: dict | None = None) -> float:
+    lines = lines or LINES
+    return sum(lines[k].al_tube_kg * v for k, v in volumes.items()) / 1000
 
 
 # FOAK non-recurring cost (tooling, dies, fixtures, process qualification, first-article and certification)
@@ -126,16 +130,21 @@ FOAK_NRE = {"icebank": (3.0e6, 21_518), "wells": (2.0e6, 10), "permafrost": (1.0
 
 def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: str = "auto",
              plant: P.Plant = P.Plant(), foak: bool = False, al_price: float = P.AL_US,
-             jobshop: bool = True) -> Result:
+             jobshop: bool = True, lines: dict | None = None, toll_only: tuple = (),
+             ext_premium: dict | None = None) -> Result:
     """Index of one line at `volume` units/yr. `pool` = {line: units/yr} sharing stations and the press
-    (must include this line); default = this line alone."""
-    line: Line = LINES[key]
+    (must include this line); default = this line alone.
+    Scenario options (scenarios.py): `lines` replaces the product-line table; lines in `toll_only` always buy
+    toll tube and are left out of the pooled press tonnage (a section the in-house press cannot make);
+    `ext_premium` = {line: extra $/kg of extruded tube} for a slower or dearer alloy (6061 vs 6063)."""
+    lines = lines or LINES
+    line: Line = lines[key]
     pool = dict(pool) if pool else {key: volume}
     pool[key] = volume
     cyc, ops_mod, _, ypow = _step_mods(foak)
     # stations shared within the pool (only lines of the same family share a station type)
-    fam_pool = {k: v for k, v in pool.items() if LINES[k].family == line.family}
-    minutes = station_minutes(fam_pool, foak)
+    fam_pool = {k: v for k, v in pool.items() if lines[k].family == line.family}
+    minutes = station_minutes(fam_pool, foak, lines)
     costs = station_annual_cost(minutes, plant, foak)
     capital = 0.0
     jobshop_steps = []
@@ -155,12 +164,16 @@ def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: st
     energy = sum(s.kwh for s in line.steps) * plant.elec_usd_kwh
     cons = sum(s.cons for s in line.steps)
     # semi-finished conversion
-    al_pool_t = al_tube_tonnes({k: v for k, v in pool.items() if LINES[k].al_tube_kg > 0})
+    al_pool_t = al_tube_tonnes({k: v for k, v in pool.items() if lines[k].al_tube_kg > 0 and k not in toll_only},
+                               lines)
     if line.al_tube_kg > 0:
         if foak:
             ext_usd, mode = X.toll_usd_kg(small_lot=True), "toll (small lot)"
+        elif key in toll_only:
+            ext_usd, mode = X.toll_usd_kg(), "toll (section beyond in-house press)"
         else:
             ext_usd, mode = X.best_usd_kg(al_pool_t, extrusion, plant=plant, al_price=al_price)
+        ext_usd += (ext_premium or {}).get(key, 0.0)
     else:
         ext_usd, mode = 0.0, "n/a"
     semis = (line.al_tube_kg * ext_usd + line.al_misc_kg * X.toll_usd_kg()
@@ -179,13 +192,13 @@ def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: st
 
 
 def scenario(volumes: dict, pooled: bool, extrusion: str = "auto", foak: bool = False,
-             plant: P.Plant = P.Plant(), jobshop: bool = True) -> dict[str, Result]:
+             plant: P.Plant = P.Plant(), jobshop: bool = True, **kw) -> dict[str, Result]:
     out = {}
     for k, v in volumes.items():
         if v <= 0:
             continue
         out[k] = evaluate(k, v, pool=volumes if pooled else None, extrusion=extrusion, plant=plant, foak=foak,
-                          jobshop=jobshop)
+                          jobshop=jobshop, **kw)
     return out
 
 

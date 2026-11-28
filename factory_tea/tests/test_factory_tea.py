@@ -142,3 +142,75 @@ def test_glacier_field_joint_count():
     # 83 joints x 12 min = 16.6 h + 1,000 m / 300 m/h = 3.33 h -> 19.9 h per unit
     assert g["station_hours_per_unit"] == pytest.approx(19.9, abs=0.05)
     assert W.joint_hours_per_unit("wells", 249) == pytest.approx(249 * 25 / 60)
+
+
+# ---------------------------------------------------------------------- scenarios: one line vs two lines
+from factory_tea import scenarios as S  # noqa: E402
+
+
+def test_scenario_line_variants_by_hand():
+    # icebank_tea wall_m(): 2.6 MPa x 40 mm / 55 MPa (6061-T6 welded allowable) = 1.891 mm
+    assert S.ICE_WALL_6061 == pytest.approx(0.001891, abs=1e-6)
+    # Al string, 136 x 27.2 mm x 3,000 m: 2700 x pi/4 x (0.136^2 - 0.0816^2) x 3000 = 75.3 t
+    assert S.WELLS_AL.al_tube_kg == pytest.approx(2700 * math.pi / 4 * (0.136 ** 2 - 0.0816 ** 2) * 3000, rel=1e-9)
+    assert S.WELLS_AL.al_tube_kg / 1000 == pytest.approx(75.3, abs=0.1)
+    assert S.WELLS_AL.steel_tube_kg == 0 and S.WELLS_AL.family != "steel"
+
+
+def test_defaults_unchanged_by_scenario_options():
+    # the scenario keywords must not move the published pooled indices
+    r = F.scenario({k: LINES[k].volume["base"] for k in APPS}, pooled=True)
+    assert r["icebank"].index == pytest.approx(1.71, abs=0.01)
+    assert r["wells"].index == pytest.approx(2.06, abs=0.01)
+
+
+def test_one_line_vs_two_lines_structure():
+    b, c = S.line_results("B"), S.line_results("C")
+    assert set(b["lines"]) == {"aluminium"} and set(b["lines"]["aluminium"]["products"]) == set(APPS)
+    assert set(c["lines"]) == {"aluminium", "steel"} and c["lines"]["steel"]["products"] == ["wells"]
+    # the Al well tube cannot run on the 7-8 inch press: always toll, kept out of the press tonnage
+    assert b["products"]["wells"]["extrusion"].startswith("toll")
+    assert b["lines"]["aluminium"]["al_tube_t_yr"] < 5_000
+    # each line carries its own fixed crew
+    assert c["lines"]["steel"]["fixed_staff_usd_yr"] == S.LINE_STAFF_USD
+
+
+def test_two_lines_beat_one_line_where_material_changes():
+    b, c = S.line_results("B")["products"], S.line_results("C")["products"]
+    assert c["wells"]["price_usd"] < 0.5 * b["wells"]["price_usd"]       # steel string vs 75 t Al string
+    assert c["icebank"]["price_usd"] < b["icebank"]["price_usd"]         # 1.9 mm 6061 beats 2.4 mm 6063
+    assert c["glacier"]["price_usd"] < 0.85 * b["glacier"]["price_usd"]  # 3.5 mm 6061 vs 4.6 mm 6063
+    assert abs(c["space"]["price_usd"] / b["space"]["price_usd"] - 1) < 0.02   # same element either way
+
+
+def test_price_level_index_is_cost_plus_sga():
+    p = S.line_results("C")["products"]["icebank"]
+    assert p["index_price"] == pytest.approx(p["index_cost"] * 1.25)
+
+
+def test_glacier_unit_basis_by_hand():
+    from factory_tea import app_bridges as A
+    ix = {"B": S.line_results("B")["products"], "C": S.line_results("C")["products"]}
+    g = A.glacier(ix)["C"]
+    hand = ix["C"]["glacier"]["price_usd"] + 83 * 150 + 10 * (LINES["glacier"].al_kg + 50) + 50 * 0.6
+    assert g["usd_per_unit"] == pytest.approx(hand)
+    assert g["thwaites_usd"] == pytest.approx(19_000 * hand)
+
+
+def test_scenario_headlines_consistent():
+    # outputs/scenario_headlines.json is written by app_bridges.py (needs the moonshot TEAs; ~2 min)
+    import json
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[1] / "outputs" / "scenario_headlines.json"
+    if not path.exists():
+        pytest.skip("run python -m factory_tea.app_bridges first")
+    r = json.loads(path.read_text())
+    ib, gw, gl = r["icebank"], r["geowell"], r["glacier"]
+    assert ib["A"]["usd_mwh"] == pytest.approx(170, abs=1)          # icebank_tea RESULTS.md: 170 vs 259
+    assert ib["C"]["usd_mwh"] < ib["B"]["usd_mwh"] < ib["A"]["usd_mwh"]
+    assert gw["A"]["noak_usd_mwh"] == pytest.approx(107.1, abs=0.2)  # geowell lever step 1
+    assert gw["A"]["all_levers_usd_mwh"] == pytest.approx(69.0, abs=0.2)
+    assert not gw["B"]["feasible"] and gw["B_threaded"]["feasible"]
+    assert gw["B_threaded"]["noak_usd_mwh"] > gw["C"]["noak_usd_mwh"]
+    for s in ("A", "B", "C"):
+        assert gl[s]["usd_per_km2"] == pytest.approx(60 * gl[s]["usd_per_unit"])

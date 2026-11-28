@@ -13,6 +13,15 @@ Read before quoting a number. This is a screening model. No vendor quotes were o
 - **Pooling** shares stations only within a station family (the 80 mm aluminum lines). It assumes fixtures handle the different lengths and fin sets without significant changeover time.
 - **No working capital, inventory, warranty or depreciation of buildings beyond a 30-year capital charge.**
 
+## One line vs two lines (scenarios.py, app_bridges.py)
+
+- **The cost of a second line is one assumed term:** a fixed crew of $0.9M/yr per production line (line manager, quality/NDT lead, process and maintenance engineers, EHS, planner; ~7 FTE), on top of the 5% variable plant overhead, allocated to products by factory cost. A co-located steel bay sharing site services might need half of it. A bought-out line carries $0.25M/yr of supplier quality.
+- **Scenario B's aluminium well string** is costed on the station set of the steel string with Al mass; field welds stay at geowell's $150/joint, which is optimistic for a 27 mm Al wall. The threaded variant assumes ~$500 per segment of shrink-fit steel tool joints (aluminium drill-pipe practice) and is a feasibility bound, not a design. The 136 mm heavy-wall Al tube is bought at the toll price because the 7–8 inch press assumed here cannot extrude it.
+- **Only factory-made items change** in the app TEAs. In geowell the scenario index scales the string, internals and condensate guide; the surface condenser, safety system and coupling stay at 2.5. icebank_tea applies its index to the small steel rack too.
+- **Glacier** has no moonshot hardware TEA: the per-unit figure is hardware + 83 joints × $150 + $10/kg freight + field NH3, ex hot-water drilling, field crew and camp, so it is a floor on installed cost.
+- **Permafrost B/C** use the factory cost-level index on each case's raw material, so the single factory unit (12 m + 3 m, 6 m² fins) stands in for the case designs (pad loops, 18 m inclined, sloped road units).
+- **In-space** takes space_tea's $/kW (work/in-space @ d52cf5b) and adds only the scenario change in factory cost per tube; it does not rerun space_tea.
+
 ## Trade studies
 
 - **Allowables are approximate.** Welded aluminum allowables follow ASME B31.3-style rules with Aluminum Design Manual welded minimums. Steel allowables approximate B31.3 Table A-1. A code review (B31.3, ASME VIII, ISO 5149 / ASHRAE 15 for refrigerant-containing units, NASA-STD-5019/AFSPCMAN for flight pressure hardware) is needed before any design freeze.

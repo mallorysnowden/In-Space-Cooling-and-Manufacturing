@@ -355,6 +355,9 @@ def write_results_md(summary, bd, pool, sens, common, mats, extr, fluids, ff, gl
           "### Field welding (limited to orbital TIG, orbital FSW, orbital laser)", "", _md(W.ATTRIBUTES), "",
           _md(joints, ["app", "desc", "orbital TIG", "orbital FSW", "orbital laser", "recommend", "why"]), "",
           "Minutes per joint = weld + set-up + PAUT (lowering excluded); blank = not applicable.", ""]
+    sc = OUT / "scenario_section.md"   # written by app_bridges.py (needs the moonshot TEAs)
+    if sc.exists():
+        L += [sc.read_text().rstrip(), ""]
     if figs:
         L += ["## Charts", ""] + [f"![{f}](outputs/{f})" for f in figs]
     (ROOT / "RESULTS.md").write_text("\n".join(L) + "\n")

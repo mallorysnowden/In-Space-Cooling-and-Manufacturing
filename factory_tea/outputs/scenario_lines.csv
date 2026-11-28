@@ -1,0 +1,15 @@
+volumes,scenario,line,products,capex_musd,capex_stations_musd,capex_building_musd,capex_press_musd,fixed_musd_yr,fixed_staff_musd_yr,stations_bought,utilisation,extrusion,press_tube_t_yr,output_factory_cost_musd_yr
+base,B,aluminium,icebank wells permafrost glacier space,64.68,27.8,10.08,26.8,13.76,0.9,18,0.529,inhouse / toll (section beyond in-house press),4308,93.14
+base,B_threaded,aluminium,icebank wells permafrost glacier space,65.74,28.6,10.34,26.8,13.94,0.9,19,0.508,inhouse / toll (section beyond in-house press),4308,84.02
+base,C,aluminium,icebank permafrost glacier space,32.65,24.8,7.85,0.0,6.36,0.9,13,0.634,toll,3383,55.22
+base,C,steel,wells,5.22,3.0,2.22,0.0,1.7,0.9,5,0.082,n/a,0,10.9
+base,C_wells_outsourced,aluminium,icebank permafrost glacier space,32.65,24.8,7.85,0.0,6.36,0.9,13,0.634,toll,3383,55.22
+base,C_wells_outsourced,steel,wells,0.0,0.0,0.0,0.0,0.25,0.25,0,0.0,n/a,0,10.3
+base,B_toll_extrusion,aluminium,icebank wells permafrost glacier space,37.88,27.8,10.08,0.0,7.16,0.9,18,0.529,toll / toll (section beyond in-house press),4308,93.27
+near-term,B,aluminium,icebank wells permafrost glacier space,12.5,8.3,4.2,0.0,2.9,0.9,11,0.073,toll / toll (section beyond in-house press),487,16.24
+near-term,B_threaded,aluminium,icebank wells permafrost glacier space,13.57,9.1,4.47,0.0,3.07,0.9,12,0.068,toll / toll (section beyond in-house press),487,14.56
+near-term,C,aluminium,icebank permafrost glacier space,7.28,5.3,1.98,0.0,2.1,0.9,6,0.104,toll,389,8.56
+near-term,C,steel,wells,5.22,3.0,2.22,0.0,1.7,0.9,5,0.016,n/a,0,2.85
+near-term,C_wells_outsourced,aluminium,icebank permafrost glacier space,7.28,5.3,1.98,0.0,2.1,0.9,6,0.104,toll,389,8.56
+near-term,C_wells_outsourced,steel,wells,0.0,0.0,0.0,0.0,0.25,0.25,0,0.0,n/a,0,2.17
+near-term,B_toll_extrusion,aluminium,icebank wells permafrost glacier space,12.5,8.3,4.2,0.0,2.9,0.9,11,0.073,toll / toll (section beyond in-house press),487,16.24
