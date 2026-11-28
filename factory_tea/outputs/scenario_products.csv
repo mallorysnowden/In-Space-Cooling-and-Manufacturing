@@ -1,0 +1,51 @@
+volumes,scenario,app,line,unit,units_per_yr,raw_usd,factory_cost_usd,price_usd,index_cost,index_price,extrusion,al_kg,steel_kg
+base,B,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",64554,168.75,290.96,363.71,1.724,2.155,inhouse,31.8,0.0
+base,B,wells,aluminium,"well string (3,000 m Al 136 x 27.2 mm, orbital-welded, 250 x 12 m segments)",50,411724.66,640856.45,801070.56,1.557,1.946,toll (section beyond in-house press),75306.5,0.0
+base,B,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,365.78,457.22,2.046,2.557,inhouse,33.7,0.0
+base,B,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),1000,15633.63,24229.33,30286.67,1.55,1.937,inhouse,2949.7,0.0
+base,B,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,372.45,465.56,19.196,23.995,inhouse,3.6,0.0
+base,B_threaded,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",64554,168.75,291.27,364.08,1.726,2.157,inhouse,31.8,0.0
+base,B_threaded,wells,aluminium,"well string (3,000 m Al 136 x 11.0 mm, threaded steel tool joints, 250 x 12 m segments)",50,198044.29,457034.3,571292.87,2.308,2.885,toll (section beyond in-house press),34989.5,0.0
+base,B_threaded,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,366.16,457.7,2.048,2.56,inhouse,33.7,0.0
+base,B_threaded,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),1000,15633.63,24254.52,30318.15,1.551,1.939,inhouse,2949.7,0.0
+base,B_threaded,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,372.83,466.04,19.216,24.02,inhouse,3.6,0.0
+base,C,icebank,aluminium,"sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",64554,147.96,266.4,333.01,1.8,2.251,toll,27.9,0.0
+base,C,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,378.74,473.43,2.118,2.648,toll,33.7,0.0
+base,C,glacier,aluminium,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),1000,12078.04,19795.56,24744.46,1.639,2.049,toll,2278.9,0.0
+base,C,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,374.96,468.71,19.326,24.157,toll,3.6,0.0
+base,C,wells,steel,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",50,100065.28,236092.67,295115.83,2.359,2.949,n/a,0.0,57708
+base,C_wells_outsourced,icebank,aluminium,"sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",64554,147.96,266.4,333.01,1.8,2.251,toll,27.9,0.0
+base,C_wells_outsourced,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,378.74,473.43,2.118,2.648,toll,33.7,0.0
+base,C_wells_outsourced,glacier,aluminium,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),1000,12078.04,19795.56,24744.46,1.639,2.049,toll,2278.9,0.0
+base,C_wells_outsourced,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,374.96,468.71,19.326,24.157,toll,3.6,0.0
+base,C_wells_outsourced,wells,steel,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",50,100065.28,210989.5,263736.88,2.109,2.636,n/a,0.0,57708
+base,B_toll_extrusion,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",64554,168.75,291.53,364.42,1.728,2.159,toll,31.8,0.0
+base,B_toll_extrusion,wells,aluminium,"well string (3,000 m Al 136 x 27.2 mm, orbital-welded, 250 x 12 m segments)",50,411724.66,640848.14,801060.17,1.556,1.946,toll (section beyond in-house press),75306.5,0.0
+base,B_toll_extrusion,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,366.65,458.32,2.051,2.563,toll,33.7,0.0
+base,B_toll_extrusion,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),1000,15633.63,24315.36,30394.2,1.555,1.944,toll,2949.7,0.0
+base,B_toll_extrusion,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),50000,19.4,372.51,465.64,19.199,23.999,toll,3.6,0.0
+near-term,B,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",21518,168.75,312.49,390.61,1.852,2.315,toll,31.8,0.0
+near-term,B,wells,aluminium,"well string (3,000 m Al 136 x 27.2 mm, orbital-welded, 250 x 12 m segments)",10,411724.66,740896.43,926120.54,1.799,2.249,toll (section beyond in-house press),75306.5,0.0
+near-term,B,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",300,178.8,501.9,627.37,2.807,3.509,toll,33.7,0.0
+near-term,B,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),20,15633.63,27314.21,34142.76,1.747,2.184,toll,2949.7,0.0
+near-term,B,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),5000,19.4,461.77,577.21,23.8,29.75,toll,3.6,0.0
+near-term,B_threaded,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",21518,168.75,314.37,392.96,1.863,2.329,toll,31.8,0.0
+near-term,B_threaded,wells,aluminium,"well string (3,000 m Al 136 x 11.0 mm, threaded steel tool joints, 250 x 12 m segments)",10,198044.29,567649.42,709561.78,2.866,3.583,toll (section beyond in-house press),34989.5,0.0
+near-term,B_threaded,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",300,178.8,504.92,631.16,2.824,3.53,toll,33.7,0.0
+near-term,B_threaded,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),20,15633.63,27479.04,34348.8,1.758,2.197,toll,2949.7,0.0
+near-term,B_threaded,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),5000,19.4,464.56,580.7,23.944,29.929,toll,3.6,0.0
+near-term,C,icebank,aluminium,"sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",21518,147.96,297.8,372.25,2.013,2.516,toll,27.9,0.0
+near-term,C,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",300,178.8,536.08,670.1,2.998,3.748,toll,33.7,0.0
+near-term,C,glacier,aluminium,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),20,12078.04,23512.67,29390.83,1.947,2.433,toll,2278.9,0.0
+near-term,C,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),5000,19.4,483.54,604.42,24.922,31.152,toll,3.6,0.0
+near-term,C,wells,steel,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",10,100065.28,375359.29,469199.12,3.751,4.689,n/a,0.0,57708
+near-term,C_wells_outsourced,icebank,aluminium,"sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",21518,147.96,297.8,372.25,2.013,2.516,toll,27.9,0.0
+near-term,C_wells_outsourced,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",300,178.8,536.08,670.1,2.998,3.748,toll,33.7,0.0
+near-term,C_wells_outsourced,glacier,aluminium,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),20,12078.04,23512.67,29390.83,1.947,2.433,toll,2278.9,0.0
+near-term,C_wells_outsourced,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),5000,19.4,483.54,604.42,24.922,31.152,toll,3.6,0.0
+near-term,C_wells_outsourced,wells,steel,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",10,100065.28,241552.75,301940.94,2.414,3.017,n/a,0.0,57708
+near-term,B_toll_extrusion,icebank,aluminium,"sealed unit (80 mm x 12 m, 25 m2 wound fins)",21518,168.75,312.49,390.61,1.852,2.315,toll,31.8,0.0
+near-term,B_toll_extrusion,wells,aluminium,"well string (3,000 m Al 136 x 27.2 mm, orbital-welded, 250 x 12 m segments)",10,411724.66,740896.43,926120.54,1.799,2.249,toll (section beyond in-house press),75306.5,0.0
+near-term,B_toll_extrusion,permafrost,aluminium,"thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",300,178.8,501.9,627.37,2.807,3.509,toll,33.7,0.0
+near-term,B_toll_extrusion,glacier,aluminium,1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser),20,15633.63,27314.21,34142.76,1.747,2.184,toll,2949.7,0.0
+near-term,B_toll_extrusion,space,aluminium,tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin),5000,19.4,461.77,577.21,23.8,29.75,toll,3.6,0.0

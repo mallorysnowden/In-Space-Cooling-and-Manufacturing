@@ -4,9 +4,13 @@ Process trade studies and a bottom-up factory cost model for the one-factory, co
 
 ```bash
 cd factory_tea
-python -m pytest                              # 24 tests, each module checks a number by hand
+python -m pytest                              # 31 tests, each module checks a number by hand
 PYTHONPATH=src python -m factory_tea.run      # writes outputs/*.csv, *.json, *.png and RESULTS.md
+PYTHONPATH=src python -m factory_tea.app_bridges   # one line vs two lines, carried into each app TEA (~2 min)
 ```
+
+`app_bridges` imports `icebank_tea`, `geowell_tea` and `permafrost_tea` read-only (from `MOONSHOT_DIR`, the merged
+repo root, or the default checkout) and writes only to `factory_tea/outputs/scenario_*` and RESULTS.md section C.
 
 Python 3.11+, numpy and scipy; matplotlib is optional (charts). Start with **`RESULTS.md`**, then read **`MODEL_LIMITATIONS.md`**.
 
@@ -28,6 +32,14 @@ Python 3.11+, numpy and scipy; matplotlib is optional (charts). Start with **`RE
 5. **Pooling matters for the small lines, not the ice bank.** Permafrost alone costs 2.9× (5.4× at near-term volumes). Pooled with ice-bank stations it costs 2.0× (2.7×), and a glacier pilot drops from 2.1× to 1.7×. The ice bank has scale by itself.
 6. **Buy extrusion first.** Toll extrusion costs $2.48/kg above metal (CRU conversion $0.90–0.95/lb plus the 2026 billet upcharge). One in-house 7–8 inch line breaks even at ~4,200 t/yr of tube. The base mix (3 ice-bank sites a year, a glacier program, 50k space tubes) is ~3,600 t/yr. Own the dies and profiles, dual-source, and revisit above ~5 kt/yr.
 7. **Glacier units need ~83 field joints each, not one** (slide 31). The full Thwaites program is ~1.6M orbital-FSW joints and ~210 station-seasons, i.e. ~22 field weld stations for 10 seasons. Field joining, not the factory, is the glacier bottleneck.
+8. **Two lines (aluminium + steel) beat one all-aluminium line** (RESULTS.md section C). The steel line is what
+   keeps the well string feasible (an all-Al string fails collapse in geowell Case B; threaded Al is 17% dearer at
+   NOAK), and it costs only its ~$0.9M/yr crew (capex is ~$38M either way). Moving the 80 mm family from 6063 to
+   6061-T6, which a single line could also do, cuts glacier installed cost 17% ($60.5k vs $72.8k per 1 km unit;
+   Thwaites $1.15B vs $1.38B ex-drilling) and ice-bank cooling 2% ($159 vs $163/MWh; $170 at the repo's 2.5x).
+   Space moves <0.1%. The steel line should buy plain-end OCTG and, until ~200 wells/yr, its finishing too
+   (2.64x vs 2.95x in house at 8% utilisation). Against the repo's 2.5x, geowell Case B rises 3% ($110 vs $107/MWh
+   at NOAK): a bought OCTG string alone is 2.0x HRC, so 2.5x is not conservative for steel.
 
 ## Ready-to-paste section for the thermosyphon-moonshot README
 
