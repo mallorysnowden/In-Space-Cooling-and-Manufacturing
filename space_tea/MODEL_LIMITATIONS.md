@@ -45,4 +45,4 @@ This is a screening trade. It compares three architectures on one consistent bas
 - **Two architectures are left out:**
   - Pumped two-phase loops, which are the likely incumbent upgrade.
   - Integrated solar/compute/radiator panels with vapour chambers (see the arXiv "reduced-mass orbital AI inference" concept). Both deserve a follow-up.
-- **The three reference cases are anchors, not the companies' designs.** Suncatcher's 100 kW is the brief's anchor (Google says "a data center rack" per satellite).
+- **The three reference cases are anchors, not the companies' designs.** Suncatcher-class 100 kW is consistent with early demo orbital data centers such as Suncatcher; it is not Google's published figure.

@@ -39,7 +39,7 @@ class Case:
 CASES = {
     "suncatcher": Case(
         "suncatcher", "Google Suncatcher", 100.0, 100.0, 650.0, 3.0, 4, 1_500.0, "New Glenn (first full-size mission, early 2029)",
-        "100 kW is the brief's anchor; Google says each satellite carries 'a data center rack'. ~81-satellite clusters flying "
+        "Suncatcher-class 100 kW, consistent with early demo orbital data centers such as Suncatcher (Google: 'a data center rack' per satellite). ~81-satellite clusters flying "
         "within ~1 km, free-space optical links, dawn-dusk SSO ~650 km.",
         "https://research.google/blog/exploring-a-space-based-scalable-ai-infrastructure-system-design/ ; "
         "https://www.dawnliphardt.com/project-suncatcher-google-tests-its-tpus-in-space/ (New Glenn, Q1 2029)"),

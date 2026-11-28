@@ -8,7 +8,7 @@ This is a self-contained app, laid out like `permafrost_tea`. It compares three 
 
 It runs three reference cases:
 
-- Google Suncatcher (100 kW)
+- Google Suncatcher (Suncatcher-class 100 kW, consistent with early demo orbital data centers)
 - SpaceX Starmind AI1 (250 kW peak / 175 kW average)
 - Cowboy Space Stampede (1 MW)
 
@@ -40,3 +40,7 @@ Start with `RESULTS.md`, then `MODEL_LIMITATIONS.md`. The business TEA built on 
 - `src/space_tea/props.py` is copied from `geowell_tea/src/geowell_tea/fluids.py`.
 - The flooding criterion follows `geowell_tea/src/geowell_tea/thermosiphon.py` (`_limits`).
 - Conventions follow `docs/framework.md` and `inputs/conventions.toml`.
+
+## Two spin designs (bounds)
+
+The trade is run for a high-spin design (base: 4.9 rpm, 13.9 m rim, 0.35 g at the evaporator) and a low-spin design held to slide 26's 0.02–0.1 g regime (2.1–2.2 rpm, 16.9 m rim, 25.4 mm tubes). `PYTHONPATH=src python -m space_tea.run --two-designs` writes `outputs/two_designs.csv` and regenerates `../inputs/space_radiators_lowspin.toml` for the business TEA (`python scripts/run_tea.py space_radiators --inputs inputs/space_radiators_lowspin.toml --out results/space_radiators_lowspin`). Results are in RESULTS.md §4b.

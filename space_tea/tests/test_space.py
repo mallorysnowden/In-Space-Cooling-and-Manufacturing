@@ -93,3 +93,30 @@ def test_lhp_capillary_budget():
     r = lhp(CASES["starmind"], V)
     assert r["independent_units"] >= math.ceil(250 / V["lhp.q_max_kw"])
     assert r["cap_head_kpa"] == pytest.approx(2 * spin.props(r["t_sat_c"])["sigma"] / 1.2e-6 / 1e3, rel=1e-6)
+
+
+def test_low_spin_design_by_hand():
+    """Low-spin bound (inboard end 5 m, rim <= 0.1 g): kinematics and wall checked by hand."""
+    from space_tea.run import DESIGNS, _design_overrides
+    v = {**V, **_design_overrides("low_spin")}
+    r = spun_ts(CASES["stampede"], v)
+    hi = spun_ts(CASES["stampede"], V)
+    R = 5.0 + V["ts.segment_m"]                       # 16.9 m
+    assert r["rim_radius_m"] == pytest.approx(R)
+    assert r["a_rim_g"] <= 0.1 + 1e-9
+    # rpm from the evaporator acceleration at r_e = R - l_evap: omega = sqrt(a / r)
+    r_e = R - V["ts.l_evap_m"]
+    omega = math.sqrt(r["a_evap_g"] * 9.80665 / r_e)
+    assert r["rpm"] == pytest.approx(omega * 60 / (2 * math.pi), rel=1e-6)
+    # inboard acceleration scales with radius: a_in = a_evap * 5 / r_e  (~0.026 g)
+    assert r["a_inner_g"] == pytest.approx(r["a_evap_g"] * 5.0 / r_e, rel=1e-6)
+    assert 0.02 <= r["a_inner_g"] <= 0.1 and 2.0 < r["rpm"] < 2.4
+    # wall: P D / (2 x 43 MPa) at the 85 degC hot case = 1.37 mm for 25.4 mm, rounded up to 1.5 mm
+    p = spin.props(V["ts.design_c"])["p"]
+    assert r["tube_od_mm"] == pytest.approx(25.4)
+    assert p * 0.0254 / (2 * 43e6) == pytest.approx(1.37e-3, abs=0.02e-3)
+    assert r["wall_mm"] == pytest.approx(1.5)
+    # heavier than high spin by > 1 kg/kW, hardware cost within 5%
+    assert r["kg_per_kw"] - hi["kg_per_kw"] > 1.0
+    assert abs(r["hw_usd_per_kw"] / hi["hw_usd_per_kw"] - 1) < 0.05
+    assert DESIGNS["low_spin"]["ts.a_rim_max_g"] == 0.1

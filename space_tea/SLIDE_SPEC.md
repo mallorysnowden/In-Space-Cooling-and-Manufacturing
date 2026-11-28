@@ -44,7 +44,7 @@ Use native shapes only: rectangles for bars, a rounded rectangle for the kill bo
 2. **880 sealed tubes, no single point of failure.** One micrometeoroid hit costs ~0.1% of capacity. A pumped loop has 8 valve zones and needs ~20% extra area for the same P90 risk.
 3. **Spin tax.** Despinning optical links (~$50k per terminal) erases the gain for tight-formation clusters like Suncatcher. Stampede (no crosslinks) fits best.
 
-**Footnote:** Own TEA (space_tea). IT coolant 70/60 °C, dawn-dusk SSO, NOAK factory costs (factory_tea), P90 MMOD margin, 5-yr life; each option re-optimized per case. Reference loads: Suncatcher 100 kW (Google: "a data center rack" per satellite); Starmind AI1 250 kW peak (SpaceX); Stampede 1 MW (Cowboy Space). Launch: Falcon 9 ~$3,600/kg (TechCrunch, Feb 2026); Starship target ~$100/kg.
+**Footnote:** Own TEA (space_tea). IT coolant 70/60 °C, dawn-dusk SSO, NOAK factory costs (factory_tea), P90 MMOD margin, 5-yr life; each option re-optimized per case. Reference loads: Suncatcher-class 100 kW, consistent with early demo orbital data centers; Starmind AI1 250 kW peak (SpaceX); Stampede 1 MW (Cowboy Space). Launch: Falcon 9 ~$3,600/kg (TechCrunch, Feb 2026); Starship target ~$100/kg.
 
 ---
 
