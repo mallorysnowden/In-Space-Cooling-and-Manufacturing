@@ -3,12 +3,12 @@
 Scenario A: moonshot baseline. Each TEA uses its own materials at the assumed finished/raw index of 2.5
             (a price-level index: it is what the developer pays).
 Scenario B: one all-aluminium line, as deck slide 31 implies ("extrude 6000-series aluminium tube" for all
-            five products). One alloy (6063-T6) and one billet stock; the well string becomes aluminium and is
+            five products). One alloy (6061-T6) and one billet stock; the well string becomes aluminium and is
             sized for collapse (fusion-welded joints: 27.2 mm wall, see trades.py), so it weighs 75 t per well.
-Scenario C: two lines, each application on its most suitable material.
-            Al line: 6061-T6 for the 80 mm family (ice bank 1.9 mm, permafrost 3.0 mm, glacier 3.5 mm) and
-            6063-T6 for the 19.05 mm space tube. Steel line: API 5CT L80 well strings (6 mm), bought as
+Scenario C: two lines. Al line: 6061-T6 for every aluminium product (ice bank 1.9 mm, permafrost 3.0 mm,
+            glacier 3.5 mm, space 1.25 mm). Steel line: API 5CT L80 well strings (6 mm), bought as
             plain-end seamless OCTG and finished in house (cut/bevel, clean, internals, insulation, pack).
+            B and C differ only in the wells and the second line's crew (simplified to 6061 vs L80, 2026-11-28).
 
 The B and C indices come from the same bottom-up factory model (factory.evaluate), pooled per production line,
 plus a fixed crew per line (LINE_STAFF_USD: line manager, quality/NDT lead, process and maintenance engineers,
@@ -29,8 +29,8 @@ from .products import GLACIER, ICEBANK, LINES, N_SEG_WELL, PERMAFROST, SPACE, WE
 
 SCENARIOS = ("A", "B", "C")
 LABELS = {"A": "Moonshot baseline (index 2.5, repo materials)",
-          "B": "One all-aluminium line (6063-T6 everywhere; Al well string)",
-          "C": "Two lines: aluminium (6061-T6 80 mm, 6063-T6 space) + steel (L80 wells)"}
+          "B": "One all-aluminium line (6061-T6 everywhere; Al well string)",
+          "C": "Two lines: aluminium (6061-T6) + steel (L80 wells)"}
 REPO_INDEX = 2.5
 LINE_STAFF_USD = 0.9e6          # fixed crew per production line, $/yr (assumption; see module docstring)
 OUTSOURCED_STAFF_USD = 0.25e6   # supplier-quality / programme crew when every step of a line is bought out
@@ -44,8 +44,7 @@ WELL_WALL_AL_WELDED = 0.0272                          # trade2: 6061/6063-T6, fu
 WELL_WALL_AL_THREADED = 0.011                         # parent-metal 6061-T6 (threaded joints, no weld softening)
 WELL_LEN = 3000.0
 
-ICEBANK_6061 = replace(ICEBANK, unit="sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",
-                       al_tube_kg=_tube_kg(0.080, ICE_WALL_6061, 12.0))
+ICEBANK_6061 = ICEBANK                                # base ice bank is 6061-T6 1.9 mm since 2026-11-28
 GLACIER_6063 = replace(GLACIER, unit="1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser)",
                        al_tube_kg=_tube_kg(0.080, GL_WALL_6063, 1000.0))
 
@@ -68,10 +67,10 @@ WELLS_AL = _al_well(WELL_WALL_AL_WELDED, threaded=False)
 WELLS_AL_THREADED = _al_well(WELL_WALL_AL_THREADED, threaded=True)
 
 LINE_SETS = {
-    "B": {"icebank": ICEBANK, "wells": WELLS_AL, "permafrost": PERMAFROST, "glacier": GLACIER_6063,
+    "B": {"icebank": ICEBANK, "wells": WELLS_AL, "permafrost": PERMAFROST, "glacier": GLACIER,
           "space": SPACE},
     "B_threaded": {"icebank": ICEBANK, "wells": WELLS_AL_THREADED, "permafrost": PERMAFROST,
-                   "glacier": GLACIER_6063, "space": SPACE},
+                   "glacier": GLACIER, "space": SPACE},
     "C": {"icebank": ICEBANK_6061, "wells": WELLS, "permafrost": PERMAFROST, "glacier": GLACIER, "space": SPACE},
 }
 # production line -> products on it
@@ -83,10 +82,10 @@ PRODUCTION_LINES = {
 MATERIAL = {
     "A": {"icebank": "6063-T6, 2.4 mm", "wells": "L80 steel, 6 mm", "permafrost": "6063-T6, 3.0 mm",
           "glacier": "6063-T6, 4.6 mm", "space": "6063-T6, 1.25 mm"},
-    "B": {"icebank": "6063-T6, 2.4 mm", "wells": "6063/6061-T6, 27.2 mm welded", "permafrost": "6063-T6, 3.0 mm",
-          "glacier": "6063-T6, 4.6 mm", "space": "6063-T6, 1.25 mm"},
+    "B": {"icebank": "6061-T6, 1.9 mm", "wells": "6061-T6, 27.2 mm welded", "permafrost": "6061-T6, 3.0 mm",
+          "glacier": "6061-T6, 3.5 mm", "space": "6061-T6, 1.25 mm"},
     "C": {"icebank": "6061-T6, 1.9 mm", "wells": "L80 steel, 6 mm", "permafrost": "6061-T6, 3.0 mm",
-          "glacier": "6061-T6, 3.5 mm", "space": "6063-T6, 1.25 mm"},
+          "glacier": "6061-T6, 3.5 mm", "space": "6061-T6, 1.25 mm"},
 }
 NEAR_TERM = {"icebank": 21_518, "wells": 10, "permafrost": 300, "glacier": 20, "space": 5_000}
 BASE = {k: LINES[k].volume["base"] for k in ("icebank", "wells", "permafrost", "glacier", "space")}
@@ -95,8 +94,7 @@ BASE = {k: LINES[k].volume["base"] for k in ("icebank", "wells", "permafrost", "
 # extrusion.py (well below the ~10+ needed for wrought properties); it needs a >=12 inch press (Hydro Cressona
 # class, ~$54M) or seamless drawn tube, so it is bought at the toll price and kept out of the in-house tonnage.
 TOLL_ONLY = {"B": ("wells",), "B_threaded": ("wells",), "C": ()}
-PREMIUM = {"B": {}, "B_threaded": {},
-           "C": {"icebank": EXT_PREMIUM_6061, "permafrost": EXT_PREMIUM_6061, "glacier": EXT_PREMIUM_6061}}
+PREMIUM = {"B": None, "B_threaded": None, "C": None}   # None = factory default: 6061-T6 premium on every Al line
 
 
 def _plant() -> P.Plant:

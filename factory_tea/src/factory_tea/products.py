@@ -5,12 +5,15 @@ Unit designs come from thermosyphon-moonshot b7a3baa wherever a TEA exists:
   0.474 kg/m2, 1 kg caps/fill port/insert, 0.033 kg NH3 per m of evaporator; 21,518 units per 100 MW site).
 - wells: geowell_tea outputs/case_b_nd (L80 string 136 mm x 6 mm x 3,000 m, 57.7 t steel, ~0.8-1.0 km factory
   aerogel, stepped reflux 1.4 kg/m stainless, ~770 kg NH3, 12 m segments).
-- permafrost: permafrost_tea model.py/cases.py (6063, 80 mm x 3 mm, 12 m evaporator + 3 m riser -> one field
+- permafrost: permafrost_tea model.py/cases.py (80 mm x 3 mm; built here in 6061-T6, the common factory alloy, 12 m evaporator + 3 m riser -> one field
   joint, 6 m2 radiator for a thermopile, coated buried section).
 - glacier: deck slides 23-25 (~1 km units, evaporator ~20 m above the bed, 170-300 W/unit, ~19,000 units for
   Thwaites). No TEA in the repo; the wall comes from mechanics (ice overburden) in trades.py.
-- space: siphon-shared/space_product_spec.json (IN-SPACE worker): 6063-T6 19.05 x 1.25 mm x 11.9 m tube,
+- space: siphon-shared/space_product_spec.json (IN-SPACE worker): 19.05 x 1.25 mm x 11.9 m tube (6061-T6 since v1.1),
   6061-T6 0.6 mm fin at 0.15 m pitch, white coating, 40 g NH3.
+
+Factory aluminium is 6061-T6 for every product (one alloy, one billet stock; decision 2026-11-28); its
+slower press speed is priced as AL_EXT_PREMIUM on extruded tube (factory.evaluate). Wells are L80 steel.
 
 Factory steps are per unit at NOAK (automated stations). Cycle = machine minutes per unit; ops = operators
 attending the station while it runs; cons = consumables $/unit (incl. bought-in coating material, caps
@@ -71,9 +74,9 @@ def _tube_kg(od, t, length, rho=P.RHO_AL):
 
 
 # ------------------------------------------------------------------------------------------------ icebank
-ICE_WALL = 0.0024   # icebank_tea wall_m(): 2.6 MPa x 0.04 m / 43 MPa = 2.42 mm
+ICE_WALL = 2.6 * 0.040 / 55.0   # icebank_tea wall_m() with the 6061-T6 welded allowable: 2.6 MPa x 0.04 m / 55 MPa = 1.89 mm
 ICEBANK = Line(
-    "icebank", "Seasonal cold storage (ice bank)", "sealed unit (80 mm x 12 m, 25 m2 wound fins)",
+    "icebank", "Seasonal cold storage (ice bank)", "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",
     al_tube_kg=_tube_kg(0.080, ICE_WALL, 12.0), al_strip_kg=25 * 0.474, al_misc_kg=1.0,
     fluid_kg_factory=0.033 * 9.0,
     steps=[Step("cut_prep", 0.8, 0.5, 0.3, 0.2, 0.998), Step("clean", 0.6, 0.5, 0.8, 2.5, 0.999),
@@ -100,7 +103,7 @@ WELLS = Line(
 
 # -------------------------------------------------------------------------------------------- permafrost
 PERMAFROST = Line(
-    "permafrost", "Permafrost stabilization", "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",
+    "permafrost", "Permafrost stabilization", "thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",
     al_tube_kg=_tube_kg(0.080, 0.003, 15.0), al_strip_kg=6 * 0.474, al_misc_kg=1.5, fluid_kg_field=0.033 * 12,
     steps=[Step("cut_prep", 1.2, 0.5, 0.5, 0.3, 0.998), Step("clean", 0.9, 0.5, 1.0, 3.0, 0.999),
            Step("end_close", 1.5, 0.5, 3.0, 0.8, 0.995), Step("fin_wind", 1.0, 0.5, 0.2, 0.6, 0.995),
@@ -129,7 +132,7 @@ GLACIER = Line(
 SPACE_FIN_AREA = 1.605         # m2 planform per tube (space_product_spec.json v1.0: 0.15 m pitch, net of the tube)
 SPACE_FIN_T = 0.0003           # 0.3 mm 6061-T6 fin sheet (v1.0; was 0.6 mm in v0.1)
 SPACE = Line(
-    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
+    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
     al_tube_kg=0.189 * 11.9, al_strip_kg=SPACE_FIN_T * SPACE_FIN_AREA * 2700, al_misc_kg=0.1, fluid_kg_factory=0.1028,
     steps=[Step("clean_flight", 2.0, 1.0, 2.0, 1.0, 0.999), Step("end_close_flight", 3.0, 1.0, 3.0, 1.0, 0.99),
            Step("fsw_panel", 15.0, 0.5, 4.0, 6.0, 0.99),   # tube-to-fin seam join (laser seam weld on a 0.3 mm sheet)

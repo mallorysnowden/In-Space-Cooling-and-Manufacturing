@@ -18,6 +18,7 @@ from dataclasses import dataclass, replace
 
 from . import extrusion as X
 from . import prices as P
+from .materials import ALLOYS
 from .products import LINES, Line
 
 
@@ -128,6 +129,11 @@ FOAK_NRE = {"icebank": (3.0e6, 21_518), "wells": (2.0e6, 10), "permafrost": (1.0
             "glacier": (1.5e6, 50), "space": (8.0e6, 5_000), "space_ind": (3.0e6, 5_000)}
 
 
+# 6061-T6 extrudes at about half the speed of 6063-T6; the factory alloy is 6061-T6, so every extruded tube carries
+# this conversion premium unless a scenario passes its own `ext_premium`.
+AL_EXT_PREMIUM = ALLOYS["6061-T6"].usd_kg_tube - ALLOYS["6063-T6"].usd_kg_tube   # +$0.30/kg
+
+
 def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: str = "auto",
              plant: P.Plant = P.Plant(), foak: bool = False, al_price: float = P.AL_US,
              jobshop: bool = True, lines: dict | None = None, toll_only: tuple = (),
@@ -136,7 +142,7 @@ def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: st
     (must include this line); default = this line alone.
     Scenario options (scenarios.py): `lines` replaces the product-line table; lines in `toll_only` always buy
     toll tube and are left out of the pooled press tonnage (a section the in-house press cannot make);
-    `ext_premium` = {line: extra $/kg of extruded tube} for a slower or dearer alloy (6061 vs 6063)."""
+    `ext_premium` = {line: extra $/kg of extruded tube}; None = AL_EXT_PREMIUM on every Al line (6061-T6)."""
     lines = lines or LINES
     line: Line = lines[key]
     pool = dict(pool) if pool else {key: volume}
@@ -173,7 +179,7 @@ def evaluate(key: str, volume: float, *, pool: dict | None = None, extrusion: st
             ext_usd, mode = X.toll_usd_kg(), "toll (section beyond in-house press)"
         else:
             ext_usd, mode = X.best_usd_kg(al_pool_t, extrusion, plant=plant, al_price=al_price)
-        ext_usd += (ext_premium or {}).get(key, 0.0)
+        ext_usd += AL_EXT_PREMIUM if ext_premium is None else ext_premium.get(key, 0.0)
     else:
         ext_usd, mode = 0.0, "n/a"
     semis = (line.al_tube_kg * ext_usd + line.al_misc_kg * X.toll_usd_kg()

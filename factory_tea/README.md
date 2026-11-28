@@ -18,28 +18,29 @@ Python 3.11+, numpy and scipy; matplotlib is optional (charts). Start with **`RE
 
 | | Ice bank | Wells | Permafrost | Glacier | In-space |
 |---|---|---|---|---|---|
-| NOAK index, factory cost (pooled "one factory") | **1.7×** | **2.1×** | **2.0×** (2.9× alone) | **1.55×** | $369/tube (raw is only $19) |
-| Price-level index (+25% SG&A and margin) | 2.1× | 2.6× | 2.5× | 1.9× | $461/tube |
-| FOAK index incl. tooling/qualification NRE | 3.8× | 4.7× | 19× at 100 units/yr | 6.5× | ~$3,200/tube |
-| Tube material | 6061-T6 (6063-T6 today) | **L80 steel** | 6061-T6 / 6063-T6 | 6061-T6 | 6063-T6 |
+| NOAK index, factory cost (pooled "one factory") | **1.8×** | **2.1×** | **2.1×** (3.0× alone) | **1.6×** | $370/tube (raw is only $19) |
+| Price-level index (+25% SG&A and margin) | 2.2× | 2.6× | 2.6× | 2.0× | $462/tube |
+| FOAK index incl. tooling/qualification NRE | 4.1× | 4.7× | 19× at 100 units/yr | 6.6× | ~$3,200/tube |
+| Tube material | 6061-T6 | **L80 steel** | 6061-T6 | 6061-T6 | 6061-T6 |
 | Fluid | NH3 (CO2 fallback) | NH3 only | NH3 (CO2 option) | NH3 (CO2 option) | NH3 only |
 | Field joints per unit | 0 | 249 | 0–2 | **83** | 0 |
 
-1. **The repo's 2.5× is conservative for aluminum products and about right for steel.** Bottom-up NOAK factory cost is 1.55–2.0× raw for the aluminum lines (pooled) and 2.1× for the steel well string. Adding 25% SG&A and margin gives 1.9–2.6× at price level. `permafrost_tea` applies 2.5×, adds $12/m of bought-in coating, then adds a 25% margin, about 1.6× this model's price-level hardware cost. That's conservative: it understates the platform's advantage over the incumbent. `icebank_tea` applies 2.5× with no margin, which is slightly conservative as a price (2.1× here).
-2. **The index is not invariant to metal price.** Most conversion cost is fixed dollars, so the same ice-bank unit reads 2.3× at the world aluminum price ($2.85/kg) and 1.7× at the US tariff price. TEAs should carry conversion as $/kg or $/unit, not only as a multiplier.
+1. **The repo's 2.5× is conservative for aluminum products and about right for steel.** Bottom-up NOAK factory cost is 1.6–2.1× raw for the aluminum lines (pooled, all 6061-T6) and 2.1× for the steel well string. Adding 25% SG&A and margin gives 2.0–2.6× at price level. `permafrost_tea` applies 2.5×, adds $12/m of bought-in coating, then adds a 25% margin, about 1.6× this model's price-level hardware cost. That's conservative: it understates the platform's advantage over the incumbent. `icebank_tea` applies 2.5× with no margin, which is slightly conservative as a price (2.2× here).
+2. **The index is not invariant to metal price.** Most conversion cost is fixed dollars, so the same ice-bank unit reads 2.4× at the world aluminum price ($2.85/kg) and 1.8× at the US tariff price. TEAs should carry conversion as $/kg or $/unit, not only as a multiplier.
 3. **Wells stay steel, and deck slide 31 should change.** In a 3 km water-filled annulus, collapse sets the wall. L80 needs 6 mm (reproducing geowell). 6061-T6 aluminum needs 11 mm with no weld softening, and 22–27 mm at welded joints. That costs 3× more per meter, shrinks the bore, and makes the string anodic to the steel casing in brine.
-4. **The common platform is the 80 mm aluminum family plus a shared NH3 charging, test and orbital-weld kit.** Ice bank, permafrost and glacier can share one alloy (6061-T6), one die set and most stations. Wells share only charging know-how and the orbital weld station concept. In-space shares the alloy family and extrusion supply, but needs its own cleanroom cell.
-5. **Pooling matters for the small lines, not the ice bank.** Permafrost alone costs 2.9× (5.4× at near-term volumes). Pooled with ice-bank stations it costs 2.0× (2.7×), and a glacier pilot drops from 2.1× to 1.7×. The ice bank has scale by itself.
-6. **Buy extrusion first.** Toll extrusion costs $2.48/kg above metal (CRU conversion $0.90–0.95/lb plus the 2026 billet upcharge). One in-house 7–8 inch line breaks even at ~4,200 t/yr of tube. The base mix (3 ice-bank sites a year, a glacier program, 50k space tubes) is ~3,600 t/yr. Own the dies and profiles, dual-source, and revisit above ~5 kt/yr.
+4. **The common platform is the 80 mm aluminum family plus a shared NH3 charging, test and orbital-weld kit.** Ice bank, permafrost and glacier share one alloy (6061-T6), one die set and most stations; the space tube uses the same alloy (6061-T6 since 2026-11-28; 6063-T6 is the fallback). Wells share only charging know-how and the orbital weld station concept. In-space shares the alloy and extrusion supply, but needs its own cleanroom cell.
+5. **Pooling matters for the small lines, not the ice bank.** Permafrost alone costs 3.0× (5.4× at near-term volumes). Pooled with ice-bank stations it costs 2.1× (2.7×), and a glacier pilot drops from 2.2× to 1.8×. The ice bank has scale by itself.
+6. **Buy extrusion first.** Toll extrusion costs $2.48/kg above metal (CRU conversion $0.90–0.95/lb plus the 2026 billet upcharge). One in-house 7–8 inch line breaks even at ~4,200 t/yr of tube. The base mix (3 ice-bank sites a year, a glacier program, 50k space tubes) is ~3,400 t/yr. Own the dies and profiles, dual-source, and revisit above ~5 kt/yr.
 7. **Glacier units need ~83 field joints each, not one** (slide 31). The full Thwaites program is ~1.6M orbital-FSW joints and ~210 station-seasons, i.e. ~22 field weld stations for 10 seasons. Field joining, not the factory, is the glacier bottleneck.
-8. **Two lines (aluminium + steel) beat one all-aluminium line** (RESULTS.md section C). The steel line is what
-   keeps the well string feasible (an all-Al string fails collapse in geowell Case B; threaded Al is 17% dearer at
-   NOAK), and it costs only its ~$0.9M/yr crew (capex is ~$38M either way). Moving the 80 mm family from 6063 to
-   6061-T6, which a single line could also do, cuts glacier installed cost 17% ($60.5k vs $72.8k per 1 km unit;
-   Thwaites $1.15B vs $1.38B ex-drilling) and ice-bank cooling 2% ($159 vs $163/MWh; $170 at the repo's 2.5x).
-   Space moves <0.1%. The steel line should buy plain-end OCTG and, until ~200 wells/yr, its finishing too
-   (2.64x vs 2.95x in house at 8% utilisation). Against the repo's 2.5x, geowell Case B rises 3% ($110 vs $107/MWh
-   at NOAK): a bought OCTG string alone is 2.0x HRC, so 2.5x is not conservative for steel.
+8. **Two lines (aluminium + steel) beat one all-aluminium line, because of the wells** (RESULTS.md section C).
+   Both set-ups use 6061-T6 for every aluminium product (decision 2026-11-28), so they differ only in the well string
+   and the second line's crew. An all-Al string fails collapse in geowell Case B with fusion-welded joints, and a
+   threaded Al string is ~18% dearer at NOAK ($129.6 vs $110.1/MWh). The steel line costs only its ~$0.9M/yr crew
+   (capex is ~$38M either way). Against the repo's 2.5x with today's 6063 walls, 6061-T6 cuts glacier installed cost
+   26% ($60.5k vs $81.6k per 1 km unit; Thwaites $1.15B vs $1.55B ex-drilling), ice-bank cooling 6% ($159 vs
+   $170/MWh) and permafrost 3%; space moves +0.1%. The steel line should buy plain-end OCTG and, until ~200 wells/yr,
+   its finishing too. Geowell Case B rises 3% ($110 vs $107/MWh at NOAK): a bought OCTG string alone is 2.0x HRC, so
+   2.5x is not conservative for steel.
 
 ## Ready-to-paste section for the thermosyphon-moonshot README
 

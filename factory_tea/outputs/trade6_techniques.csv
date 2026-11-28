@@ -1,5 +1,5 @@
 step,chosen,alternatives,why
-Tube forming,"Porthole-die extrusion, 6063-T6 press-quenched + aged (6061-T6 for glacier)",Seamless (drawn) tube for higher codes; steel: buy OCTG (wells),Lowest cost per kg; internal grooves/stepped profiles in one pass; seam welds acceptable at these pressures (code check)
+Tube forming,"Porthole-die extrusion, 6061-T6 press-quenched + aged",Seamless (drawn) tube for higher codes; steel: buy OCTG (wells),Lowest cost per kg; internal grooves/stepped profiles in one pass; seam welds acceptable at these pressures (code check)
 Cutting / end prep,Cold saw + CNC end-prep (cap seat or weld bevel),Laser/plasma cut,Repeatable bevels hold fit-up for orbital welds
 Cleaning / drying,Alkaline clean + deoxidise + DI rinse + hot-air dry (precision clean for space),Solvent vapour degrease,NH3 tolerates no water/oil: residues make non-condensable gas
 End closure,Rotary friction welding of machined caps (EB or friction for flight),TIG cap welds,"Solid state, ~45 s, no porosity, fully automatic"

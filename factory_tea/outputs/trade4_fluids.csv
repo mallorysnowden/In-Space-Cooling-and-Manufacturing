@@ -1,11 +1,11 @@
 app,fluid,condenses at t_op_max,t_op_max_c,t_max_c,psat_at_t_op_max_mpa,design_p_code_mpa,design_p_charge_limited_mpa,al_alloy,al_wall_mm,al_kg_per_m,steel_alloy,steel_wall_mm,steel_kg_per_m,charge_kg_per_unit
-icebank,NH3,True,10.0,60.0,0.61,2.62,1.5,6063-T6,2.49,1.64,ASTM A333 Gr 6,2.0,3.85,0.54
-icebank,CO2,True,10.0,60.0,4.51,6.55,6.55,6063-T6,6.0,3.77,ASTM A333 Gr 6,2.0,3.85,6.3
-wells,NH3,True,50.0,110.0,2.04,7.63,3.96,6063-T6,27.2,25.1,API 5CT L80-1,6.0,19.24,402.44
+icebank,NH3,True,10.0,60.0,0.61,2.62,1.5,6061-T6,1.87,1.24,ASTM A333 Gr 6,2.0,3.85,0.56
+icebank,CO2,True,10.0,60.0,4.51,6.55,6.55,6061-T6,4.55,2.91,ASTM A333 Gr 6,2.0,3.85,6.85
+wells,NH3,True,50.0,110.0,2.04,7.63,3.96,6061-T6,27.2,25.1,API 5CT L80-1,6.0,19.24,402.44
 wells,CO2,False,50.0,110.0,,,,,,,,,,
-permafrost,NH3,True,0.0,50.0,0.43,2.04,1.29,6063-T6,3.0,1.96,ASTM A333 Gr 6,3.0,5.7,0.58
-permafrost,CO2,True,0.0,50.0,3.48,4.98,4.98,6063-T6,4.64,2.96,ASTM A333 Gr 6,3.0,5.7,6.29
+permafrost,NH3,True,0.0,50.0,0.43,2.04,1.29,6061-T6,3.0,1.96,ASTM A333 Gr 6,3.0,5.7,0.58
+permafrost,CO2,True,0.0,50.0,3.48,4.98,4.98,6061-T6,3.5,2.27,ASTM A333 Gr 6,3.0,5.7,6.7
 glacier,NH3,True,-2.0,30.0,0.4,1.17,1.17,6061-T6,3.5,2.27,ASTM A333 Gr 6,2.4,4.59,39.52
 glacier,CO2,True,-2.0,30.0,3.3,7.22,4.32,6061-T6,4.99,3.17,ASTM A333 Gr 6,2.4,4.59,392.22
-space,NH3,True,60.0,80.0,2.62,4.16,3.67,6063-T6,1.25,0.19,ASTM A333 Gr 6,0.5,0.23,0.07
+space,NH3,True,60.0,80.0,2.62,4.16,3.67,6061-T6,1.25,0.19,ASTM A333 Gr 6,0.5,0.23,0.07
 space,CO2,False,60.0,80.0,,,,,,,,,,

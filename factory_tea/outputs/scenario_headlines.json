@@ -21,27 +21,27 @@
    "icebank": {
     "line": "aluminium",
     "volume": 64554,
-    "raw_usd": 168.75489185795962,
-    "factory_usd": 290.964348841745,
-    "index_cost": 1.724183196340457,
-    "index_price": 2.1552289954255714,
-    "price_usd": 363.70543605218126,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 31.806922992067854,
+    "raw_usd": 147.96203682490307,
+    "factory_usd": 264.8068829382735,
+    "index_cost": 1.7896947664463658,
+    "index_price": 2.2371184580579575,
+    "price_usd": 331.00860367284184,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 27.88374279715152,
     "steel_kg": 0.0,
-    "unit": "sealed unit (80 mm x 12 m, 25 m2 wound fins)"
+    "unit": "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)"
    },
    "wells": {
     "line": "aluminium",
     "volume": 50,
     "raw_usd": 411724.6590646092,
-    "factory_usd": 640856.4494536299,
-    "index_cost": 1.556517044448058,
-    "index_price": 1.9456463055600728,
-    "price_usd": 801070.5618170374,
+    "factory_usd": 665309.0928302731,
+    "index_cost": 1.615907811647178,
+    "index_price": 2.0198847645589724,
+    "price_usd": 831636.3660378414,
     "extrusion": "toll (section beyond in-house press)",
-    "extrusion_usd_kg": 2.4801587301587302,
+    "extrusion_usd_kg": 2.780158730158731,
     "al_kg": 75306.53944615269,
     "steel_kg": 0.0,
     "unit": "well string (3,000 m Al 136 x 27.2 mm, orbital-welded, 250 x 12 m segments)"
@@ -50,154 +50,24 @@
     "line": "aluminium",
     "volume": 1000,
     "raw_usd": 178.79640137449456,
-    "factory_usd": 365.7796506367518,
-    "index_cost": 2.0457886614318097,
-    "index_price": 2.557235826789762,
-    "price_usd": 457.22456329593973,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 33.73517007065935,
-    "steel_kg": 0.0,
-    "unit": "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
-   },
-   "glacier": {
-    "line": "aluminium",
-    "volume": 1000,
-    "raw_usd": 15633.627242346209,
-    "factory_usd": 24229.33419703233,
-    "index_cost": 1.5498216646360392,
-    "index_price": 1.9372770807950488,
-    "price_usd": 30286.66774629041,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 2949.7409891219263,
-    "steel_kg": 0.0,
-    "unit": "1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser)"
-   },
-   "space": {
-    "line": "aluminium",
-    "volume": 50000,
-    "raw_usd": 19.402175,
-    "factory_usd": 372.44556782592036,
-    "index_cost": 19.196073008614775,
-    "index_price": 23.99509126076847,
-    "price_usd": 465.55695978240044,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 3.64915,
-    "steel_kg": 0.0,
-    "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
-   }
-  },
-  "B_threaded": {
-   "icebank": {
-    "line": "aluminium",
-    "volume": 64554,
-    "raw_usd": 168.75489185795962,
-    "factory_usd": 291.2668327605923,
-    "index_cost": 1.7259756416765124,
-    "index_price": 2.15746955209564,
-    "price_usd": 364.08354095074037,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 31.806922992067854,
-    "steel_kg": 0.0,
-    "unit": "sealed unit (80 mm x 12 m, 25 m2 wound fins)"
-   },
-   "wells": {
-    "line": "aluminium",
-    "volume": 50,
-    "raw_usd": 198044.28735058845,
-    "factory_usd": 457034.2983240555,
-    "index_cost": 2.3077378521653054,
-    "index_price": 2.8846723152066316,
-    "price_usd": 571292.8729050694,
-    "extrusion": "toll (section beyond in-house press)",
-    "extrusion_usd_kg": 2.4801587301587302,
-    "al_kg": 34989.48817935631,
-    "steel_kg": 0.0,
-    "unit": "well string (3,000 m Al 136 x 11.0 mm, threaded steel tool joints, 250 x 12 m segments)"
-   },
-   "permafrost": {
-    "line": "aluminium",
-    "volume": 1000,
-    "raw_usd": 178.79640137449456,
-    "factory_usd": 366.1599118701285,
-    "index_cost": 2.047915444915445,
-    "index_price": 2.5598943061443062,
-    "price_usd": 457.69988983766063,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 33.73517007065935,
-    "steel_kg": 0.0,
-    "unit": "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
-   },
-   "glacier": {
-    "line": "aluminium",
-    "volume": 1000,
-    "raw_usd": 15633.627242346209,
-    "factory_usd": 24254.522794838744,
-    "index_cost": 1.5514328452927062,
-    "index_price": 1.939291056615883,
-    "price_usd": 30318.15349354843,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 2949.7409891219263,
-    "steel_kg": 0.0,
-    "unit": "1 km unit (84 x 12 m 6063-T6 80 x 4.6 mm segments + 10 m2 condenser)"
-   },
-   "space": {
-    "line": "aluminium",
-    "volume": 50000,
-    "raw_usd": 19.402175,
-    "factory_usd": 372.8327588868244,
-    "index_cost": 19.21602907338092,
-    "index_price": 24.020036341726147,
-    "price_usd": 466.0409486085305,
-    "extrusion": "inhouse",
-    "extrusion_usd_kg": 2.4527805234108615,
-    "al_kg": 3.64915,
-    "steel_kg": 0.0,
-    "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
-   }
-  },
-  "C": {
-   "icebank": {
-    "line": "aluminium",
-    "volume": 64554,
-    "raw_usd": 147.96203682490307,
-    "factory_usd": 266.4040343560635,
-    "index_cost": 1.800489098912065,
-    "index_price": 2.2506113736400812,
-    "price_usd": 333.00504294507937,
-    "extrusion": "toll",
-    "extrusion_usd_kg": 2.780158730158731,
-    "al_kg": 27.88374279715152,
-    "steel_kg": 0.0,
-    "unit": "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)"
-   },
-   "permafrost": {
-    "line": "aluminium",
-    "volume": 1000,
-    "raw_usd": 178.79640137449456,
-    "factory_usd": 378.74401102280626,
-    "index_cost": 2.118297729211648,
-    "index_price": 2.6478721615145604,
-    "price_usd": 473.4300137785078,
+    "factory_usd": 376.47335646741743,
+    "index_cost": 2.105598063346266,
+    "index_price": 2.631997579182833,
+    "price_usd": 470.5916955842718,
     "extrusion": "toll",
     "extrusion_usd_kg": 2.780158730158731,
     "al_kg": 33.73517007065935,
     "steel_kg": 0.0,
-    "unit": "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
+    "unit": "thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
    },
    "glacier": {
     "line": "aluminium",
     "volume": 1000,
     "raw_usd": 12078.042106210934,
-    "factory_usd": 19795.564359391294,
-    "index_cost": 1.6389712989336036,
-    "index_price": 2.0487141236670046,
-    "price_usd": 24744.455449239118,
+    "factory_usd": 19676.885549744224,
+    "index_cost": 1.6291453015903719,
+    "index_price": 2.036431626987965,
+    "price_usd": 24596.10693718028,
     "extrusion": "toll",
     "extrusion_usd_kg": 2.780158730158731,
     "al_kg": 2278.8758690964028,
@@ -208,15 +78,145 @@
     "line": "aluminium",
     "volume": 50000,
     "raw_usd": 19.402175,
-    "factory_usd": 374.96436539932654,
-    "index_cost": 19.325893380475463,
-    "index_price": 24.157366725594333,
-    "price_usd": 468.7054567491582,
+    "factory_usd": 373.4890205559088,
+    "index_cost": 19.24985320232957,
+    "index_price": 24.062316502911965,
+    "price_usd": 466.861275694886,
     "extrusion": "toll",
-    "extrusion_usd_kg": 2.4801587301587302,
+    "extrusion_usd_kg": 2.780158730158731,
     "al_kg": 3.64915,
     "steel_kg": 0.0,
-    "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
+    "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
+   }
+  },
+  "B_threaded": {
+   "icebank": {
+    "line": "aluminium",
+    "volume": 64554,
+    "raw_usd": 147.96203682490307,
+    "factory_usd": 265.13996669628926,
+    "index_cost": 1.7919459098150528,
+    "index_price": 2.239932387268816,
+    "price_usd": 331.4249583703616,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 27.88374279715152,
+    "steel_kg": 0.0,
+    "unit": "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)"
+   },
+   "wells": {
+    "line": "aluminium",
+    "volume": 50,
+    "raw_usd": 198044.28735058845,
+    "factory_usd": 468617.5824760286,
+    "index_cost": 2.366226204982409,
+    "index_price": 2.9577827562280112,
+    "price_usd": 585771.9780950358,
+    "extrusion": "toll (section beyond in-house press)",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 34989.48817935631,
+    "steel_kg": 0.0,
+    "unit": "well string (3,000 m Al 136 x 11.0 mm, threaded steel tool joints, 250 x 12 m segments)"
+   },
+   "permafrost": {
+    "line": "aluminium",
+    "volume": 1000,
+    "raw_usd": 178.79640137449456,
+    "factory_usd": 376.9468983896424,
+    "index_cost": 2.1082465614065438,
+    "index_price": 2.6353082017581797,
+    "price_usd": 471.183622987053,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 33.73517007065935,
+    "steel_kg": 0.0,
+    "unit": "thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
+   },
+   "glacier": {
+    "line": "aluminium",
+    "volume": 1000,
+    "raw_usd": 12078.042106210934,
+    "factory_usd": 19701.6358542387,
+    "index_cost": 1.6311944999850148,
+    "index_price": 2.0389931249812685,
+    "price_usd": 24627.044817798374,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 2278.8758690964028,
+    "steel_kg": 0.0,
+    "unit": "1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser)"
+   },
+   "space": {
+    "line": "aluminium",
+    "volume": 50000,
+    "raw_usd": 19.402175,
+    "factory_usd": 373.95880867155006,
+    "index_cost": 19.274066369958526,
+    "index_price": 24.09258296244816,
+    "price_usd": 467.4485108394376,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 3.64915,
+    "steel_kg": 0.0,
+    "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
+   }
+  },
+  "C": {
+   "icebank": {
+    "line": "aluminium",
+    "volume": 64554,
+    "raw_usd": 147.96203682490307,
+    "factory_usd": 266.40107762363505,
+    "index_cost": 1.8004691158644408,
+    "index_price": 2.250586394830551,
+    "price_usd": 333.0013470295438,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 27.88374279715152,
+    "steel_kg": 0.0,
+    "unit": "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)"
+   },
+   "permafrost": {
+    "line": "aluminium",
+    "volume": 1000,
+    "raw_usd": 178.79640137449456,
+    "factory_usd": 378.73980746522057,
+    "index_cost": 2.1182742189085695,
+    "index_price": 2.6478427736357117,
+    "price_usd": 473.4247593315257,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 33.73517007065935,
+    "steel_kg": 0.0,
+    "unit": "thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)"
+   },
+   "glacier": {
+    "line": "aluminium",
+    "volume": 1000,
+    "raw_usd": 12078.042106210934,
+    "factory_usd": 19795.344654809032,
+    "index_cost": 1.6389531085199316,
+    "index_price": 2.0486913856499145,
+    "price_usd": 24744.18081851129,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 2278.8758690964028,
+    "steel_kg": 0.0,
+    "unit": "1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser)"
+   },
+   "space": {
+    "line": "aluminium",
+    "volume": 50000,
+    "raw_usd": 19.402175,
+    "factory_usd": 375.73750520632444,
+    "index_cost": 19.36574148034045,
+    "index_price": 24.20717685042556,
+    "price_usd": 469.67188150790554,
+    "extrusion": "toll",
+    "extrusion_usd_kg": 2.780158730158731,
+    "al_kg": 3.64915,
+    "steel_kg": 0.0,
+    "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)"
    },
    "wells": {
     "line": "steel",
@@ -261,22 +261,22 @@
    "index": 2.5
   },
   "B": {
-   "usd_mwh": 162.96421334389058,
+   "usd_mwh": 159.01958369519883,
    "bau_usd_mwh": 259.2602788066623,
-   "ratio": 0.6285737795777717,
-   "unit_usd": 404.6438081886328,
+   "ratio": 0.6133588393376072,
+   "unit_usd": 368.33102639967933,
    "n_units": 21518,
-   "thermosiphon_usd_mwh": 40.002298674557345,
-   "index": 2.1552289954255714
+   "thermosiphon_usd_mwh": 36.412487800326474,
+   "index": 2.2371184580579575
   },
   "C": {
-   "usd_mwh": 159.2481687350564,
+   "usd_mwh": 159.2477455661618,
    "bau_usd_mwh": 259.2602788066623,
-   "ratio": 0.6142405210240951,
-   "unit_usd": 370.4352945849878,
+   "ratio": 0.6142388888076347,
+   "unit_usd": 370.4313990507809,
    "n_units": 21518,
-   "thermosiphon_usd_mwh": 36.620511654236125,
-   "index": 2.2506113736400812
+   "thermosiphon_usd_mwh": 36.62012654931252,
+   "index": 2.250586394830551
   }
  },
  "geowell": {
@@ -327,8 +327,8 @@
    "collapse_flag": "collapse: no wall <= 0.2*OD resists 286 bar external pressure"
   },
   "B_threaded": {
-   "noak_usd_mwh": 128.59711341809995,
-   "all_levers_usd_mwh": 83.62043206329557,
+   "noak_usd_mwh": 129.5741478378867,
+   "all_levers_usd_mwh": 84.28528754880455,
    "feasible": true,
    "design": "T_HP, T_top 20 C, guided",
    "wall_mm": 11.000000000000005,
@@ -380,61 +380,61 @@
   "B": {
    "A": {
     "units": 125,
-    "usd_per_unit": 10739.556146805784,
-    "hardware_per_unit": 660.856,
-    "npv_ratio_vs_bau": 0.7938218037019295,
-    "npv_ratio_vs_best_alt": 0.7938218037019295
+    "usd_per_unit": 10753.809936908956,
+    "hardware_per_unit": 674.688,
+    "npv_ratio_vs_bau": 0.7948153469997372,
+    "npv_ratio_vs_best_alt": 0.7948153469997372
    },
    "B": {
     "units": 92,
-    "usd_per_unit": 30207.927566710307,
-    "hardware_per_unit": 2620.6521739130435,
-    "npv_ratio_vs_bau": 0.3719229159552057,
-    "npv_ratio_vs_best_alt": 0.6755477989579257
+    "usd_per_unit": 30264.25757089854,
+    "hardware_per_unit": 2675.3478260869565,
+    "npv_ratio_vs_bau": 0.3726236844671774,
+    "npv_ratio_vs_best_alt": 0.6768206504159373
    },
    "C": {
     "units": 47,
-    "usd_per_unit": 13007.218071348405,
-    "hardware_per_unit": 1017.7872340425532,
-    "npv_ratio_vs_bau": 0.7744976732395454,
-    "npv_ratio_vs_best_alt": 0.7744976732395454
+    "usd_per_unit": 13032.220137612077,
+    "hardware_per_unit": 1042.063829787234,
+    "npv_ratio_vs_bau": 0.7751143285469871,
+    "npv_ratio_vs_best_alt": 0.7751143285469871
    },
    "D": {
     "units": 143,
-    "usd_per_unit": 15278.425044067175,
-    "hardware_per_unit": 1758.2937062937062,
-    "npv_ratio_vs_bau": 9.723911825135973,
-    "npv_ratio_vs_best_alt": 9.723911825135973
+    "usd_per_unit": 15314.433287580547,
+    "hardware_per_unit": 1793.2517482517483,
+    "npv_ratio_vs_bau": 9.745938507900721,
+    "npv_ratio_vs_best_alt": 9.745938507900721
    }
   },
   "C": {
    "A": {
     "units": 125,
-    "usd_per_unit": 10756.836524131555,
-    "hardware_per_unit": 677.632,
-    "npv_ratio_vs_bau": 0.7950263116223729,
-    "npv_ratio_vs_best_alt": 0.7950263116223729
+    "usd_per_unit": 10756.830921150842,
+    "hardware_per_unit": 677.624,
+    "npv_ratio_vs_bau": 0.7950259210733404,
+    "npv_ratio_vs_best_alt": 0.7950259210733404
    },
    "B": {
     "units": 92,
-    "usd_per_unit": 30276.21843672377,
-    "hardware_per_unit": 2686.9565217391305,
-    "npv_ratio_vs_bau": 0.37277248257694207,
-    "npv_ratio_vs_best_alt": 0.6770909221072701
+    "usd_per_unit": 30276.19629412698,
+    "hardware_per_unit": 2686.9347826086955,
+    "npv_ratio_vs_bau": 0.37277220711389475,
+    "npv_ratio_vs_best_alt": 0.6770904217658087
    },
    "C": {
     "units": 47,
-    "usd_per_unit": 13037.52896661436,
+    "usd_per_unit": 13037.519138625172,
     "hardware_per_unit": 1047.212765957447,
-    "npv_ratio_vs_bau": 0.7752452664281222,
-    "npv_ratio_vs_best_alt": 0.7752452664281222
+    "npv_ratio_vs_bau": 0.7752450240288887,
+    "npv_ratio_vs_best_alt": 0.7752450240288887
    },
    "D": {
     "units": 143,
-    "usd_per_unit": 15322.079119947723,
-    "hardware_per_unit": 1800.6783216783217,
-    "npv_ratio_vs_bau": 9.750615557031477,
-    "npv_ratio_vs_best_alt": 9.750615557031477
+    "usd_per_unit": 15322.064965572472,
+    "hardware_per_unit": 1800.6643356643356,
+    "npv_ratio_vs_bau": 9.750606898627098,
+    "npv_ratio_vs_best_alt": 9.750606898627098
    }
   }
  },
@@ -449,26 +449,26 @@
    "thwaites_usd": 1549668081.944611
   },
   "B": {
-   "hardware_usd": 30286.66774629041,
-   "joints_usd": 12450.0,
-   "freight_usd": 29997.409891219264,
-   "al_kg": 2949.7409891219263,
-   "usd_per_unit": 72764.07763750968,
-   "usd_per_km2": 4365844.658250581,
-   "thwaites_usd": 1382517475.1126838
-  },
-  "C": {
-   "hardware_usd": 24744.455449239118,
+   "hardware_usd": 24596.10693718028,
    "joints_usd": 12450.0,
    "freight_usd": 23288.758690964027,
    "al_kg": 2278.8758690964028,
-   "usd_per_unit": 60513.21414020314,
-   "usd_per_km2": 3630792.8484121887,
-   "thwaites_usd": 1149751068.6638596
+   "usd_per_unit": 60364.86562814431,
+   "usd_per_km2": 3621891.9376886585,
+   "thwaites_usd": 1146932446.934742
+  },
+  "C": {
+   "hardware_usd": 24744.18081851129,
+   "joints_usd": 12450.0,
+   "freight_usd": 23288.758690964027,
+   "al_kg": 2278.8758690964028,
+   "usd_per_unit": 60512.93950947531,
+   "usd_per_km2": 3630776.3705685185,
+   "thwaites_usd": 1149745850.6800308
   }
  },
  "space": {
-  "baseline_tube_usd": 368.9510351573728,
+  "baseline_tube_usd": 369.71587942346997,
   "A": {
    "delta_tube_usd": 0.0,
    "high_spin": {
@@ -485,33 +485,33 @@
    }
   },
   "B": {
-   "delta_tube_usd": 3.4945326685475493,
+   "delta_tube_usd": 3.773141132438809,
    "high_spin": {
-    "our_scope_usd_kw_1mw": 639.0751887483218,
-    "Suncatcher 100 kW": 6429.075188748322,
-    "Starmind 250 kW": 4986.075188748322,
-    "Stampede 1 MW": 4157.075188748322
+    "our_scope_usd_kw_1mw": 639.3203641965462,
+    "Suncatcher 100 kW": 6429.3203641965465,
+    "Starmind 250 kW": 4986.3203641965465,
+    "Stampede 1 MW": 4157.3203641965465
    },
    "low_spin": {
-    "our_scope_usd_kw_1mw": 663.9878254316081,
-    "Suncatcher 100 kW": 7184.987825431608,
-    "Starmind 250 kW": 5711.987825431608,
-    "Stampede 1 MW": 4860.987825431608
+    "our_scope_usd_kw_1mw": 664.2260356682352,
+    "Suncatcher 100 kW": 7185.226035668235,
+    "Starmind 250 kW": 5712.226035668235,
+    "Stampede 1 MW": 4861.226035668235
    }
   },
   "C": {
-   "delta_tube_usd": 6.0133302419537245,
+   "delta_tube_usd": 6.021625782854471,
    "high_spin": {
-    "our_scope_usd_kw_1mw": 641.2917306129193,
-    "Suncatcher 100 kW": 6431.291730612919,
-    "Starmind 250 kW": 4988.291730612919,
-    "Stampede 1 MW": 4159.291730612919
+    "our_scope_usd_kw_1mw": 641.2990306889119,
+    "Suncatcher 100 kW": 6431.299030688912,
+    "Starmind 250 kW": 4988.299030688912,
+    "Stampede 1 MW": 4159.299030688912
    },
    "low_spin": {
-    "our_scope_usd_kw_1mw": 666.1413973568705,
-    "Suncatcher 100 kW": 7187.141397356871,
-    "Starmind 250 kW": 5714.141397356871,
-    "Stampede 1 MW": 4863.141397356871
+    "our_scope_usd_kw_1mw": 666.1484900443405,
+    "Suncatcher 100 kW": 7187.14849004434,
+    "Starmind 250 kW": 5714.14849004434,
+    "Stampede 1 MW": 4863.14849004434
    }
   }
  },
@@ -521,10 +521,10 @@
    "metric": "100 MW ND, ice only",
    "unit": "$/MWh",
    "A": 169.65796489695245,
-   "B": 162.96421334389058,
-   "C": 159.2481687350564,
-   "C_vs_A": -0.061357544682436815,
-   "C_vs_B": -0.022802826047412683,
+   "B": 159.01958369519883,
+   "C": 159.2477455661618,
+   "C_vs_A": -0.06136003892958197,
+   "C_vs_B": 0.0014348035987836738,
    "note": "chillers 259"
   },
   {
@@ -536,7 +536,7 @@
    "C": 110.12310903817422,
    "C_vs_A": 0.02855901742583189,
    "C_vs_B": NaN,
-   "note": "propane 76; B threaded 128.6"
+   "note": "propane 76; B threaded 129.6"
   },
   {
    "app": "wells",
@@ -547,50 +547,50 @@
    "C": 71.04800609270833,
    "C_vs_A": 0.03016845463954465,
    "C_vs_B": NaN,
-   "note": "B threaded 83.6"
+   "note": "B threaded 84.3"
   },
   {
    "app": "permafrost",
    "metric": "case A foundation thermopile, per unit",
    "unit": "$/unit installed",
    "A": 11033.203895072713,
-   "B": 10739.556146805784,
-   "C": 10756.836524131555,
-   "C_vs_A": -0.02504869606049609,
-   "C_vs_B": 0.0016090401772246299,
-   "note": "NPV ratio vs BAU 0.814 / 0.794 / 0.795"
+   "B": 10753.809936908956,
+   "C": 10756.830921150842,
+   "C_vs_A": -0.025049203889479066,
+   "C_vs_B": 0.00028092222752773566,
+   "note": "NPV ratio vs BAU 0.814 / 0.795 / 0.795"
   },
   {
    "app": "permafrost",
    "metric": "case C inclined (school), per unit",
    "unit": "$/unit installed",
    "A": 13480.396709465456,
-   "B": 13007.218071348405,
-   "C": 13037.52896661436,
-   "C_vs_A": -0.032852723283739116,
-   "C_vs_B": 0.00233031345362944,
-   "note": "NPV ratio vs BAU 0.786 / 0.774 / 0.775"
+   "B": 13032.220137612077,
+   "C": 13037.519138625172,
+   "C_vs_A": -0.032853452341599976,
+   "C_vs_B": 0.00040660769670397556,
+   "note": "NPV ratio vs BAU 0.786 / 0.775 / 0.775"
   },
   {
    "app": "permafrost",
    "metric": "case D road, sloped, per unit",
    "unit": "$/unit installed",
    "A": 16077.182927981316,
-   "B": 15278.425044067175,
-   "C": 15322.079119947723,
-   "C_vs_A": -0.04696742031337986,
-   "C_vs_B": 0.0028572366428238904,
-   "note": "NPV ratio vs BAU 10.213 / 9.724 / 9.751"
+   "B": 15314.433287580547,
+   "C": 15322.064965572472,
+   "C_vs_A": -0.046968300714835376,
+   "C_vs_B": 0.0004983323802203454,
+   "note": "NPV ratio vs BAU 10.213 / 9.746 / 9.751"
   },
   {
    "app": "glacier",
    "metric": "1 km unit, ex-drilling",
    "unit": "$/unit",
    "A": 81561.47799708479,
-   "B": 72764.07763750968,
-   "C": 60513.21414020314,
-   "C_vs_A": -0.25806623879025303,
-   "C_vs_B": -0.1683641694509881,
+   "B": 60364.86562814431,
+   "C": 60512.93950947531,
+   "C_vs_A": -0.2580696059524792,
+   "C_vs_B": 0.002452981213329597,
    "note": "hardware + 83 FSW joints x $150 + $10/kg freight"
   },
   {
@@ -598,10 +598,10 @@
    "metric": "per km2 (60 units)",
    "unit": "$/km2",
    "A": 4893688.679825087,
-   "B": 4365844.658250581,
-   "C": 3630792.8484121887,
-   "C_vs_A": -0.2580662387902529,
-   "C_vs_B": -0.1683641694509881,
+   "B": 3621891.9376886585,
+   "C": 3630776.3705685185,
+   "C_vs_A": -0.2580696059524792,
+   "C_vs_B": 0.002452981213329597,
    "note": ""
   },
   {
@@ -609,10 +609,10 @@
    "metric": "Thwaites (~19,000 units)",
    "unit": "$",
    "A": 1549668081.944611,
-   "B": 1382517475.1126838,
-   "C": 1149751068.6638596,
-   "C_vs_A": -0.25806623879025303,
-   "C_vs_B": -0.1683641694509881,
+   "B": 1146932446.934742,
+   "C": 1149745850.6800308,
+   "C_vs_A": -0.2580696059524793,
+   "C_vs_B": 0.002452981213329375,
    "note": ""
   },
   {
@@ -620,10 +620,10 @@
    "metric": "Suncatcher 100 kW, installed (high spin)",
    "unit": "$/kW",
    "A": 6426.0,
-   "B": 6429.075188748322,
-   "C": 6431.291730612919,
-   "C_vs_A": 0.0008234874903392253,
-   "C_vs_B": 0.00034476838418018296,
+   "B": 6429.3203641965465,
+   "C": 6431.299030688912,
+   "C_vs_A": 0.0008246235121245338,
+   "C_vs_B": 0.00030775671148464134,
    "note": "low spin 7182 / 7185 / 7187"
   },
   {
@@ -631,10 +631,10 @@
    "metric": "Starmind 250 kW, installed (high spin)",
    "unit": "$/kW",
    "A": 4983.0,
-   "B": 4986.075188748322,
-   "C": 4988.291730612919,
-   "C_vs_A": 0.0010619567756209314,
-   "C_vs_B": 0.0004445464179119174,
+   "B": 4986.3203641965465,
+   "C": 4988.299030688912,
+   "C_vs_A": 0.0010634217718066274,
+   "C_vs_B": 0.0003968189662608701,
    "note": "low spin 5709 / 5712 / 5714"
   },
   {
@@ -642,10 +642,10 @@
    "metric": "Stampede 1 MW, installed (high spin)",
    "unit": "$/kW",
    "A": 4154.0,
-   "B": 4157.075188748322,
-   "C": 4159.291730612919,
-   "C_vs_A": 0.0012738879665188385,
-   "C_vs_B": 0.0005331974438655962,
+   "B": 4157.3203641965465,
+   "C": 4159.299030688912,
+   "C_vs_A": 0.0012756453271334234,
+   "C_vs_B": 0.0004759475621378684,
    "note": "low spin 4858 / 4861 / 4863"
   },
   {
@@ -653,10 +653,10 @@
    "metric": "our scope at 1 MW (high spin)",
    "unit": "$/kW",
    "A": 636.0,
-   "B": 639.0751887483218,
-   "C": 641.2917306129193,
-   "C_vs_A": 0.008320331152388949,
-   "C_vs_B": 0.0034683585024459784,
+   "B": 639.3203641965462,
+   "C": 641.2990306889119,
+   "C_vs_A": 0.008331809259295442,
+   "C_vs_B": 0.0030949530207009524,
    "note": ""
   }
  ],

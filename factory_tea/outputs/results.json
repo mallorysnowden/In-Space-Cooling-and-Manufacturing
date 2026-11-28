@@ -2,17 +2,17 @@
  "index_summary": [
   {
    "line": "icebank",
-   "unit": "sealed unit (80 mm x 12 m, 25 m2 wound fins)",
+   "unit": "sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",
    "base_units_per_yr": 64554,
-   "raw_usd": 168.75,
-   "factory_cost_usd": 289.06,
-   "index_noak": 1.71,
-   "index_low_volume": 1.75,
-   "index_high_volume": 1.69,
-   "index_noak_dedicated_alone": 1.78,
-   "index_foak_production": 2.95,
-   "index_foak_incl_nre": 3.78,
-   "price_level_index_plus_25pct": 2.14,
+   "raw_usd": 147.96,
+   "factory_cost_usd": 262.45,
+   "index_noak": 1.77,
+   "index_low_volume": 1.82,
+   "index_high_volume": 1.74,
+   "index_noak_dedicated_alone": 1.85,
+   "index_foak_production": 3.17,
+   "index_foak_incl_nre": 4.11,
+   "price_level_index_plus_25pct": 2.22,
    "extrusion": "toll"
   },
   {
@@ -32,17 +32,17 @@
   },
   {
    "line": "permafrost",
-   "unit": "thermopile unit (12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",
+   "unit": "thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",
    "base_units_per_yr": 1000,
    "raw_usd": 178.8,
-   "factory_cost_usd": 519.06,
-   "index_noak": 2.9,
-   "index_low_volume": 5.37,
-   "index_high_volume": 2.2,
-   "index_noak_dedicated_alone": 10.73,
-   "index_foak_production": 13.53,
-   "index_foak_incl_nre": 19.13,
-   "price_level_index_plus_25pct": 3.63,
+   "factory_cost_usd": 528.59,
+   "index_noak": 2.96,
+   "index_low_volume": 5.42,
+   "index_high_volume": 2.25,
+   "index_noak_dedicated_alone": 10.78,
+   "index_foak_production": 13.59,
+   "index_foak_incl_nre": 19.18,
+   "price_level_index_plus_25pct": 3.7,
    "extrusion": "toll"
   },
   {
@@ -50,63 +50,63 @@
    "unit": "1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser)",
    "base_units_per_yr": 1000,
    "raw_usd": 12078.04,
-   "factory_cost_usd": 18821.22,
-   "index_noak": 1.56,
-   "index_low_volume": 2.1,
-   "index_high_volume": 1.53,
-   "index_noak_dedicated_alone": 1.61,
-   "index_foak_production": 4.01,
-   "index_foak_incl_nre": 6.5,
-   "price_level_index_plus_25pct": 1.95,
+   "factory_cost_usd": 19544.56,
+   "index_noak": 1.62,
+   "index_low_volume": 2.16,
+   "index_high_volume": 1.59,
+   "index_noak_dedicated_alone": 1.67,
+   "index_foak_production": 4.07,
+   "index_foak_incl_nre": 6.56,
+   "price_level_index_plus_25pct": 2.02,
    "extrusion": "toll"
   },
   {
    "line": "space",
-   "unit": "tube-fin element (19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
+   "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
    "base_units_per_yr": 50000,
    "raw_usd": 19.4,
-   "factory_cost_usd": 368.95,
-   "index_noak": 19.02,
-   "index_low_volume": 22.1,
-   "index_high_volume": 17.54,
-   "index_noak_dedicated_alone": 19.28,
-   "index_foak_production": 84.54,
-   "index_foak_incl_nre": 167.01,
-   "price_level_index_plus_25pct": 23.77,
+   "factory_cost_usd": 369.72,
+   "index_noak": 19.06,
+   "index_low_volume": 22.14,
+   "index_high_volume": 17.58,
+   "index_noak_dedicated_alone": 19.32,
+   "index_foak_production": 84.59,
+   "index_foak_incl_nre": 167.05,
+   "price_level_index_plus_25pct": 23.82,
    "extrusion": "toll"
   }
  ],
  "space": {
-  "flight_usd_per_tube": 369,
-  "industrial_usd_per_tube": 200,
+  "flight_usd_per_tube": 370,
+  "industrial_usd_per_tube": 201,
   "flight_premium_usd_per_tube": 169,
   "raw_usd_per_tube": 19.4,
   "tubes_per_mw": 878,
-  "usd_per_kw_at_878_tubes_per_mw": 324
+  "usd_per_kw_at_878_tubes_per_mw": 325
  },
  "extrusion": {
   "breakeven_t": 4239,
   "pooled": [
    {
     "mix": "near-term (1 ice-bank site, permafrost, glacier pilot, 5k space tubes)",
-    "al_tube_tonnes_per_yr": 473,
+    "al_tube_tonnes_per_yr": 389,
     "choice": "toll",
     "usd_kg_above_metal": 2.48,
     "saving_vs_toll_usd_per_yr": 0
    },
    {
     "mix": "base (3 ice-bank sites, permafrost, glacier programme, 50k space tubes)",
-    "al_tube_tonnes_per_yr": 3637,
+    "al_tube_tonnes_per_yr": 3383,
     "choice": "toll",
     "usd_kg_above_metal": 2.48,
     "saving_vs_toll_usd_per_yr": 0
    },
    {
     "mix": "high (10 ice-bank sites, 2,000 glacier units, 500k space tubes)",
-    "al_tube_tonnes_per_yr": 9402,
+    "al_tube_tonnes_per_yr": 8558,
     "choice": "inhouse",
-    "usd_kg_above_metal": 2.31,
-    "saving_vs_toll_usd_per_yr": 1583898
+    "usd_kg_above_metal": 2.46,
+    "saving_vs_toll_usd_per_yr": 138156
    }
   ]
  },
@@ -117,17 +117,17 @@
   "stations_for_10_seasons": 22
  },
  "icebank_alloy_lever": {
-  "tube_kg_6063": 18.96,
+  "tube_kg_6063": 19.64,
   "tube_kg_6061": 14.87,
-  "raw_saving_usd": 21.65,
-  "cost_saving_usd": 33.01
+  "raw_saving_usd": 25.3,
+  "cost_saving_usd": 32.68
  },
  "material_recommendation": {
-  "icebank": "6061-T6 (or 6005A-T61) tube, 1100/3003 wound fins",
+  "icebank": "6061-T6 tube, 1100/3003 wound fins",
   "wells": "API 5CT L80 steel string (keep geowell's choice)",
   "permafrost": "6061-T6 tube (common 80 mm alloy; 6063-T6 is 4% cheaper alone) + 1100/3003 radiator fins, coated buried section",
   "glacier": "6061-T6 tube with orbital-FSW field joints (6005A-T61 as the faster-extruding alternative)",
-  "space": "6063-T6 tube 19.05 x 1.25 mm + 6061-T6 fin sheet (IN-SPACE spec confirmed)"
+  "space": "6061-T6 tube 19.05 x 1.25 mm + 6061-T6 fin sheet (one factory alloy; 6063-T6 is the fallback)"
  },
  "fluid_verdict": {
   "icebank": "NH3. CO2 works thermally (winter charging) but needs a ~8 MPa design pressure, i.e. ~2-3x the Al wall or steel. A 3-site plant holds ~6.5 t NH3 per site: whether independent sealed units count as one OSHA PSM / EPA RMP 'process' (10,000 lb) must be settled (deck slide 32); CO2 is the regulatory fallback.",

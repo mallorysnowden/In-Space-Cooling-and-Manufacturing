@@ -67,7 +67,7 @@ def icebank(ix: dict) -> dict:
     sim = R.simulate(designs, n_units, t, load, case.t_use_max, CLIMATES[case.climate].ground_c, Physics(),
                      partial_backup_w=0.3 * case.peak_w, el=el)
     variants = {"A": dict(index=S.REPO_INDEX),
-                "B": dict(index=ix["B"]["icebank"]["index_price"]),
+                "B": dict(index=ix["B"]["icebank"]["index_price"], allowable_mpa=55.0),
                 "C": dict(index=ix["C"]["icebank"]["index_price"], allowable_mpa=55.0)}   # 6061-T6 welded
     out = {}
     for scn, kw in variants.items():
@@ -203,9 +203,8 @@ GL_THWAITES_UNITS = 19_000
 
 def glacier(ix: dict) -> dict:
     """Installed cost of a 1 km unit, ex-drilling: hardware price + 83 field joints + freight + NH3 charge."""
-    raw_a = S.LINE_SETS["B"]["glacier"].raw_usd()                 # 6063-T6 4.6 mm (repo-style material)
-    kg = {"A": S.LINE_SETS["B"]["glacier"].al_kg, "B": S.LINE_SETS["B"]["glacier"].al_kg,
-          "C": GLACIER.al_kg}
+    raw_a = S.GLACIER_6063.raw_usd()                              # today's basis: 6063-T6 4.6 mm at index 2.5
+    kg = {"A": S.GLACIER_6063.al_kg, "B": S.LINE_SETS["B"]["glacier"].al_kg, "C": GLACIER.al_kg}
     hw = {"A": S.REPO_INDEX * raw_a, "B": ix["B"]["glacier"]["price_usd"], "C": ix["C"]["glacier"]["price_usd"]}
     out = {}
     for scn in ("A", "B", "C"):
@@ -290,10 +289,10 @@ def section(ix, ib, gw, pf, gl, sp, lines_base, lines_near) -> str:
     co = ix["C_wells_outsourced"]["wells"]
     L = ["## C. One aluminium line vs two lines (aluminium + steel)", "",
          "**A** = moonshot baseline: each TEA's own materials at its assumed index of 2.5 (a price: what the "
-         "developer pays). **B** = one all-aluminium line, as slide 31 implies: 6063-T6 everywhere, the well string "
+         "developer pays). **B** = one all-aluminium line, as slide 31 implies: 6061-T6 everywhere, the well string "
          "in aluminium sized for collapse (27.2 mm wall with fusion-welded joints, 75 t per well). **C** = two lines, "
-         "each application on its most suitable material: aluminium line (6061-T6 for the 80 mm family, 6063-T6 for "
-         "the 19.05 mm space tube) and steel line (L80 well strings from bought plain-end seamless OCTG, finished "
+         "each application on its most suitable material: aluminium line (6061-T6 for every aluminium product) "
+         "and steel line (L80 well strings from bought plain-end seamless OCTG, finished "
          "in house). B and C come from the same bottom-up factory model, pooled per production line, plus a fixed "
          f"crew of ${S.LINE_STAFF_USD / 1e6:.1f}M/yr per line; indices are at price level (factory cost x 1.25 "
          "SG&A and margin), like the repo's 2.5. Base volumes. Only the factory-made items change in each "
@@ -330,7 +329,7 @@ def section(ix, ib, gw, pf, gl, sp, lines_base, lines_near) -> str:
     for anchor in ("Suncatcher 100 kW", "Starmind 250 kW", "Stampede 1 MW"):
         a, b, c = (sp[s_]["high_spin"][anchor] for s_ in ("A", "B", "C"))
         lo = [sp[s_]["low_spin"][anchor] for s_ in ("A", "B", "C")]
-        L.append(f"| In-space | 6063-T6 1.25 mm (all) | Al (cleanroom cell) | tube ${sp['baseline_tube_usd']:.0f} / "
+        L.append(f"| In-space | 6061-T6 1.25 mm (all) | Al (cleanroom cell) | tube ${sp['baseline_tube_usd']:.0f} / "
                  f"${sp['baseline_tube_usd'] + sp['B']['delta_tube_usd']:.0f} / ${sp['baseline_tube_usd'] + sp['C']['delta_tube_usd']:.0f} | "
                  f"{anchor}, installed $/kW, high spin (low spin) | {a:,.0f} ({lo[0]:,.0f}) | {b:,.0f} ({lo[1]:,.0f}) | "
                  f"{c:,.0f} ({lo[2]:,.0f}) | {_pct(c / a - 1)} | {_pct(c / b - 1)} |")
@@ -364,9 +363,8 @@ def section(ix, ib, gw, pf, gl, sp, lines_base, lines_near) -> str:
     L += ["", f"At base volumes two lines cost ${two_capex:.1f}M and ${two_fixed:.2f}M/yr, against "
           f"${tb['B_toll_extrusionaluminium']['capex_musd']:.1f}M and ${tb['B_toll_extrusionaluminium']['fixed_musd_yr']:.2f}M/yr "
           "for one line on toll extrusion: the five well-cell stations are needed either way, so the second line "
-          "adds only its crew. B's heavier 6063 walls lift the pooled tube to "
-          f"{tb['Baluminium']['press_tube_t_yr']:,} t/yr, just past the ~4,200 t/yr break-even, so the model buys a "
-          f"${tb['Baluminium']['capex_press_musd']:.1f}M press that saves under 0.5% on product cost.", "",
+          "adds only its crew. With 6061-T6 on both, B and C pool the same "
+          f"{tb['Caluminium']['press_tube_t_yr']:,} t/yr of aluminium tube (B's aluminium well string is a toll-only section).", "",
           "**Steel line: always buy plain-end OCTG; buy the finishing too until ~200 wells/yr.** Seamless L80 is "
           "bought from a mill in every case: 50 wells/yr is ~2.9 kt/yr of pipe, a rounding error for a seamless mill. The finishing "
           f"stations then run at {100 * tb['Csteel']['utilisation']:.0f}%, so an in-house steel line prices strings at "
@@ -378,11 +376,11 @@ def section(ix, ib, gw, pf, gl, sp, lines_base, lines_near) -> str:
     return "\n".join(L)
 
 
-VERDICT = ("Two lines beat one: the steel line is what keeps the well string feasible (an all-aluminium string "
-           "fails collapse; threaded aluminium is 17% dearer at NOAK) and it costs only its ~$0.9M/yr crew (capex is "
-           "~$38M either way), while moving the 80 mm family to 6061-T6 (which a single line could also do) cuts "
-           "glacier installed cost 17% and ice-bank cooling 2%, and in-space is unchanged (<0.1%); buy the steel "
-           "finishing until ~200 wells/yr.")
+VERDICT = ("Two lines beat one because only steel keeps the well string feasible: an all-aluminium string fails "
+           "collapse with fusion-welded joints, and a threaded one is ~18% dearer at NOAK. The second line costs only its "
+           "~$0.9M/yr crew (capex ~$38M either way). With 6061-T6 on both set-ups every aluminium product costs the "
+           "same (within 0.5%); against today's TEAs at 2.5x, 6061 cuts glacier installed cost 26%, ice-bank cooling 6% "
+           "and permafrost 3%, and in-space is unchanged (+0.1%). Buy the steel finishing until ~200 wells/yr.")
 
 
 def write_results_section(text: str) -> None:
