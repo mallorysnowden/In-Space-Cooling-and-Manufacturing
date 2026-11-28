@@ -101,6 +101,58 @@ A low-spin design is feasible with fatter tubes and a bigger hub, but it costs ~
 
 Flooding sets the spin rate, with the inboard Bond number close behind; the pressure head is never limiting. Envelope tables are in `outputs/envelope_*.csv` and `outputs/spun_ts_flooding_envelope.png`.
 
+## 4b. Two spin designs (bounds)
+
+Mallory asked for both designs to bound the problem. Both are re-optimized (tube OD, pitch, fin) for each case and launch price; every other input is the base case. Source: `outputs/two_designs.csv` (`PYTHONPATH=src python -m space_tea.run --two-designs`).
+
+| | High spin (base) | Low spin (slide-26 regime) |
+|---|---|---|
+| Inboard end / rim radius | 2.0 m / 13.9 m | 5.0 m / 16.9 m |
+| Spin rate | 4.9 rpm | 2.1–2.2 rpm |
+| g at evaporator (outboard) / inboard end / rim | 0.35 / 0.05 / 0.38 g | 0.08 / 0.03 / 0.09 g |
+| Tube (6063-T6, plain bore, 11.9 m) | 19.05 × 1.25 mm (ID 16.6) | 25.4 × 1.5 mm (ID 22.4) |
+| kW per tube / tubes per MW | 1.14 / ~880 | 1.17 / ~855 |
+| Flight cost per tube | $365 (factory_tea $369) | $376 (factory_tea $378 at a 1.40 mm wall) |
+| What sets it | flooding at 0.35 g, rim capped at 0.5 g | rim capped at 0.1 g: a fatter tube is needed to carry ~1.2 kW at 0.08 g without flooding |
+
+Per case at the base launch price ($500/kg):
+
+| Case | Design | rpm | kg/kW | Hardware $/kW | Installed $/kW | ÷ best alternative |
+|---|---|---|---|---|---|---|
+| Suncatcher, 100 kW | High | 4.9 | 7.42 | 2,714 | 6,426 | 0.98 |
+| Suncatcher, 100 kW | Low | 2.1 | 8.87 | 2,746 | 7,182 | 1.09 |
+| Starmind AI1, 250 kW peak | High | 4.9 | 6.94 | 1,512 | 4,983 | 0.92 |
+| Starmind AI1, 250 kW peak | Low | 2.1 | 8.34 | 1,540 | 5,709 | 1.05 |
+| Stampede, 1 MW | High | 4.9 | 6.68 | 816 | 4,154 | 0.86 |
+| Stampede, 1 MW | Low | 2.1 | 8.03 | 843 | 4,858 | 1.01 |
+
+Spun thermosiphon ÷ best non-spun option, high / low spin:
+
+| Launch $/kg | Suncatcher | Starmind | Stampede |
+|---|---|---|---|
+| 100 (Starship target) | 0.82 / 0.85 | 0.76 / 0.82 | 0.71 / 0.79 |
+| 200 (Suncatcher threshold) | 0.87 / 0.94 | 0.82 / 0.91 | 0.78 / 0.89 |
+| 500 (base) | 0.98 / 1.09 | 0.92 / 1.05 | 0.86 / 1.01 |
+| 3,600 (Falcon 9) | 1.19 / 1.40 | 1.06 / 1.26 | 0.95 / 1.14 |
+
+- **Low spin costs the same to build but weighs more.** Hardware $/kW is within 1–4% of high spin; mass is +1.35–1.45 kg/kW (+20%), mostly the heavier tube (25.4 × 1.5 mm is 3.62 kg vs 2.25 kg per 11.9 m tube, ~+1.2 kg/kW), plus a longer spoke. The gap therefore grows with launch price.
+- **Both bounds win at Starship-era prices.** At $100/kg the ratio is 0.71–0.82 (high) and 0.79–0.86 (low) in all three cases. At 1 MW and $200/kg: $2,151/kW high, $2,449/kW low, vs $2,764/kW for the pumped loop (−22% / −11%).
+- **At $500/kg only high spin wins.** Low spin is at parity for Stampede (1.01) and loses for Starmind (1.05) and Suncatcher (1.09).
+
+Business TEA (`results/space_radiators/` vs `results/space_radiators_lowspin/`, the same inputs except the trade-derived per-kW cost, extras and mass from `outputs/two_designs_tea_inputs.json`):
+
+| Metric | High spin (base) | Low spin |
+|---|---|---|
+| NPV (10%) | +$64.5M | −$54.1M |
+| IRR | 18% | −1% |
+| P(NPV > 0) | 60% | 31% |
+| Peak cash need | $116.5M | $225.1M |
+| First sales | 2032 (launch ≈ $580/kg) | 2037 (launch ≈ $260/kg) |
+| Revenue in 2041 | $419M | $354M |
+| NOAK reached | year 9 | year 12 |
+
+Low spin is ~20% heavier, so it only beats the pumped loop once launch falls below about $500/kg (Stampede) or $300–400/kg (Starmind, Suncatcher). That delays first sales by five years and turns the NPV negative. The business case rests on the high-spin design (≥ ~0.35 g at the evaporator); the low-spin design bounds what a vehicle that cannot tolerate more than ~0.1 g anywhere would get.
+
 ## 5. Checks of deck slide 26
 
 | Claim on slide 26 | Finding | Suggested wording |
