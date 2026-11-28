@@ -67,7 +67,7 @@
   "owner": "IN-SPACE worker (space_tea)",
   "status": "Design chosen by the space_tea optimiser at the base case (min installed $/kW at $500/kg launch). Same element for all three reference cases.",
   "tube": {
-   "alloy": "6063-T6 extrusion",
+   "alloy": "6061-T6 extrusion (factory alloy since 2026-11-28; 6063-T6 fallback)",
    "internal_profile": "plain bore (spun: centrifugal return); no grooves",
    "od_mm": 19.05,
    "wall_mm": 1.25,

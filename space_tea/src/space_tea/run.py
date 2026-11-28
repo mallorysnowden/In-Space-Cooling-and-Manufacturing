@@ -234,7 +234,7 @@ def product_spec(res: dict, v) -> dict:
         "updated": "from space_tea run",
         "owner": "IN-SPACE worker (space_tea)",
         "status": "Design chosen by the space_tea optimiser at the base case (min installed $/kW at $500/kg launch). Same element for all three reference cases.",
-        "tube": {"alloy": "6063-T6 extrusion", "internal_profile": "plain bore (spun: centrifugal return); no grooves",
+        "tube": {"alloy": "6061-T6 extrusion (factory alloy since 2026-11-28; 6063-T6 fallback)", "internal_profile": "plain bore (spun: centrifugal return); no grooves",
                  "od_mm": d["tube_od_mm"], "wall_mm": d["wall_mm"], "id_mm": d["tube_id_mm"], "segment_length_m": v["ts.segment_m"],
                  "design_pressure_mpa": round(envelope.spin.props(v["ts.design_c"])["p"] / 1e6, 2),
                  "design_pressure_note": f"NH3 saturation at {v['ts.design_c']:g} degC non-operating hot case; wall = P D / (2 x 43 MPa), min 1.0 mm"},

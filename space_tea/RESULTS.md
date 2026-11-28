@@ -80,7 +80,7 @@ Tornado (`outputs/tornado_ts_ratio.csv`, one input at a time across its range):
 
 | Item | Value |
 |---|---|
-| Tube | 6063-T6, 19.05 × 1.25 mm, 11.9 m sealed (plain bore), NH3 ~0.1 kg each |
+| Tube | 6061-T6, 19.05 × 1.25 mm, 11.9 m sealed (plain bore), NH3 ~0.1 kg each |
 | Panel | 0.3 mm 6061 fin, 0.15 m pitch, laser seam weld to an integral tube saddle, AZ-93 on both faces; 3.6 kg/m² planform |
 | Geometry | 2 m hub + 11.9 m radial tubes → 13.9 m rim; evaporator is the outboard 1 m in the rim IT-coolant manifold |
 | Spin | **4.9 rpm**: 0.35 g at the evaporator, 0.38 g at the rim (cap 0.5 g), 0.054 g at the inboard end |
@@ -110,7 +110,7 @@ Mallory asked for both designs to bound the problem. Both are re-optimized (tube
 | Inboard end / rim radius | 2.0 m / 13.9 m | 5.0 m / 16.9 m |
 | Spin rate | 4.9 rpm | 2.1–2.2 rpm |
 | g at evaporator (outboard) / inboard end / rim | 0.35 / 0.05 / 0.38 g | 0.08 / 0.03 / 0.09 g |
-| Tube (6063-T6, plain bore, 11.9 m) | 19.05 × 1.25 mm (ID 16.6) | 25.4 × 1.5 mm (ID 22.4) |
+| Tube (6061-T6, plain bore, 11.9 m) | 19.05 × 1.25 mm (ID 16.6) | 25.4 × 1.5 mm (ID 22.4) |
 | kW per tube / tubes per MW | 1.14 / ~880 | 1.17 / ~855 |
 | Flight cost per tube | $365 (factory_tea $369) | $376 (factory_tea $378 at a 1.40 mm wall) |
 | What sets it | flooding at 0.35 g, rim capped at 0.5 g | rim capped at 0.1 g: a fatter tube is needed to carry ~1.2 kW at 0.08 g without flooding |
