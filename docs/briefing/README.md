@@ -43,3 +43,7 @@ Mallory chose two factory alloys: 6061-T6 for every aluminum product (in-space i
 - New backup slide 4 and briefing page 28 on the 2026 West Coast Kelvin wave as a preview for glacier stabilization; see `kelvin_wave_notes.md` and `build/build_kelvin.py`.
 - Backup slide numbers after slide 3 shift by +1: summaries are now 28–29 and 35–37. Earlier notes in this folder use the old numbers (27–28, 34–36).
 - Briefing review page is now 29.
+
+## Summary versions and flow slide (28 Nov, afternoon)
+- New comparison deck with the summary slides at three levels of detail; see `summary_versions.md`.
+- New manufacturing deep dive: example flows, factory-sealed vs field-welded (briefing page 28; Kelvin-wave page is now 29, review 30). Builder: `build/build_flow.py`.
