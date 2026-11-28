@@ -292,12 +292,12 @@ def main() -> dict:
     # ice-bank alloy lever: 6061-T6 at the pressure-set wall
     from .materials import ALLOYS
     from .mechanics import mass_per_m
-    lever_t = T.material_trade("icebank")[2]["wall_mm"] / 1000
-    lever_kg = mass_per_m(0.080, lever_t, 2700) * 12
-    ice = LINES["icebank"]
-    lever = {"tube_kg_6063": round(ice.al_tube_kg, 2), "tube_kg_6061": round(lever_kg, 2),
-             "raw_saving_usd": round((ice.al_tube_kg - lever_kg) * P.AL_US, 2),
-             "cost_saving_usd": round((ice.al_tube_kg - lever_kg) * (P.AL_US + X.toll_usd_kg() + 0.30), 2)}
+    rows = {r["alloy"]: r for r in T.material_trade("icebank")}
+    kg63 = mass_per_m(0.080, rows["6063-T6"]["wall_mm"] / 1000, 2700) * 12      # today's icebank_tea alloy
+    lever_kg = mass_per_m(0.080, rows["6061-T6"]["wall_mm"] / 1000, 2700) * 12  # factory alloy (base since 2026-11-28)
+    lever = {"tube_kg_6063": round(kg63, 2), "tube_kg_6061": round(lever_kg, 2),
+             "raw_saving_usd": round((kg63 - lever_kg) * P.AL_US, 2),
+             "cost_saving_usd": round((kg63 - lever_kg) * (P.AL_US + X.toll_usd_kg()) - lever_kg * 0.30, 2)}
     results = {"index_summary": summary, "space": space, "extrusion": {"breakeven_t": extr["breakeven_t"],
                "pooled": extr["pooled"]}, "glacier_programme": glp, "icebank_alloy_lever": lever,
                "material_recommendation": {k: v[0] for k, v in T.RECOMMENDED_MATERIAL.items()},

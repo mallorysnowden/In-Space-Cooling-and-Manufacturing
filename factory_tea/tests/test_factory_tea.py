@@ -80,10 +80,10 @@ def test_inhouse_beats_toll_only_at_scale():
 
 # ---------------------------------------------------------------------------------------------- factory
 def test_icebank_raw_by_hand():
-    # tube 2700*pi/4*(0.08^2-0.0752^2)*12 = 18.96 kg; fins 25*0.474 = 11.85 kg; caps 1 kg; NH3 0.297 kg
+    # 6061-T6, 1.89 mm wall: tube 2700*pi/4*(0.08^2-0.07622^2)*12 = 15.03 kg; fins 25*0.474 = 11.85 kg; caps 1 kg; NH3 0.297 kg
     ln = LINES["icebank"]
-    assert ln.al_tube_kg == pytest.approx(18.96, abs=0.01)
-    assert ln.raw_usd() == pytest.approx((18.96 + 11.85 + 1.0) * 5.3 + 0.297 * 0.6, abs=0.1)
+    assert ln.al_tube_kg == pytest.approx(15.03, abs=0.01)
+    assert ln.raw_usd() == pytest.approx((15.03 + 11.85 + 1.0) * 5.3 + 0.297 * 0.6, abs=0.1)
 
 
 def test_icebank_labour_by_hand():
@@ -124,8 +124,8 @@ def test_material_picks():
     pick = {app: next(r["alloy"] for r in T.material_trade(app) if r["recommended"]) for app in APPS}
     assert pick["wells"] == "API 5CT L80-1"
     assert pick["glacier"] == "6061-T6"
-    assert pick["space"] == "6063-T6"
-    space = next(r for r in T.material_trade("space") if r["alloy"] == "6063-T6")
+    assert pick["space"] == "6061-T6" and pick["icebank"] == "6061-T6" and pick["permafrost"] == "6061-T6"
+    space = next(r for r in T.material_trade("space") if r["alloy"] == "6061-T6")
     assert space["wall_mm"] == pytest.approx(1.25)
 
 
@@ -160,7 +160,7 @@ def test_scenario_line_variants_by_hand():
 def test_defaults_unchanged_by_scenario_options():
     # the scenario keywords must not move the published pooled indices
     r = F.scenario({k: LINES[k].volume["base"] for k in APPS}, pooled=True)
-    assert r["icebank"].index == pytest.approx(1.71, abs=0.01)
+    assert r["icebank"].index == pytest.approx(1.77, abs=0.01)
     assert r["wells"].index == pytest.approx(2.06, abs=0.01)
 
 
@@ -175,12 +175,12 @@ def test_one_line_vs_two_lines_structure():
     assert c["lines"]["steel"]["fixed_staff_usd_yr"] == S.LINE_STAFF_USD
 
 
-def test_two_lines_beat_one_line_where_material_changes():
+def test_two_lines_differ_only_in_the_wells():
+    # since 2026-11-28 both lines use 6061-T6 for every aluminium product; only the well string changes
     b, c = S.line_results("B")["products"], S.line_results("C")["products"]
     assert c["wells"]["price_usd"] < 0.5 * b["wells"]["price_usd"]       # steel string vs 75 t Al string
-    assert c["icebank"]["price_usd"] < b["icebank"]["price_usd"]         # 1.9 mm 6061 beats 2.4 mm 6063
-    assert c["glacier"]["price_usd"] < 0.85 * b["glacier"]["price_usd"]  # 3.5 mm 6061 vs 4.6 mm 6063
-    assert abs(c["space"]["price_usd"] / b["space"]["price_usd"] - 1) < 0.02   # same element either way
+    for k in ("icebank", "permafrost", "glacier", "space"):
+        assert abs(c[k]["price_usd"] / b[k]["price_usd"] - 1) < 0.02     # same 6061 element, crew split differs
 
 
 def test_price_level_index_is_cost_plus_sga():
@@ -207,7 +207,8 @@ def test_scenario_headlines_consistent():
     r = json.loads(path.read_text())
     ib, gw, gl = r["icebank"], r["geowell"], r["glacier"]
     assert ib["A"]["usd_mwh"] == pytest.approx(170, abs=1)          # icebank_tea RESULTS.md: 170 vs 259
-    assert ib["C"]["usd_mwh"] < ib["B"]["usd_mwh"] < ib["A"]["usd_mwh"]
+    assert max(ib["B"]["usd_mwh"], ib["C"]["usd_mwh"]) < ib["A"]["usd_mwh"]
+    assert ib["C"]["usd_mwh"] == pytest.approx(ib["B"]["usd_mwh"], rel=0.01)   # both 6061-T6
     assert gw["A"]["noak_usd_mwh"] == pytest.approx(107.1, abs=0.2)  # geowell lever step 1
     assert gw["A"]["all_levers_usd_mwh"] == pytest.approx(69.0, abs=0.2)
     assert not gw["B"]["feasible"] and gw["B_threaded"]["feasible"]

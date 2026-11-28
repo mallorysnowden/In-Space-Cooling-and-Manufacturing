@@ -1,5 +1,5 @@
 element,icebank,wells,permafrost,glacier,space,verdict
-Tube alloy,6063-T6,L80 steel,6063-T6,6061-T6,6063-T6,Common Al 6xxx family for 4 of 5; wells unique (steel)
+Tube alloy,6061-T6,L80 steel,6061-T6,6061-T6,6061-T6,One alloy (6061-T6) for 4 of 5; wells unique (L80 steel)
 Tube OD,80 mm,136 mm,80 mm,80 mm,19 mm,Common 80 mm die for 3; space and wells unique
 Wall set by,pressure / floor,collapse (3 km water),floor (3 mm),"collapse (ice, 9 MPa)",flight burst,Unique per app
 Segment length,12 m,12 m,12 m,12 m,11.9 m,Common: 40 ft container / fairing

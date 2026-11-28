@@ -46,11 +46,11 @@ APP = {
 }
 
 CANDIDATES = {
-    "icebank": ["6063-T6", "6005A-T61", "6061-T6", "A333-6", "304L"],
-    "wells": ["L80", "J55", "2205", "6061-T6", "6063-T6"],
-    "permafrost": ["6063-T6", "6061-T6", "A333-6", "304L"],
-    "glacier": ["6061-T6", "6063-T6", "6005A-T61", "A333-6", "304L"],
-    "space": ["6063-T6", "6061-T6", "304L"],
+    "icebank": ["6061-T6", "L80", "6063-T6", "6005A-T61", "A333-6", "304L"],
+    "wells": ["L80", "6061-T6", "J55", "2205", "6063-T6"],
+    "permafrost": ["6061-T6", "L80", "6063-T6", "A333-6", "304L"],
+    "glacier": ["6061-T6", "L80", "6063-T6", "6005A-T61", "A333-6", "304L"],
+    "space": ["6061-T6", "L80", "6063-T6", "304L"],
 }
 
 
@@ -92,6 +92,9 @@ def _space_wall(od: float, mdp: float, al) -> float:
 
 
 # --------------------------------------------------------------------------------------- 2. materials
+FACTORY_ALLOYS = ("6061-T6", "API 5CT L80-1")
+
+
 def material_trade(app: str, al_price: float = P.AL_US) -> list[dict]:
     a = APP[app]
     p_int = design_pressure(app, NH3) or 0.0
@@ -131,7 +134,9 @@ def material_trade(app: str, al_price: float = P.AL_US) -> list[dict]:
                                                        ("mass (space)", ok_mass)) if not ok),
             "design_pressure_mpa": round(p_int / 1e6, 2), "dp_ext_mpa": round(a["dp_ext"] / 1e6, 2),
         })
-    passing = [r for r in rows if r["passes_screens"]]
+    # Recommendation: the cheaper passing one of the two factory alloys (decision 2026-11-28: 6061-T6 for every
+    # aluminium product, L80 for wells). The other candidates stay in the table as screened alternatives.
+    passing = [r for r in rows if r["passes_screens"] and r["alloy"] in FACTORY_ALLOYS]
     best = min(passing, key=lambda r: r["delivered_usd_per_m"]) if passing else None
     for r in rows:
         r["recommended"] = bool(best and r["alloy"] == best["alloy"])
@@ -139,11 +144,11 @@ def material_trade(app: str, al_price: float = P.AL_US) -> list[dict]:
 
 
 RECOMMENDED_MATERIAL = {
-    "icebank": ("6061-T6 (or 6005A-T61) tube, 1100/3003 wound fins", "The higher welded allowable cuts the pressure-set wall from 2.5 to 1.9 mm (-25% tube Al, ~-$35/unit vs 6063-T6), and it is the same alloy the glacier line needs, so the 80 mm family runs on one alloy and one die set; an all-Al unit avoids a galvanic couple in pit water. Keep 6063-T6 if grooved or stepped internals are needed."),
+    "icebank": ("6061-T6 tube, 1100/3003 wound fins", "The higher welded allowable cuts the pressure-set wall from 2.5 to 1.9 mm (-25% tube Al, ~-$35/unit vs 6063-T6), and it is the same alloy the glacier line needs, so the 80 mm family runs on one alloy and one die set; an all-Al unit avoids a galvanic couple in pit water. Keep 6063-T6 if grooved or stepped internals are needed."),
     "wells": ("API 5CT L80 steel string (keep geowell's choice)", "Collapse under a 3 km water-filled annulus governs: aluminium needs 11 mm (no weld softening) to 22-27 mm at welded joints vs 6 mm L80, and costs more per metre; Al is also anodic to the steel casing in brine."),
     "permafrost": ("6061-T6 tube (common 80 mm alloy; 6063-T6 is 4% cheaper alone) + 1100/3003 radiator fins, coated buried section", "The 3 mm handling/corrosion floor sets the wall, so alloy barely matters; using the common 80 mm alloy costs ~4% on tube and keeps one die and one weld procedure. Al toughness at -40 degC is not an issue."),
     "glacier": ("6061-T6 tube with orbital-FSW field joints (6005A-T61 as the faster-extruding alternative)", "Ice overburden (~9 MPa) governs; FSW joint strength keeps the wall at ~3.5 mm. Steel is cheaper per metre, but at ~$10/kg deep-field logistics aluminium delivers cheaper."),
-    "space": ("6063-T6 tube 19.05 x 1.25 mm + 6061-T6 fin sheet (IN-SPACE spec confirmed)", "Density decides at any launch price. 1.25 mm is a handling floor: burst at the welded cap zone needs only ~0.85 mm for 2.5 x MDP (NH3 at 80 degC, 4.2 MPa). 6063 extrudes the thin tube best; NH3-Al is the flight-heritage pair."),
+    "space": ("6061-T6 tube 19.05 x 1.25 mm + 6061-T6 fin sheet (one factory alloy; 6063-T6 is the fallback)", "Aluminium beats steel at any launch price (L80 fails the mass screen). 6061 costs ~$0.6 more per tube than 6063 and conducts 167 vs 200 W/mK (~0.02 K more across the wall), negligible; it matches the fin sheet at the laser seam weld. Check the integral-saddle extrusion and seam-weld hot cracking (filler may be needed). 1.25 mm is a handling floor: burst at the welded cap zone needs only ~0.85 mm for 2.5 x MDP (NH3 at 80 degC, 4.2 MPa). 6063 extrudes the thin tube best; NH3-Al is the flight-heritage pair."),
 }
 
 
@@ -152,7 +157,7 @@ def fluid_trade() -> list[dict]:
     rows = []
     for app in APPS:
         a = APP[app]
-        al = ALLOYS["6061-T6" if app == "glacier" else "6063-T6"]
+        al = ALLOYS["6061-T6"]   # factory alloy for every aluminium product
         st = ALLOYS["L80" if app == "wells" else "A333-6"]
         for name, fl in (("NH3", NH3), ("CO2", CO2)):
             cond_ok = c2k(a["t_op_max"]) < fl.tc - 3
@@ -215,7 +220,7 @@ def extrusion_trade() -> dict:
 # ------------------------------------------------------------------------------------ 1. common vs unique
 COMMONALITY = [
     # element, icebank, wells, permafrost, glacier, space, verdict
-    ("Tube alloy", "6063-T6", "L80 steel", "6063-T6", "6061-T6", "6063-T6", "Common Al 6xxx family for 4 of 5; wells unique (steel)"),
+    ("Tube alloy", "6061-T6", "L80 steel", "6061-T6", "6061-T6", "6061-T6", "One alloy (6061-T6) for 4 of 5; wells unique (L80 steel)"),
     ("Tube OD", "80 mm", "136 mm", "80 mm", "80 mm", "19 mm", "Common 80 mm die for 3; space and wells unique"),
     ("Wall set by", "pressure / floor", "collapse (3 km water)", "floor (3 mm)", "collapse (ice, 9 MPa)", "flight burst", "Unique per app"),
     ("Segment length", "12 m", "12 m", "12 m", "12 m", "11.9 m", "Common: 40 ft container / fairing"),
@@ -270,7 +275,7 @@ def glacier_programme(units: int = 19_000, season_days: int = 90, hours_per_day:
 
 # --------------------------------------------------------------------------------- 6. technique per step
 TECHNIQUES = [
-    ("Tube forming", "Porthole-die extrusion, 6063-T6 press-quenched + aged (6061-T6 for glacier)",
+    ("Tube forming", "Porthole-die extrusion, 6061-T6 press-quenched + aged",
      "Seamless (drawn) tube for higher codes; steel: buy OCTG (wells)", "Lowest cost per kg; internal grooves/stepped profiles in one pass; seam welds acceptable at these pressures (code check)"),
     ("Cutting / end prep", "Cold saw + CNC end-prep (cap seat or weld bevel)", "Laser/plasma cut", "Repeatable bevels hold fit-up for orbital welds"),
     ("Cleaning / drying", "Alkaline clean + deoxidise + DI rinse + hot-air dry (precision clean for space)", "Solvent vapour degrease", "NH3 tolerates no water/oil: residues make non-condensable gas"),
