@@ -136,3 +136,10 @@ stiffness, and the deployment sequence. Own estimates; models unchanged. Briefin
 - Follow-up: added "Gravity from spin, hub / rim" row below the radii (0.03 / 0.41, 0.07 / 0.48, 0.15 / 0.34 g for
   100 kW / 500 kW / 1 MW). To make room the legend moved to the right column under the cards and the band is one line.
   Structural step in `levels/fix4.py`.
+
+## Added 29 Nov 2026: comparison deck version 2 pages "1 MW layout" (`v2l_slide`) and "Stowing for launch" (`v2s_slide`)
+Short versions of deep-dive pages 5b and 5c (deep dive unchanged): same pictures, captions of a few words, three one-line
+notes on the layout page, one or two lines per rocket on the stowage page, short speaker notes. Placed after the V2
+in-space design page (now pages 13–14); the version-2 divider now says "In-space: 4 slides". Built by
+`levels/build_v2_layout_stow.py` (duplicates v2i2_slide for the frame). The 10 pictures were link-shared again so Slides
+could fetch them.
