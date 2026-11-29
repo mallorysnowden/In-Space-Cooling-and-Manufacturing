@@ -103,3 +103,7 @@ still says the hub radiates; GIF labels pending.
 ## Added 28 Nov 2026 late night: briefing page "5b/10 · 1 MW LAYOUT" (`jsd05b_slide`)
 End view, one-vane side view and a 3D sketch of the 1 MW high-spin design, inserted after deep dive 5. Drawings and their
 scripts: `docs/briefing/figures/vane_1mw/`. Briefing deck is now 31 pages.
+
+## Added 28 Nov 2026 late night: briefing page "10b/10 · WHOLE-TUBE RADIATOR RISKS" (`jsd10b_slide`)
+Risk table for using the whole tube as the radiator (part load, outages and cold restarts, trapped gas, ammonia charge,
+uneven radiating), from side calculations only; no model change. Placed after deep dive 10. Briefing deck is now 32 pages.
