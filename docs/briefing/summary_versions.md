@@ -143,3 +143,9 @@ notes on the layout page, one or two lines per rocket on the stowage page, short
 in-space design page (now pages 13–14); the version-2 divider now says "In-space: 4 slides". Built by
 `levels/build_v2_layout_stow.py` (duplicates v2i2_slide for the frame). The 10 pictures were link-shared again so Slides
 could fetch them.
+
+## Changed 29 Nov 2026: speaker notes for the four V2 in-space pages (v2n, v2i2, v2l, v2s)
+Rewritten to match the main "Project Siphon" deck's voice: spoken first person, "~N min." timing cue, the bonus-application
+framing, "the monkey" for the hardest problem (flooding in a spun tube), "validate, cheapest first", plain names for
+abbreviations (PL / HP, 90th percentile), and a hand-off to the manufacturing pages. Numbers match the slides as they
+stand (rounded). Notes live only in the deck; the main deck was read, not changed.
