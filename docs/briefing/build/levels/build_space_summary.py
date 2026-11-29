@@ -326,7 +326,7 @@ def launch_lbl(L):
 
 
 def v2i2():
-    """High spin only: one column per load, one cost-ratio row per launch price (table v2i2_tab is 8 x 4; row 4 merged)."""
+    """High spin only: one column per load, one cost-ratio row per launch price (table v2i2_tab is 9 x 4; row 5 merged)."""
     R = []
     tab = "v2i2_tab"
     hs = {c: TWO[("high_spin", 500, c)] for c in KEYS}
@@ -339,15 +339,16 @@ def v2i2():
         R += cell(tab, 0, j, LBLS[c], size=9.5, bold=True, align="CENTER", color="LIGHT1")
     body = [("Spin", [rpm(float(hs[c]["rpm"]), True) for c in KEYS]),
             ("Hub / rim radius", [hub_rim(hs[c], True) for c in KEYS]),
+            ("Gravity from spin, hub / rim", [f"{float(hs[c]['a_inboard_g']):.2f} / {float(hs[c]['a_rim_g']):.2f} g" for c in KEYS]),
             ("Mass", [f"{float(hs[c]['kg_per_kw']):.1f} kg/kW" for c in KEYS])]
     for i, (lbl, vals) in enumerate(body, start=1):
         R += cell(tab, i, 0, lbl, size=9.5, bold=True)
         for j, v in enumerate(vals, start=1):
             R += cell(tab, i, j, v, size=9.5, align="CENTER")
-    # row 4: cells 0-3 merged; says what the ratio rows divide
+    # row 5: cells 0-3 merged; says what the ratio rows divide
     R += set_text(tab, [("Thermosiphon installed $/kW ÷ best alternative's", True), (" (hardware + launch)", False)],
-                  9, cell=(4, 0))
-    for i, L in enumerate(LAUNCH, start=5):
+                  9, cell=(5, 0))
+    for i, L in enumerate(LAUNCH, start=6):
         R += cell(tab, i, 0, f"{launch_lbl(L).replace('/kg', '/kg launch')}", size=9.5, bold=True)
         for j, c in enumerate(KEYS, start=1):
             R += cell(tab, i, j, f"{ratio('high_spin', L, c):.2f} ({alt_of(L, c)})", size=9.5, align="CENTER")
@@ -363,9 +364,7 @@ def v2i2():
     R[-2]["updateTextStyle"]["style"]["foregroundColor"] = {"opaqueColor": {"themeColor": "DARK1"}}
     R += set_text("v2i2_band", [("Pays back: ", True),
                                 (f"{npv(HI['NPV'], True)} NPV ({HI['Probability NPV > 0 (Monte Carlo)']} chance > 0), first sales {FY_HI}, "
-                                 f"{usd(money_m(HI['Revenue in final year']), True)}M revenue in 2041. The edge is hardware cost "
-                                 f"({usd(float(ts5['hw_usd_per_kw']), True)}/kW vs {usd(float(pl5['hw_usd_per_kw']), True)} for a pumped loop at 500 kW), "
-                                 "more than mass.", False)], 9.5)
+                                 f"{usd(money_m(HI['Revenue in final year']), True)}M revenue in 2041; the edge is hardware cost, not mass.", False)], 9.5)
     R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Chips cooled directly; racks on the rim; hub optimized per load. "
                                  "Flooding: Kutateladze and Wallis, g → ω²r, 60% of the limit. Market: ABI Research (1.54 GW in orbit by 2035).",
                                  False)], 8, color="ACCENT3")

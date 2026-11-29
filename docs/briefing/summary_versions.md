@@ -133,3 +133,6 @@ stiffness, and the deployment sequence. Own estimates; models unchanged. Briefin
   divide: thermosiphon installed $/kW ÷ the cheaper alternative's installed $/kW, both hardware + launch (dimensionless;
   below 1 = thermosiphon cheaper). Rows relabeled "$100/kg launch", "$500/kg launch", "~$3,500/kg launch (Falcon 9)".
   Structural step in `levels/fix3.py`.
+- Follow-up: added "Gravity from spin, hub / rim" row below the radii (0.03 / 0.41, 0.07 / 0.48, 0.15 / 0.34 g for
+  100 kW / 500 kW / 1 MW). To make room the legend moved to the right column under the cards and the band is one line.
+  Structural step in `levels/fix4.py`.
