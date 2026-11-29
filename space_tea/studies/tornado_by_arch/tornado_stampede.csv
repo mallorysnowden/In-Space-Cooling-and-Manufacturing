@@ -1,0 +1,155 @@
+arch,input,unit,low,high,base,at_low,at_high,swing
+spun_ts,env.eps,-,0.85,0.92,3566.0,3716.6,3507.2,209.4
+pumped_loop,env.eps,-,0.85,0.92,4215.0,4370.0,4158.3,211.7
+spun_ts,env.alpha,-,0.15,0.3,3566.0,3562.7,3572.5,9.8
+pumped_loop,env.alpha,-,0.15,0.3,4215.0,4212.4,4220.1,7.7
+spun_ts,env.f_alb,-,0.0,0.3,3566.0,3552.9,3592.1,39.3
+pumped_loop,env.f_alb,-,0.0,0.3,4215.0,4204.7,4235.7,30.9
+spun_ts,env.view_eff_fixed,-,0.9,0.98,3566.0,3566.0,3566.0,0.0
+pumped_loop,env.view_eff_fixed,-,0.9,0.98,4215.0,4384.6,4122.5,262.1
+spun_ts,env.view_eff_spun,-,0.9,0.98,3566.0,3792.5,3470.8,321.6
+pumped_loop,env.view_eff_spun,-,0.9,0.98,4215.0,4215.0,4215.0,0.0
+spun_ts,it.t_return_c,degC,55.0,80.0,3566.0,4402.4,3232.2,1170.2
+pumped_loop,it.t_return_c,degC,55.0,80.0,4215.0,4808.7,3907.9,900.8
+spun_ts,it.dt_glide,K,5.0,15.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,it.dt_glide,K,5.0,15.0,4215.0,4815.0,4079.0,736.0
+spun_ts,it.dt_hx,K,2.0,8.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,it.dt_hx,K,2.0,8.0,4215.0,4215.0,4215.0,0.0
+spun_ts,it.hx_kg_per_kw,kg/kW,0.4,1.6,3566.0,3566.0,3566.0,0.0
+pumped_loop,it.hx_kg_per_kw,kg/kW,0.4,1.6,4215.0,4215.0,4215.0,0.0
+spun_ts,it.hx_usd_per_kw,$/kW,30.0,150.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,it.hx_usd_per_kw,$/kW,30.0,150.0,4215.0,4215.0,4215.0,0.0
+spun_ts,panel.coat_kg_m2_side,kg/m2,0.08,0.25,3566.0,3461.7,3714.8,253.1
+pumped_loop,panel.coat_kg_m2_side,kg/m2,0.08,0.25,4215.0,4099.0,4380.7,281.8
+spun_ts,panel.struct_kg_m2_fixed,kg/m2,0.5,1.5,3566.0,3566.0,3566.0,0.0
+pumped_loop,panel.struct_kg_m2_fixed,kg/m2,0.5,1.5,4215.0,3805.4,4824.8,1019.4
+spun_ts,panel.struct_kg_m2_spun,kg/m2,0.3,1.2,3566.0,3290.0,4117.9,827.9
+pumped_loop,panel.struct_kg_m2_spun,kg/m2,0.3,1.2,4215.0,4215.0,4215.0,0.0
+spun_ts,panel.deploy_frac_fixed,-,0.15,0.4,3566.0,3566.0,3566.0,0.0
+pumped_loop,panel.deploy_frac_fixed,-,0.15,0.4,4215.0,3999.3,4538.6,539.3
+spun_ts,panel.deploy_frac_spun,-,0.1,0.35,3566.0,3310.7,3948.9,638.3
+pumped_loop,panel.deploy_frac_spun,-,0.1,0.35,4215.0,4215.0,4215.0,0.0
+spun_ts,panel.struct_usd_per_kg,$/kg,75.0,400.0,3566.0,3434.2,4005.3,571.1
+pumped_loop,panel.struct_usd_per_kg,$/kg,75.0,400.0,4215.0,4066.5,4709.9,643.3
+spun_ts,panel.coat_usd_m2,$/m2 planform (two faces),30.0,160.0,3566.0,3530.9,3682.9,152.1
+pumped_loop,panel.coat_usd_m2,$/m2 planform (two faces),30.0,160.0,4215.0,4177.5,4340.1,162.6
+spun_ts,life.years,yr,3.0,7.0,3566.0,3562.6,3569.3,6.7
+pumped_loop,life.years,yr,3.0,7.0,4215.0,4063.1,4363.2,300.1
+spun_ts,mmod.flux_0p3mm,"impacts per m2 per yr, d >= 0.3 mm",0.001,0.01,3566.0,3559.3,3586.0,26.7
+pumped_loop,mmod.flux_0p3mm,"impacts per m2 per yr, d >= 0.3 mm",0.001,0.01,4215.0,3916.4,4778.6,862.2
+spun_ts,mmod.slope,-,2.0,3.0,3566.0,3566.0,3565.9,0.0
+pumped_loop,mmod.slope,-,2.0,3.0,4215.0,4284.0,4156.2,127.8
+spun_ts,solar.kg_per_kw,kg/kWe,5.0,12.5,3566.0,3566.0,3566.0,0.0
+pumped_loop,solar.kg_per_kw,kg/kWe,5.0,12.5,4215.0,4174.5,4266.5,92.1
+spun_ts,solar.usd_per_w,$/We,5.0,50.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,solar.usd_per_w,$/We,5.0,50.0,4215.0,3969.5,5074.2,1104.7
+spun_ts,pl.dp_kpa,kPa,150.0,400.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.dp_kpa,kPa,150.0,400.0,4215.0,4026.9,4497.0,470.1
+spun_ts,pl.pump_eff,-,0.25,0.55,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_eff,-,0.25,0.55,4215.0,4497.0,4086.8,410.3
+spun_ts,pl.pump_kg_per_loop,kg,10.0,60.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_kg_per_loop,kg,10.0,60.0,4215.0,4192.5,4267.5,75.0
+spun_ts,pl.pump_kg_per_kw,kg/kW,0.25,2.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_kg_per_kw,kg/kW,0.25,2.0,4215.0,4027.5,5340.0,1312.5
+spun_ts,pl.pump_redundancy,x,1.0,2.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_redundancy,x,1.0,2.0,4215.0,3997.5,4432.5,435.0
+spun_ts,pl.accumulator_frac,of loop volume,0.15,0.4,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.accumulator_frac,of loop volume,0.15,0.4,4215.0,4193.6,4247.1,53.5
+spun_ts,pl.pump_usd_per_loop,$,30000.0,250000.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_usd_per_loop,$,30000.0,250000.0,4215.0,4065.0,4725.0,660.0
+spun_ts,pl.pump_usd_per_kw,$/kW,50.0,300.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.pump_usd_per_kw,$/kW,50.0,300.0,4215.0,4165.0,4415.0,250.0
+spun_ts,pl.qa_usd_m2,$/m2 planform,30.0,150.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.qa_usd_m2,$/m2 planform,30.0,150.0,4215.0,4177.5,4327.6,150.1
+spun_ts,pl.hinge_kg,kg per flex-hose crossing,1.5,6.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.hinge_kg,kg per flex-hose crossing,1.5,6.0,4215.0,4207.2,4230.6,23.4
+spun_ts,pl.valve_kg_per_zone,kg,1.0,4.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.valve_kg_per_zone,kg,1.0,4.0,4215.0,4211.0,4223.0,12.0
+spun_ts,pl.valve_usd_per_zone,$,3000.0,20000.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,pl.valve_usd_per_zone,$,3000.0,20000.0,4215.0,4175.0,4311.0,136.0
+spun_ts,lhp.q_max_kw,kW per LHP,1.5,10.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.q_max_kw,kW per LHP,1.5,10.0,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.evap_kg_fixed,kg per LHP,1.0,3.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.evap_kg_fixed,kg per LHP,1.0,3.0,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.evap_kg_per_kw,kg/kW,0.3,1.2,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.evap_kg_per_kw,kg/kW,0.3,1.2,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.dt_evap,K,2.0,8.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.dt_evap,K,2.0,8.0,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.pore_radius_um,um,0.7,2.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.pore_radius_um,um,0.7,2.0,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.unit_usd,$ per LHP,3000.0,25000.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.unit_usd,$ per LHP,3000.0,25000.0,4215.0,4215.0,4215.0,0.0
+spun_ts,lhp.qa_usd,$ per LHP,500.0,3000.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,lhp.qa_usd,$ per LHP,500.0,3000.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.l_evap_m,m,0.5,1.5,3566.0,3473.8,3663.2,189.4
+pumped_loop,ts.l_evap_m,m,0.5,1.5,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.dt_evap,K,1.0,3.0,3566.0,3546.3,3618.6,72.3
+pumped_loop,ts.dt_evap,K,1.0,3.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.dt_cond,K,0.5,2.0,3566.0,3546.3,3601.9,55.6
+pumped_loop,ts.dt_cond,K,0.5,2.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.flood_margin,of limit,0.5,0.8,3566.0,3576.7,3552.5,24.2
+pumped_loop,ts.flood_margin,of limit,0.5,0.8,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.bond_min,-,2.0,10.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,ts.bond_min,-,2.0,10.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.hub_radius_m,m,1.0,10.0,3566.0,5586.0,3590.0,1996.0
+pumped_loop,ts.hub_radius_m,m,1.0,10.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.hub_radius_max_m,m,10.0,25.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,ts.hub_radius_max_m,m,10.0,25.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.a_rim_max_g,g,0.2,1.5,3566.0,3804.0,3315.2,488.7
+pumped_loop,ts.a_rim_max_g,g,0.2,1.5,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.design_c,degC,70.0,95.0,3566.0,3321.8,3805.9,484.1
+pumped_loop,ts.design_c,degC,70.0,95.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.flight_qa_usd_per_tube,$ per tube,100.0,600.0,3566.0,3502.2,3917.1,414.9
+pumped_loop,ts.flight_qa_usd_per_tube,$ per tube,100.0,600.0,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.evap_interface_kg_per_kw,kg/kW,0.15,0.8,3566.0,3491.0,3816.0,325.0
+pumped_loop,ts.evap_interface_kg_per_kw,kg/kW,0.15,0.8,4215.0,4215.0,4215.0,0.0
+spun_ts,ts.evap_interface_usd_per_kw,$/kW,15.0,80.0,3566.0,3551.0,3616.0,65.0
+pumped_loop,ts.evap_interface_usd_per_kw,$/kW,15.0,80.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.r_inner_m,m,0.3,1.0,3566.0,3568.1,3560.6,7.5
+pumped_loop,hub.r_inner_m,m,0.3,1.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.dt_k,K,2.0,6.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.dt_k,K,2.0,6.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.hp_qL_wm,W.m,250.0,1000.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.hp_qL_wm,W.m,250.0,1000.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.hp_usd_per_m,$/m,10.0,60.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.hp_usd_per_m,$/m,10.0,60.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.hp_unit_usd,$ per heat pipe,60.0,400.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.hp_unit_usd,$ per heat pipe,60.0,400.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.hp_qa_usd,$ per heat pipe,60.0,300.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.hp_qa_usd,$ per heat pipe,60.0,300.0,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.saddle_kg,kg per tube,0.08,0.3,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.saddle_kg,kg per tube,0.08,0.3,4215.0,4215.0,4215.0,0.0
+spun_ts,hub.saddle_usd,$ per tube,8.0,40.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,hub.saddle_usd,$ per tube,8.0,40.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.standoff_kg_m2,kg/m2,0.05,0.4,3566.0,3505.3,3692.6,187.3
+pumped_loop,spin.standoff_kg_m2,kg/m2,0.05,0.4,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.rim_mass_frac,of vehicle mass,0.3,0.7,3566.0,3548.7,3583.2,34.4
+pumped_loop,spin.rim_mass_frac,of vehicle mass,0.3,0.7,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.rim_power_kg_per_kw,kg/kW,0.1,0.5,3566.0,3516.0,3716.0,200.0
+pumped_loop,spin.rim_power_kg_per_kw,kg/kW,0.1,0.5,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.rim_power_usd_per_kw,$/kW,10.0,60.0,3566.0,3556.0,3606.0,50.0
+pumped_loop,spin.rim_power_usd_per_kw,$/kW,10.0,60.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.min_inertia_ratio,-,1.1,1.4,3566.0,3477.1,3722.7,245.5
+pumped_loop,spin.min_inertia_ratio,-,1.1,1.4,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.isp_s,s,200.0,300.0,3566.0,3571.3,3551.6,19.7
+pumped_loop,spin.isp_s,s,200.0,300.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.cycles,spin-up + spin-down events per life,1.0,6.0,3566.0,3539.1,3673.5,134.4
+pumped_loop,spin.cycles,spin-up + spin-down events per life,1.0,6.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.control_frac,of spacecraft mass,0.002,0.015,3566.0,3512.8,3743.2,230.4
+pumped_loop,spin.control_frac,of spacecraft mass,0.002,0.015,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.fso_kg_per_terminal,kg,5.0,40.0,3566.0,3556.0,3591.0,35.0
+pumped_loop,spin.fso_kg_per_terminal,kg,5.0,40.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.fso_usd_per_terminal,$,20000.0,200000.0,3566.0,3506.0,3866.0,360.0
+pumped_loop,spin.fso_usd_per_terminal,$,20000.0,200000.0,4215.0,4215.0,4215.0,0.0
+spun_ts,spin.extra_it_dp_kpa,kPa,30.0,120.0,3566.0,3566.0,3566.0,0.0
+pumped_loop,spin.extra_it_dp_kpa,kPa,30.0,120.0,4215.0,4215.0,4215.0,0.0
+spun_ts,cost.al_usd_kg,$/kg,2.85,5.3,3566.0,3555.5,3566.0,10.4
+pumped_loop,cost.al_usd_kg,$/kg,2.85,5.3,4215.0,4208.0,4215.0,7.0
+spun_ts,cost.panel_index,x raw,1.55,2.5,3566.0,3566.0,3566.0,0.0
+pumped_loop,cost.panel_index,x raw,1.55,2.5,4215.0,4214.8,4215.1,0.3
+spun_ts,cost.raw_conversion,x raw metal,1.2,2.0,3566.0,3561.4,3573.5,12.1
+pumped_loop,cost.raw_conversion,x raw metal,1.2,2.0,4215.0,4212.1,4219.8,7.7
+spun_ts,cost.usd_per_tube_m,$ per m of tube,3.0,12.0,3566.0,3532.9,3630.5,97.6
+pumped_loop,cost.usd_per_tube_m,$ per m of tube,3.0,12.0,4215.0,4176.8,4289.4,112.6
+spun_ts,finance.customer_rate,-,0.06,0.1,3566.0,3566.0,3566.0,0.0
+pumped_loop,finance.customer_rate,-,0.06,0.1,4215.0,4215.0,4215.0,0.0
