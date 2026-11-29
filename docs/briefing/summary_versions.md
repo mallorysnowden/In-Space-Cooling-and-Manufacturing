@@ -114,3 +114,8 @@ on the tube: a winged tube, with the 0.3 mm fin sheet laser-welded to lands on t
 Concept for folding the 1 MW vehicle (accordion vanes, 13.9 m stowed stack) and its fit in Falcon 9 (standard: no;
 extended: yes), Terran R (depends on unpublished usable height), New Glenn (yes) and Starship (yes).
 Drawings and assumptions: `docs/briefing/figures/stow_1mw/`. Briefing deck is now 33 pages.
+
+## Added 28 Nov 2026 late night: briefing page "5d/10 · DEPLOYMENT AND SPIN" (`jsd05d_slide`)
+How the 1 MW vehicle spins up (rim thrusters: hydrazine ~23 min / ~55 kg, or electric on its own power ~7 h / ~8 kg),
+what keeps the axis on the Sun (~0.5 N·m continuous; not in the model), what spin does and doesn't do for deployment and
+stiffness, and the deployment sequence. Own estimates; models unchanged. Briefing deck is now 34 pages.
