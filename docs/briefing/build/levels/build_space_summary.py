@@ -288,15 +288,11 @@ def v2n():
              ("One debris hit", "1 tube vents (~0.1%)", "valves shut a zone (~12%)", "1 loop lost (~0.3%)"),
              ("Lost in 5 yr (P90)", "<1%", f"~{min(pl_lost) * 100:.0f}–{max(pl_lost) * 100:.0f}%", "~2%"),
              ("Structural role", "tubes are the spokes", "hinged wings, flex hoses", "hinged wings"),
-             ("500 kW, $500/kg", usd(float(ts5["usd_per_kw"]), True) + "/kW", usd(float(pl5["usd_per_kw"]), True) + "/kW",
-              usd(float(lh5["usd_per_kw"]), True) + "/kW"),
-             # row 7 was added in the deck by insertTableRows (29 Nov 2026); launch_sweep.csv: loop heat pipes are the cheaper
-             # alternative at 100 kW at every price and at all sizes at $3,600/kg; the pumped loop at 500 kW-1 MW up to $2,000/kg
-             ("Cheapest rival", "vs the cheaper of the two", "500 kW–1 MW, to ~$2,000/kg", "100 kW, or Falcon 9 prices")]
+             ("Installed, 500 kW, $500/kg", usd(float(ts5["usd_per_kw"]), True) + "/kW", usd(float(pl5["usd_per_kw"]), True) + "/kW",
+              usd(float(lh5["usd_per_kw"]), True) + "/kW")]
     for i, row in enumerate(rows_, start=1):
         for j, t in enumerate(row):
             R += cell("v2n_tab", i, j, t, size=8.5, bold=(j == 0 or (i == 6 and j == 1)))
-    R += set_text("v2n_band", [("Tubes double as spokes", True), ("; a debris hole vents ~0.1 kg of ammonia and no valves are needed.", False)], 9)
     R += set_text("v2n_cap", [(f"Concept animation: sealed thermosiphon tubes double as tension spokes (~{r2(tubes[0]):,}–{r2(tubes[-1]):,} per MW)", False)], 8,
                   color="ACCENT3")
     R += set_text("v2n_foot", [("Own analysis (space_tea): 500 kW, 5-yr life, 90th-percentile micrometeoroid margin; every option cools the chips directly; "
