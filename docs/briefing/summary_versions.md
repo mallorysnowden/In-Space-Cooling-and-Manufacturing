@@ -68,3 +68,19 @@ Two lanes of eight steps with schematic icons drawn from Slides shapes (editable
   orbital weld while lowering (249 per well, 83 per glacier unit), test the string, charge and seal on site.
 Context: an 11.9 m sealed unit fits a 40-ft container (12.03 m inside). Example design, icons not to scale.
 Briefing deck is now 30 pages: 28 flows, 29 Kelvin-wave context, 30 review.
+
+## Revision, 28 Nov 2026 night: new spun-thermosiphon layout (both decks)
+Model change (space_tea): racks on the rim, chips are the evaporators, every option cools the chips directly, only the spokes
+radiate (hub radiator off, a bounding optimistic case), vanes set by spin stability, ray-traced view factors. See
+`space_tea/RESULTS.md` top note.
+
+Briefing deck (unrounded): in-space deep dives rebuilt as `jsd01`–`jsd10` by `build/build_isd.py` (old `isd*` pages deleted);
+summary pages `spc1`/`spc2` by `build/levels/build_space_summary.py`; manufacturing in-space values updated
+($330 per tube, raw $17, 1.1 m² fin, installed $4,806 / $4,809 / $4,801 per kW, +0.2%); review page items updated.
+
+Comparison deck (rounded): `spc1`, `spc2`, `v2n`, `v2i2`, `v3i` from `build/levels/build_space_summary.py` and their speaker notes;
+in-space values on `mfg2`, `mfg3`, `v2m2`. Mallory's slides (`_437`, `_492`) untouched.
+
+Flags: the v2n title still says "thermosiphons & hub are radiators", but the numbers count spokes only; the concept GIF labels
+are still to be changed (GIF file not reachable from here). The executive headline now reads "20–30%" without a minus sign
+because "−20–30%" wrapped at 30 pt.

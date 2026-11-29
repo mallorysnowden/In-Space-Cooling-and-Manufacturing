@@ -1,5 +1,9 @@
 # Radiator hub vs radiating spokes (28 Nov 2026)
 
+> **Adopted (evening, 28 Nov):** the base model now uses compute on the rim with the chips as evaporators, vane count set by spin
+> stability and ray-traced view factors. Per Mallory, only the spokes radiate in the base case (a bounding optimistic case);
+> a heat-pipe hub radiator is available behind `ts.hub_radiator` and adds ~$240/kW. See `space_tea/RESULTS.md` (top note).
+
 Question (Mallory): the model makes the thermosiphon spokes the radiator; the deck GIF shows compute on the rim, thermosiphon
 spokes carrying heat inward, and a radiator hub. Which is better, by how much, and is there a useful hybrid?
 

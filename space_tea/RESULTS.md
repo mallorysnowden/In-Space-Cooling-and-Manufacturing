@@ -13,6 +13,24 @@ All numbers come from `PYTHONPATH=src python -m space_tea.run` at the committed 
 Each architecture is re-optimized for every case and launch price: tube pitch, fin thickness and, for the thermosiphon, tube diameter.
 
 
+> **Update 2026-11-28 (evening): new base layout. Supersedes everything below where they differ; `outputs/` is authoritative.**
+> Compute racks sit on the rim and the chips' cold plates are the tube evaporators (no interface heat exchanger), for every option:
+> the pumped loop and loop heat pipes now also cool the chips directly. Only the spokes radiate (hub radiator off: Mallory, a bounding
+> optimistic case). Vane count (3/4/6/8) and height are set by spin stability (inertia ratio >= 1.2, racks lining the vane tips) and
+> vane view factors come from ray tracing (`viewfactor.py`) instead of an assumed 0.90.
+>
+> | Spun ÷ best alternative, high / low spin | 100 kW | 500 kW | 1 MW |
+> |---|---|---|---|
+> | $100/kg | 0.79 / 0.83 | 0.70 / 0.78 | 0.90 / 0.77 |
+> | $500/kg | 0.94 / 1.06 | 0.84 / 1.00 | 1.14 / 1.01 |
+> | $3,600/kg | 1.17 / 1.41 | 0.98 / 1.21 | 1.30 / 1.19 |
+>
+> 1 MW high spin: 6 vanes × 24.2 m, view 0.62, 3.7 rpm, 1,448 tubes, 7.68 kg/kW, $959/kW hardware, $4,801/kW installed.
+> 1 MW low spin: 4 vanes × 29.8 m, view 0.82, 2.3 rpm, 795 tubes, 7.06 kg/kW, $743/kW, $4,274/kW (beats high spin at 1 MW).
+> 500 kW high spin: 3 vanes × 19.3 m, view 0.92, 5.6 rpm, 386 tubes, 5.32 kg/kW, $969/kW, $3,629/kW (pumped loop $4,337, LHP $5,832).
+> Business TEA: high spin NPV +$4.5M (50%), low spin −$38.0M (36%), better design per class +$33.5M (57%). A radiating hub, if
+> switched on (`ts.hub_radiator`), adds ~$240/kW. A bigger, faster wheel (10 m inboard end, ≤ 1 g) reaches 0.80 at 1 MW.
+
 > **Update 2026-11-28 (afternoon): the middle reference case is now a generic 500 kW satellite, not Starmind AI1 at 250 kW.**
 > The three loads are labelled by power: 100 kW (early demo, Suncatcher-class), 500 kW (next-generation satellite: the step after
 > Starmind AI1's 250 kW peak, with analysts expecting 350–400 kW next) and 1 MW (upper-stage class, Stampede-like). Starmind AI1 is kept

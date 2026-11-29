@@ -1,15 +1,15 @@
 # Spun-thermosiphon radiator systems for orbital data centers: business TEA inputs.
 #
-# One business selling factory-built spun-thermosiphon radiator systems (sealed 6063/NH3 tube-fin
-# elements, rim heat exchanger, IT-coolant-to-rim kit) to builders of spin-compatible orbital data
+# One business selling factory-built spun-thermosiphon radiator systems (sealed 6061/NH3 tube-fin
+# elements whose evaporators clamp to the rim racks' cold plates, plus hub heat pipes; 28 Nov 2026 layout) to builders of spin-compatible orbital data
 # centers. Per-kW product costs, masses and customer-side penalties come from the radiator trade in
-# space_tea/ (outputs/cost_breakdown.csv, trade_summary.csv; base case, $500/kg). Unit costs are NOAK;
+# space_tea/ (outputs/cost_breakdown.csv, trade_summary.csv; base case, $500/kg; every option cools the chips directly). Unit costs are NOAK;
 # the FOAK-to-NOAK path comes from the learning rates, anchored to factory_tea v1 ($1,640/tube at
 # 500 tubes/yr vs $369 at 50k/yr). "Assumption" = judgment, not sourced.
 
 [meta]
 project = "Spun-thermosiphon radiators for orbital data centers"
-boundary = "Heat-rejection subsystem from the IT-coolant loop to space: radiator hardware, its launch mass, and the customer-side costs each architecture causes (solar for pumps; spin control, propellant and despun optics for a spinning vehicle). Excludes compute, bus and the IT loop itself."
+boundary = "Heat-rejection subsystem from the chips' cold plates to space: radiator hardware, its launch mass, and the customer-side costs each architecture causes (solar for pumps; spin control, propellant, despun optics and a power bus to the rim racks for a spinning vehicle). Excludes compute, bus and the cold plates themselves."
 functional_units = "$ per kW of heat rejection per year (installed in orbit incl. launch, annualized over the satellite life at the customer rate)."
 
 # --- Phasing and company costs ---------------------------------------------------------------------
@@ -157,145 +157,145 @@ source = "ABI Research: operators must earn their return within a 3-5 year windo
 # kg = whole heat-rejection subsystem mass per kW (launch).
 
 [trade.ours_cost_mw]
-base = 636
-low = 500
-high = 900
+base = 817
+low = 642
+high = 1156
 unit = "$/kW, NOAK factory cost, MW class"
-source = "space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, rim HX, IT kit. Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube"
+source = "space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, hub heat pipes, evaporator saddles (compute on the rim). Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_cost_mid]
-base = 637
-low = 500
-high = 900
+base = 535
+low = 420
+high = 756
 unit = "$/kW"
-source = "space_tea (mid500, spun_ts)"
+source = "space_tea (mid500, spun_ts) [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_cost_rack]
-base = 639
-low = 500
-high = 900
+base = 524
+low = 410
+high = 738
 unit = "$/kW"
-source = "space_tea (suncatcher, spun_ts)"
+source = "space_tea (suncatcher, spun_ts) [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_extra_mw]
-base = 181
-low = 90
-high = 400
+base = 142
+low = 70.6
+high = 313
 unit = "$/kW customer-side (spin control, despun optics, solar for the IT-to-rim pumping)"
-source = "space_tea (stampede, spun_ts): spin_systems + solar_for_pumps"
+source = "space_tea (stampede, spun_ts): spin_systems + power bus to the rim racks [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_extra_mid]
-base = 474
-low = 217
-high = 1085
+base = 433
+low = 198
+high = 991
 unit = "$/kW"
-source = "space_tea (mid500)"
+source = "space_tea (mid500) [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_extra_rack]
-base = 2_075
-low = 900
-high = 5_000
+base = 2035
+low = 883
+high = 4904
 unit = "$/kW"
-source = "space_tea (suncatcher): four despun optical terminals at $50k each dominate"
+source = "space_tea (suncatcher): four despun optical terminals at $50k each dominate [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_mw]
-base = 6.68
-low = 5.9
-high = 7.9
+base = 7.68
+low = 6.78
+high = 9.08
 unit = "kg/kW"
-source = "space_tea trade_summary.csv; range from outputs/scenarios.csv"
+source = "space_tea trade_summary.csv; range from outputs/scenarios.csv [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_mid]
-base = 6.77
+base = 5.32
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_rack]
-base = 7.42
+base = 5.65
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_cost_mw]
-base = 1_032
-low = 800
-high = 1_600
+base = 942
+low = 730
+high = 1460
 unit = "$/kW incumbent cost (pumped NH3 loop: panels, QA, lines, valves, pumps, NH3, HX)"
-source = "space_tea (stampede, pumped_loop)"
+source = "space_tea (stampede, pumped_loop) [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_cost_mid]
-base = 1297
-low = 885
-high = 2043
+base = 1211
+low = 826
+high = 1908
 unit = "$/kW"
-source = "space_tea (mid500, pumped_loop); pump packages are a fixed cost per loop"
+source = "space_tea (mid500, pumped_loop); pump packages are a fixed cost per loop [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_cost_rack]
-base = 3_734
-low = 2_000
-high = 6_000
+base = 3648
+low = 1954
+high = 5862
 unit = "$/kW"
-source = "space_tea (suncatcher, pumped_loop)"
+source = "space_tea (suncatcher, pumped_loop) [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_extra]
-base = 363
-low = 120
-high = 1_200
+base = 368
+low = 122
+high = 1217
 unit = "$/kW solar array for pump power"
-source = "space_tea: 2.4% of IT power for pumps at $15/W"
+source = "space_tea: 2.4% of IT power for pumps at $15/W [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_kg_mw]
-base = 6.84
+base = 5.81
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_kg_mid]
-base = 6.52
+base = 5.51
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.pl_kg_rack]
-base = 6.54
+base = 5.56
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.lhp_cost]
-base = 3_600
-low = 1_500
-high = 8_000
+base = 3443
+low = 1435
+high = 7651
 unit = "$/kW loop-heat-pipe system cost (all classes)"
-source = "space_tea (lhp): ~$9k per 3 kW LHP dominates"
+source = "space_tea (lhp): ~$9k per 3 kW LHP dominates [space_tea 28 Nov 2026 layout]"
 
 [trade.lhp_kg_mw]
-base = 6.55
+base = 5.15
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.lhp_kg_mid]
-base = 6.17
+base = 4.77
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.lhp_kg_rack]
-base = 5.85
+base = 4.45
 unit = "kg/kW"
-source = "space_tea"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 # --- Our cost structure and learning ---------------------------------------------------------------------
 
 [cost.share_hardware]
-base = 0.67
+base = 0.662
 unit = "share of our NOAK cost: tubes, fins, coating, structure"
-source = "space_tea cost_breakdown (stampede): 0.137 + 0.533"
+source = "space_tea cost_breakdown (stampede): 0.137 + 0.533 [space_tea 28 Nov 2026 layout]"
 
 [cost.share_qa]
-base = 0.235
+base = 0.301
 unit = "share: flight QA"
-source = "space_tea / factory_tea v1 ($169-170 per tube)"
+source = "space_tea / factory_tea v1 ($169-170 per tube) [space_tea 28 Nov 2026 layout]"
 
 [cost.share_integration]
-base = 0.095
-unit = "share: rim heat exchanger and IT-coolant-to-rim kit"
-source = "space_tea"
+base = 0.037
+unit = "share: evaporator saddles on the rim racks' cold plates (28 Nov 2026 layout)"
+source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [learning.rate_hardware]
 base = 0.20

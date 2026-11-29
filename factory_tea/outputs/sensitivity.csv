@@ -17,12 +17,12 @@ glacier,Station capex (x0.5 / x2),1.62,1.61,1.63,0.02
 glacier,Labour $/h (35 / 65),1.62,1.62,1.62,0.0
 glacier,OEE (0.85 / 0.60),1.62,1.62,1.62,0.0
 glacier,Fin strip conversion ($0.70 / $1.60 per lb),1.62,1.62,1.62,0.0
-space,Aluminium price (world $2.85 / US x1.2 $6.36),19.06,34.47,16.06,18.41
-space,Station capex (x0.5 / x2),19.06,16.21,24.73,8.52
-space,Volume (low / high scenario),19.06,22.14,17.58,4.56
-space,OEE (0.85 / 0.60),19.06,17.55,19.7,2.15
-space,Labour $/h (35 / 65),19.06,18.41,19.89,1.48
-space,Plant overhead (2% / 10%),19.06,18.54,19.92,1.38
-space,Own dedicated stations only,19.06,19.06,19.32,0.26
-space,Toll extrusion conversion ($0.65 / $1.20 per lb),19.06,18.97,19.14,0.17
-space,Fin strip conversion ($0.70 / $1.60 per lb),19.06,18.99,19.14,0.15
+space,Aluminium price (world $2.85 / US x1.2 $6.36),19.28,34.88,16.25,18.63
+space,Station capex (x0.5 / x2),19.28,16.06,25.71,9.65
+space,Volume (low / high scenario),19.28,22.78,17.61,5.17
+space,OEE (0.85 / 0.60),19.28,17.57,20.01,2.44
+space,Labour $/h (35 / 65),19.28,18.55,20.23,1.68
+space,Plant overhead (2% / 10%),19.28,18.76,20.15,1.39
+space,Own dedicated stations only,19.28,19.28,19.58,0.3
+space,Toll extrusion conversion ($0.65 / $1.20 per lb),19.28,19.19,19.38,0.19
+space,Fin strip conversion ($0.70 / $1.60 per lb),19.28,19.23,19.34,0.11

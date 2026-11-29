@@ -129,10 +129,10 @@ GLACIER = Line(
           "joints per unit; leak test and charge in the field."))
 
 # -------------------------------------------------------------------------------------------------- space
-SPACE_FIN_AREA = 1.605         # m2 planform per tube (space_product_spec.json v1.0: 0.15 m pitch, net of the tube)
+SPACE_FIN_AREA = 1.07          # m2 planform per tube (space_tea 29 Nov 2026 layout, 1 MW high spin: 0.10 m pitch x 10.7 m condenser; was 1.605 at 0.15 m)
 SPACE_FIN_T = 0.0003           # 0.3 mm 6061-T6 fin sheet (v1.0; was 0.6 mm in v0.1)
 SPACE = Line(
-    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.6 m2 x 0.3 mm fin)",
+    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.1 m2 x 0.3 mm fin)",
     al_tube_kg=0.189 * 11.9, al_strip_kg=SPACE_FIN_T * SPACE_FIN_AREA * 2700, al_misc_kg=0.1, fluid_kg_factory=0.1028,
     steps=[Step("clean_flight", 2.0, 1.0, 2.0, 1.0, 0.999), Step("end_close_flight", 3.0, 1.0, 3.0, 1.0, 0.99),
            Step("fsw_panel", 15.0, 0.5, 4.0, 6.0, 0.99),   # tube-to-fin seam join (laser seam weld on a 0.3 mm sheet)
@@ -142,7 +142,7 @@ SPACE = Line(
            Step("flight_qa", 12.0, 1.0, 20.0, 3.0, 0.98), Step("mark_pack_flight", 2.0, 1.0, 5.0, 0.2, 1.0)],
     family="flight", flight=True,
     volume={"foak": 500, "low": 6_200, "base": 50_000, "high": 308_000},
-    note=("space_product_spec.json v1.0.1 (878 tubes/MW). Volumes from space_tea (siphon-shared/space_tube_volumes.json): "
+    note=("space_tea 29 Nov 2026 layout (compute on the rim, spokes only; 1,448 tubes/MW at 1 MW high spin, 772 at 500 kW). Volumes from space_tea (siphon-shared/space_tube_volumes.json): "
           "no sales before 2032 (value price clears NOAK cost only below ~$600/kg launch); ~6.2k tubes in 2032, ~44k in "
           "2035, ~308k in 2041; base 50k/yr ~ 2035-36. "
           "Coating material ~$30/m2 of radiating area, both faces (white silicate class; AZ-93 in small lots costs more). "

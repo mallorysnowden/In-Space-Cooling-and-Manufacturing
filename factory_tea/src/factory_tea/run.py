@@ -17,7 +17,7 @@ from . import welding as W
 from .products import APPS, LINES
 
 ROOT = Path(__file__).resolve().parents[2]
-TUBES_PER_MW = 878   # space_product_spec.json v1.0.1 (flooding-limited ~1.14 kW per tube)
+TUBES_PER_MW = 1448  # space_tea 29 Nov 2026, 1 MW high spin at $500/kg (6 vanes, ~0.69 kW per tube; 772/MW at 500 kW)
 OUT = ROOT / "outputs"
 
 
@@ -158,7 +158,7 @@ def interface_json(summary: list[dict], space: dict) -> dict:
                            "usd_per_tube_industrial_grade": space["industrial_usd_per_tube"],
                            "flight_qa_premium_usd_per_tube": space["flight_premium_usd_per_tube"],
                            "flight_qa_premium_low_high_usd_per_tube": [100, 600],
-                           "usd_per_kw_at_878_tubes_per_mw": space["usd_per_kw_at_878_tubes_per_mw"],
+                           "usd_per_kw_at_design_tubes_per_mw": space["usd_per_kw_at_design_tubes_per_mw"],
                            "note": f"Raw is ~${space['raw_usd_per_tube']}/tube: cost space hardware per tube, not as raw x index."})
     return {"version": "v1.1", "owner": "MANUFACTURING (factory_tea, work/manufacturing)",
             "definition": ("Factory-gate manufactured cost / raw-material cost (metal at US prices + factory-charged "
@@ -288,7 +288,7 @@ def main() -> dict:
     space["flight_premium_usd_per_tube"] = space["flight_usd_per_tube"] - space["industrial_usd_per_tube"]
     space["raw_usd_per_tube"] = round(F.evaluate("space", 50_000).raw, 1)
     space["tubes_per_mw"] = TUBES_PER_MW
-    space["usd_per_kw_at_878_tubes_per_mw"] = round(space["flight_usd_per_tube"] * TUBES_PER_MW / 1000)
+    space["usd_per_kw_at_design_tubes_per_mw"] = round(space["flight_usd_per_tube"] * TUBES_PER_MW / 1000)
     # ice-bank alloy lever: 6061-T6 at the pressure-set wall
     from .materials import ALLOYS
     from .mechanics import mass_per_m
@@ -321,7 +321,7 @@ def write_results_md(summary, bd, pool, sens, common, mats, extr, fluids, ff, gl
                        "price_level_index_plus_25pct"]), "",
          f"Space: raw is ~${space['raw_usd_per_tube']} per tube, so the index is not a useful form. Use **${space['flight_usd_per_tube']} per tube** "
          f"flight grade (industrial-grade equivalent ${space['industrial_usd_per_tube']}; flight premium "
-         f"${space['flight_premium_usd_per_tube']}), about ${space['usd_per_kw_at_878_tubes_per_mw']}/kW at {TUBES_PER_MW} tubes/MW "
+         f"${space['flight_premium_usd_per_tube']}), about ${space['usd_per_kw_at_design_tubes_per_mw']}/kW at {TUBES_PER_MW} tubes/MW "
          "(space_product_spec.json v1.0.1).", "",
          "### Where the money goes (base volume, $ per unit)", "",
          _md(bd, ["line", "raw", "semis", "capital", "labor", "energy", "consumables", "scrap", "overhead", "total", "index"]), "",

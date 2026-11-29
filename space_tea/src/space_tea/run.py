@@ -20,15 +20,19 @@ OUT = Path(__file__).resolve().parents[2] / "outputs"
 SCALAR_KEYS = ("arch", "mode", "area_m2", "t_rad_mean_c", "q_w_m2", "areal_kg_m2", "kg_per_kw", "total_kg", "hw_usd_per_kw",
                "usd_per_kw", "pump_kw", "pump_frac", "independent_units", "capacity_lost_eol", "pitch_m", "fin_mm", "tube_od_mm",
                "wall_mm", "tube_id_mm", "t_sat_c", "n_tubes", "kw_per_tube", "rpm", "rim_radius_m", "a_evap_g", "a_rim_g", "a_inner_g", "coriolis_ratio",
-               "centrifugal_head_kpa", "condenser_branches", "q_abs_w_m2", "usd_per_tube_flight")
+               "centrifugal_head_kpa", "condenser_branches", "q_abs_w_m2", "usd_per_tube_flight", "rack_layout",
+               "n_vanes", "vane_height_m", "view_spoke", "view_hub", "area_spoke_m2", "area_hub_m2", "hub_hp_len_m", "hub_share",
+               "t_hub_c", "inertia_ratio")
 
 
-def run_all(v, mode="cdu", launch=None) -> dict:
+def run_all(v, mode="direct", launch=None) -> dict:
     return {ck: {ak: f(c, v, mode, launch) for ak, f in ARCHS.items()} for ck, c in CASES.items()}
 
 
 def ratio_ts(res: dict) -> float:
-    """Spun thermosiphon installed $/kW divided by the better non-spun option."""
+    """Spun thermosiphon installed $/kW divided by the better non-spun option (nan if no feasible spun design)."""
+    if res["spun_ts"] is None:
+        return float("nan")
     return res["spun_ts"]["usd_per_kw"] / min(res["pumped_loop"]["usd_per_kw"], res["lhp"]["usd_per_kw"])
 
 
@@ -65,8 +69,11 @@ def calibrate_starmind(v) -> dict:
 
 
 SCENARIOS = {
-    "base (CDU interface, 70/60 degC IT coolant)": {},
-    "direct-to-chip (no interface HX)": {"_mode": "direct"},
+    "base (chips boil/heat the radiator fluid directly, 70/60 degC equivalent)": {},
+    "interface heat exchanger (CDU) for every option": {"_mode": "cdu"},
+    "spokes only (no hub radiator)": {"ts.hub_radiator": 0},
+    "earlier layout: compute at hub, CDU, spokes only (stability check off)": {"_mode": "cdu", "ts.compute_on_rim": 0, "ts.hub_radiator": 0,
+                                                                              "spin.min_inertia_ratio": 0.0},
     "terrestrial-class coolant (55/45 degC)": {"it.t_return_c": 55.0},
     "hot coolant (80/70 degC)": {"it.t_return_c": 80.0},
     "lighter panels (struct 0.5, deploy 15%)": {"panel.struct_kg_m2_fixed": 0.5, "panel.struct_kg_m2_spun": 0.35,
@@ -82,20 +89,23 @@ def scenarios(v) -> list[dict]:
     rows = []
     for name, ov in SCENARIOS.items():
         ov = dict(ov)
-        mode = ov.pop("_mode", "cdu")
+        mode = ov.pop("_mode", "direct")
         res = run_all({**v, **ov}, mode)
         for ck, r in res.items():
+            ok = all(r[ak] is not None for ak in ARCHS)
             rows.append({"scenario": name, "case": ck,
-                         **{f"{ak}_usd_per_kw": round(r[ak]["usd_per_kw"]) for ak in ARCHS},
-                         **{f"{ak}_kg_per_kw": round(r[ak]["kg_per_kw"], 2) for ak in ARCHS},
-                         "ts_vs_best_alternative": round(ratio_ts(r), 3)})
+                         **{f"{ak}_usd_per_kw": (round(r[ak]["usd_per_kw"]) if r[ak] else "infeasible") for ak in ARCHS},
+                         **{f"{ak}_kg_per_kw": (round(r[ak]["kg_per_kw"], 2) if r[ak] else "") for ak in ARCHS},
+                         "ts_n_vanes": r["spun_ts"]["n_vanes"] if r["spun_ts"] else "",
+                         "ts_view_spoke": round(r["spun_ts"]["view_spoke"], 3) if r["spun_ts"] else "",
+                         "ts_vs_best_alternative": round(ratio_ts(r), 3) if ok else ""})
     return rows
 
 
 def launch_sweep(v) -> list[dict]:
     rows = []
     for L in LAUNCH_SWEEP:
-        res = run_all(v, "cdu", L)
+        res = run_all(v, "direct", L)
         for ck, r in res.items():
             rows.append({"launch_usd_per_kg": L, "case": ck, **{f"{ak}_usd_per_kw": round(r[ak]["usd_per_kw"]) for ak in ARCHS},
                          "ts_vs_best_alternative": round(ratio_ts(r), 3)})
@@ -157,9 +167,9 @@ def two_designs(v) -> list[dict]:
     rows = []
     for L in DESIGN_LAUNCH:
         for ck, case in CASES.items():
-            best_alt = min(ARCHS["pumped_loop"](case, v, "cdu", L)["usd_per_kw"], ARCHS["lhp"](case, v, "cdu", L)["usd_per_kw"])
+            best_alt = min(ARCHS["pumped_loop"](case, v, "direct", L)["usd_per_kw"], ARCHS["lhp"](case, v, "direct", L)["usd_per_kw"])
             for dn in DESIGNS:
-                r = ARCHS["spun_ts"](case, {**v, **_design_overrides(dn)}, "cdu", L)
+                r = ARCHS["spun_ts"](case, {**v, **_design_overrides(dn)}, "direct", L)
                 rows.append({"design": dn, "launch_usd_per_kg": L, "case": ck, "design_kw": case.q_design_kw,
                              "rpm": round(r["rpm"], 2), "inboard_radius_m": DESIGNS[dn]["ts.hub_radius_m"],
                              "rim_radius_m": round(r["rim_radius_m"], 2), "a_evap_g": round(r["a_evap_g"], 3),
@@ -167,6 +177,8 @@ def two_designs(v) -> list[dict]:
                              "tube_od_mm": r["tube_od_mm"], "wall_mm": r["wall_mm"], "tube_id_mm": round(r["tube_id_mm"], 2),
                              "pitch_m": r["pitch_m"], "fin_mm": r["fin_mm"], "kw_per_tube": round(r["kw_per_tube"], 3),
                              "n_tubes": r["n_tubes"], "tubes_per_mw": round(r["n_tubes"] / (case.q_design_kw / 1e3)),
+                             "n_vanes": r["n_vanes"], "vane_height_m": round(r["vane_height_m"], 1), "view_spoke": round(r["view_spoke"], 3),
+                             "hub_share": round(r["hub_share"], 3), "inertia_ratio": round(r["inertia_ratio"], 2),
                              "usd_per_tube_flight": round(r["usd_per_tube_flight"]), "kg_per_kw": round(r["kg_per_kw"], 2),
                              "hw_usd_per_kw": round(r["hw_usd_per_kw"]), "installed_usd_per_kw": round(r["usd_per_kw"]),
                              "best_alternative_usd_per_kw": round(best_alt), "vs_best_alternative": round(r["usd_per_kw"] / best_alt, 3)})
@@ -179,28 +191,39 @@ def tea_trade_values(v, design: str) -> dict:
     for ck, cls in TEA_CLASS.items():
         r = ARCHS["spun_ts"](CASES[ck], {**v, **_design_overrides(design)})
         c, kw = r["cost"], CASES[ck].q_design_kw
-        ours = c["tubes_and_fins"] + c["flight_qa"] + c["coating_structure"] + c["rim_hx"] + c["it_coolant_to_rim"]
+        ours = sum(c.get(k, 0.0) for k in ("tubes_and_fins", "flight_qa", "coating_structure", "hub_radiator", "evaporator_interface",
+                                             "rim_hx", "it_coolant_to_rim"))
         out[f"trade.ours_cost_{cls}"] = round(ours / kw)
-        out[f"trade.ours_extra_{cls}"] = round((c["spin_systems"] + c["solar_for_pumps"]) / kw)
+        out[f"trade.ours_extra_{cls}"] = round(sum(c.get(k, 0.0) for k in ("spin_systems", "solar_for_pumps", "rim_power")) / kw)
         out[f"trade.ours_kg_{cls}"] = round(r["kg_per_kw"], 2)
         if cls == "mw":
-            out["cost.share_hardware"] = round((c["tubes_and_fins"] + c["coating_structure"]) / ours, 3)
+            out["cost.share_hardware"] = round((c["tubes_and_fins"] + c["coating_structure"] + c.get("hub_radiator", 0.0)) / ours, 3)
             out["cost.share_qa"] = round(c["flight_qa"] / ours, 3)
             out["cost.share_integration"] = round(1 - out["cost.share_hardware"] - out["cost.share_qa"], 3)
     return out
 
 
-def write_design_inputs(v, design: str, base_toml: Path, out_toml: Path) -> dict:
-    """Copy the business-TEA inputs file with the trade-derived values for `design` (ranges scaled with the base)."""
+def tea_alt_values(v) -> dict:
+    """Per-kW incumbent inputs for the business TEA (pumped loop and loop heat pipes, base mode, base launch price)."""
+    out = {}
+    for ck, cls in TEA_CLASS.items():
+        kw = CASES[ck].q_design_kw
+        pl, lh = ARCHS["pumped_loop"](CASES[ck], v), ARCHS["lhp"](CASES[ck], v)
+        out[f"trade.pl_cost_{cls}"] = round((pl["hardware_usd"] - pl["cost"]["solar_for_pumps"]) / kw)
+        out[f"trade.pl_kg_{cls}"] = round(pl["kg_per_kw"], 2)
+        out[f"trade.lhp_kg_{cls}"] = round(lh["kg_per_kw"], 2)
+        if cls == "mw":
+            out["trade.pl_extra"] = round(pl["cost"]["solar_for_pumps"] / kw)
+            out["trade.lhp_cost"] = round(lh["hardware_usd"] / kw)
+    return out
+
+
+def _patch_toml(text: str, base: dict, vals: dict, tag: str) -> str:
     import re
-    import tomllib
-    vals = tea_trade_values(v, design)
-    base = tomllib.loads(base_toml.read_text())
-    text = base_toml.read_text()
     for key, new in vals.items():
         sec, name = key.split(".", 1)
         spec = base[sec][name]
-        scale = new / spec["base"]
+        scale = new / spec["base"] if spec["base"] else 1.0
         block = re.search(rf"^\[{re.escape(key)}\]\n(.*?)(?=^\[|\Z)", text, re.S | re.M)
         body = block.group(1)
         nb = re.sub(r"^base = .*$", f"base = {new:g}", body, flags=re.M)
@@ -208,8 +231,26 @@ def write_design_inputs(v, design: str, base_toml: Path, out_toml: Path) -> dict
             if bound in spec:
                 x = spec[bound] * scale
                 nb = re.sub(rf"^{bound} = .*$", f"{bound} = {round(x) if abs(x) >= 100 else round(x, 2):g}", nb, flags=re.M)
-        nb = re.sub(r'^source = "(.*)"$', lambda m: f'source = "{m.group(1)} [{DESIGNS[design]["label"]}: space_tea two_designs]"', nb, flags=re.M)
+        nb = re.sub(r'^source = "(.*?)( \[[^\]]*space_tea[^\]]*\])?"$', lambda m: f'source = "{m.group(1)} [{tag}]"', nb, flags=re.M)
         text = text[:block.start(1)] + nb + text[block.end(1):]
+    return text
+
+
+def update_base_inputs(v, base_toml: Path) -> dict:
+    """Write the high-spin design and incumbent values from this trade into the business-TEA base inputs file."""
+    import tomllib
+    vals = {**tea_trade_values(v, "high_spin"), **tea_alt_values(v)}
+    text = base_toml.read_text()
+    base_toml.write_text(_patch_toml(text, tomllib.loads(text), vals, "space_tea 28 Nov 2026 layout"))
+    return vals
+
+
+def write_design_inputs(v, design: str, base_toml: Path, out_toml: Path) -> dict:
+    """Copy the business-TEA inputs file with the trade-derived values for `design` (ranges scaled with the base)."""
+    import tomllib
+    vals = tea_trade_values(v, design)
+    text = base_toml.read_text()
+    text = _patch_toml(text, tomllib.loads(text), vals, f"{DESIGNS[design]['label']}: space_tea two_designs")
     header = (f"# GENERATED by `PYTHONPATH=src python -m space_tea.run --two-designs` from inputs/space_radiators.toml:\n"
               f"# {DESIGNS[design]['label']} spun-thermosiphon design (inboard end {DESIGNS[design]['ts.hub_radius_m']:g} m, rim <= "
               f"{DESIGNS[design]['ts.a_rim_max_g']:g} g). Only the trade-derived per-kW values differ from the base file.\n")
@@ -221,7 +262,21 @@ def run_two_designs(v) -> list[dict]:
     rows = two_designs(v)
     _csv(OUT / "two_designs.csv", rows)
     root = Path(__file__).resolve().parents[3]
+    update_base_inputs(v, root / "inputs" / "space_radiators.toml")
     vals = write_design_inputs(v, "low_spin", root / "inputs" / "space_radiators.toml", root / "inputs" / "space_radiators_lowspin.toml")
+    # bounding case: the cheaper design per vehicle class (at $500/kg, 1 MW low spin vs high spin elsewhere)
+    hi_vals = tea_trade_values(v, "high_spin")
+    two = {(r["design"], r["case"]): r["installed_usd_per_kw"] for r in rows if r["launch_usd_per_kg"] == 500}
+    best_vals = {}
+    for ck, cls in TEA_CLASS.items():
+        src = vals if two[("low_spin", ck)] < two[("high_spin", ck)] else hi_vals
+        for k in (f"trade.ours_cost_{cls}", f"trade.ours_extra_{cls}", f"trade.ours_kg_{cls}"):
+            best_vals[k] = src[k]
+    import tomllib
+    base_text = (root / "inputs" / "space_radiators.toml").read_text()
+    (root / "inputs" / "space_radiators_best_per_class.toml").write_text(
+        "# GENERATED by space_tea.run --two-designs: the cheaper spin design for each vehicle class at $500/kg.\n"
+        + _patch_toml(base_text, tomllib.loads(base_text), best_vals, "best design per class: space_tea two_designs"))
     (OUT / "two_designs_tea_inputs.json").write_text(json.dumps({"high_spin": tea_trade_values(v, "high_spin"), "low_spin": vals}, indent=1))
     return rows
 
@@ -238,6 +293,8 @@ def product_spec(res: dict, v) -> dict:
                  "od_mm": d["tube_od_mm"], "wall_mm": d["wall_mm"], "id_mm": d["tube_id_mm"], "segment_length_m": v["ts.segment_m"],
                  "design_pressure_mpa": round(envelope.spin.props(v["ts.design_c"])["p"] / 1e6, 2),
                  "design_pressure_note": f"NH3 saturation at {v['ts.design_c']:g} degC non-operating hot case; wall = P D / (2 x 43 MPa), min 1.0 mm"},
+        "layout": {"n_vanes": d["n_vanes"], "vane_height_m": round(d["vane_height_m"], 1), "view_to_space_spoke": round(d["view_spoke"], 3),
+                   "hub_share_of_heat": round(d["hub_share"], 3), "inertia_ratio": round(d["inertia_ratio"], 2), "compute": "racks on the rim"},
         "panel": {"fin_alloy": "6061-T6 sheet", "fin_thickness_mm": d["fin_mm"], "tube_pitch_m": d["pitch_m"],
                   "joining": "laser seam weld of the 0.3 mm fin sheet to an extruded integral tube saddle/flange (factory; 0.3 mm is below the ~0.5-1 mm FSW floor, per factory_tea)", "coating": "AZ-93-class white, both faces",
                   "radiating_sides": 2, "panel_kg_per_m2_planform": round(d["areal_kg_m2"], 2),
@@ -249,7 +306,8 @@ def product_spec(res: dict, v) -> dict:
                    "tubes_per_case": {ck: res[ck]["spun_ts"]["n_tubes"] for ck in CASES},
                    "mid500_check": {"n_tubes": s["n_tubes"], "kw_per_tube": round(s["kw_per_tube"], 3)}},
         "joints": {"factory": ["end-cap closure", "fill-tube pinch-off + seal weld", "tube-to-fin laser seam weld"], "on_orbit": "none",
-                   "evaporator_interface": "outboard 1.0 m evaporator section clamped into the rim IT-coolant manifold"},
+                   "evaporator_interface": "outboard 1.0 m evaporator section clamped to the rack cold-plate rails on the rim (the chips boil the ammonia)",
+                   "hub_heat_pipe": f"inboard end feeds a {v['hub.hp_od_m'] * 1e3:g} mm grooved Al/NH3 heat pipe, {d['hub_hp_len_m']:.2f} m, that continues the vane into the hub"},
         "flight_qa": ["proof 1.5 x MDP", "He mass-spec leak per tube", "weld CT", "NCG / thermal test", "serialization", "lot qual"],
         "volumes": "See results/space_radiators (TEA): tubes/yr = kW deployed x tubes_per_mw / 1000",
     }

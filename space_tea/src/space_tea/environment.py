@@ -13,6 +13,9 @@ Fixed (non-spinning) radiators are flown edge-on to the Sun with their normal pe
 to nadir (beta = 90 deg). A spun radiator's panels rotate about a Sun-pointed spin axis
 (roughly the orbit normal in dawn-dusk SSO), so each face sweeps every angle in the orbit
 plane, including straight at Earth; we use the rotation-averaged view factor.
+
+The spun radiator's vanes also block each other; that view factor to space is computed from the vane geometry in
+viewfactor.py (solar arrays assumed outside the rim, so they do not cap the vanes' sun end).
 """
 from __future__ import annotations
 

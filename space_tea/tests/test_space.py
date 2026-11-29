@@ -76,7 +76,7 @@ def test_pumped_loop_energy_and_pump_power():
     # pump power by hand: m = Q / (cp dT); P = (m / rho) dp / eta
     dT = V["it.dt_glide"]
     m = 1e6 / (CP_NH3_L * dT)
-    rho = float(SAT.rhol((V["it.t_return_c"] - V["it.dt_hx"] - dT / 2) + 273.15))
+    rho = float(SAT.rhol((V["it.t_return_c"] - dT / 2) + 273.15))        # base mode: ammonia at the cold plates, no interface HX
     assert r["pump_kw"] == pytest.approx(m / rho * V["pl.dp_kpa"] * 1e3 / V["pl.pump_eff"] / 1e3, rel=1e-6)
 
 
@@ -116,7 +116,46 @@ def test_low_spin_design_by_hand():
     assert r["tube_od_mm"] == pytest.approx(25.4)
     assert p * 0.0254 / (2 * 43e6) == pytest.approx(1.37e-3, abs=0.02e-3)
     assert r["wall_mm"] == pytest.approx(1.5)
-    # heavier than high spin by > 1 kg/kW, hardware cost within 5%
-    assert r["kg_per_kw"] - hi["kg_per_kw"] > 1.0
-    assert abs(r["hw_usd_per_kw"] / hi["hw_usd_per_kw"] - 1) < 0.05
+    # 29 Nov 2026 layout: racks line the vane tips, so stable spin limits vane height. The low-spin wheel's 16.9 m rim
+    # carries the racks farther out, allowing fewer, taller vanes that see more of space than high spin's at 1 MW.
+    assert r["inertia_ratio"] >= V["spin.min_inertia_ratio"] and hi["inertia_ratio"] >= V["spin.min_inertia_ratio"]
+    assert r["n_vanes"] <= hi["n_vanes"] and r["view_spoke"] > hi["view_spoke"]
     assert DESIGNS["low_spin"]["ts.a_rim_max_g"] == 0.1
+
+
+def test_vane_view_factor_limits():
+    from space_tea.viewfactor import _mc, strip_view
+    # a single vane sees all of space
+    assert _mc(1, 2.0, 13.9, 2.0, 13.9, 30.0) == 1.0
+    # 2-D limit (very tall vanes): 8 vanes, r 2-13.9 m, by crossed strings F = (L1 + L_open - L_diag) / (2 L1) = 0.419
+    L1 = 11.9
+    th = math.radians(45)
+    L_open = 2 * 13.9 * math.sin(th / 2)
+    L_diag = math.hypot(13.9 * math.cos(th) - 2.0, 13.9 * math.sin(th))
+    by_hand = (L1 + L_open - L_diag) / (2 * L1)
+    assert _mc(8, 2.0, 13.9, 2.0, 13.9, 3000.0, n=60_000) == pytest.approx(by_hand, abs=0.02)
+    # fewer vanes and shorter vanes see more space
+    assert strip_view(3, 2, 13.9, 2, 13.9, 30) > strip_view(8, 2, 13.9, 2, 13.9, 30)
+    assert strip_view(8, 2, 13.9, 2, 13.9, 5) > strip_view(8, 2, 13.9, 2, 13.9, 30)
+
+
+def test_inertia_ratio_by_hand():
+    from space_tea.architectures import inertia_ratio
+    # a thin ring alone: Ia = m R^2, It = m R^2 / 2 -> 2.0
+    assert inertia_ratio(0.0, 1000.0, 13.9, 0.0, 2.0, 13.9, 1.0) == pytest.approx(2.0)
+    # compute at the hub with tall vanes is prolate (< 1): the reason the 28 Nov layout moves the racks to the rim
+    assert inertia_ratio(22_500, 0.0, 13.9, 5_000, 2.0, 13.9, 30.0) < 1.0
+
+
+def test_new_layout_chips_evaporate_and_hub_heat_pipes_within_capacity():
+    r = spun_ts(CASES["stampede"], V)
+    assert r["chips_are_evaporators"] and r["compute_on_rim"]
+    assert r["t_sat_c"] == pytest.approx(V["it.t_return_c"] - V["ts.dt_evap"])
+    assert "rim_hx" not in r["mass"] and "it_coolant_to_rim" not in r["mass"]
+    assert r["inertia_ratio"] >= V["spin.min_inertia_ratio"]
+    # each hub heat pipe: Q x L / 2 within its transport capacity
+    q_hp = r["hub_share"] * 1e6 * r["oversize"] / r["n_tubes"]
+    assert q_hp * r["hub_hp_len_m"] / 2 <= V["hub.hp_qL_wm"] * 1.001
+    # with compute at the hub the chips cannot be evaporators, so "direct" falls back to a rim heat exchanger
+    old = spun_ts(CASES["stampede"], {**V, "ts.compute_on_rim": 0, "spin.min_inertia_ratio": 0.0})
+    assert not old["chips_are_evaporators"] and "rim_hx" in old["mass"]

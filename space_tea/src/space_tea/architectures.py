@@ -14,7 +14,12 @@ coolant carried out to the rim). Two interface modes:
 * "direct": radiator fluid at the cold plates (no interface HX). Two-phase T_sat = T_r -
   dt_evap; single-phase NH3 glides T_r -> T_r - glide.
 
-Each architecture's panel pitch and fin thickness (and tube OD for the thermosiphon) are
+Base mode since 28 Nov 2026 is "direct" for every architecture (each option's best foot forward): the pumped loop runs
+ammonia through the cold plates, the LHP evaporators sit on them, and the spun thermosiphon puts the compute racks on the
+rim so the cold plates are the tube evaporators. A hub-mounted compute layout cannot do that (the evaporator must be
+outboard) and falls back to a rim heat exchanger.
+
+Each architecture's panel pitch and fin thickness (and tube OD and vane count for the thermosiphon) are
 chosen to minimise installed $/kW at the given launch price, so every option is compared
 at its own best design.
 """
@@ -103,7 +108,7 @@ def _finish(res, v, Q_kw, launch):
 
 
 # --------------------------------------------------------------------------------------------- pumped loop
-def pumped_loop(case: Case, v, mode="cdu", launch=None) -> dict:
+def pumped_loop(case: Case, v, mode="direct", launch=None) -> dict:
     launch = v["launch.usd_per_kg"] if launch is None else launch
     Q = case.q_design_kw * 1e3
     t_s, t_r = temps(v, mode)
@@ -168,7 +173,7 @@ def pumped_loop(case: Case, v, mode="cdu", launch=None) -> dict:
 
 
 # --------------------------------------------------------------------------------------------- loop heat pipes
-def lhp(case: Case, v, mode="cdu", launch=None) -> dict:
+def lhp(case: Case, v, mode="direct", launch=None) -> dict:
     launch = v["launch.usd_per_kg"] if launch is None else launch
     Q = case.q_design_kw * 1e3
     t_s, t_r = temps(v, mode)
@@ -241,96 +246,187 @@ def ts_wall(v, od):
     return math.ceil(t / 0.00025) * 0.00025
 
 
-def spun_ts(case: Case, v, mode="cdu", launch=None) -> dict:
+VANES = (3, 4, 6, 8)
+HUB_HP_KG_FACTOR = 1.3          # grooves + wick over a plain tube of the same wall
+
+
+def inertia_ratio(m_hub: float, m_rim: float, R: float, m_vanes: float, r0: float, ro: float, H: float,
+                  h_rim: float = 0.0) -> float:
+    """Spin-axis / transverse moment of inertia. Hub bus as a 2 m-radius x 4 m cylinder, rim racks at radius R spread
+    over axial height h_rim (0 = a thin ring; = H when the racks line the vane tips so every tube's evaporator meets a
+    cold plate), vanes uniform in radius r0..ro and height H (centred). A passively stable spinner needs this well above 1."""
+    r2 = (ro ** 3 - r0 ** 3) / (3 * (ro - r0))
+    ia = m_hub * 2.0 ** 2 / 2 + m_rim * R ** 2 + m_vanes * r2
+    it = (m_hub * (2.0 ** 2 / 4 + 4.0 ** 2 / 12) + m_rim * (R ** 2 / 2 + h_rim ** 2 / 12)
+          + m_vanes * (r2 / 2 + H ** 2 / 12))
+    return ia / it
+
+
+def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
+    """Spun thermosiphon, 28 Nov 2026 layout (best foot forward):
+    * compute racks on the rim; in "direct" mode the chips' cold plates are the tube evaporators (no rim HX, no coolant run);
+    * sealed tubes run rim -> hub in N radial vanes (planes containing the Sun-pointed spin axis) and radiate along their length;
+    * hub radiator: each tube's inboard end feeds a short heat pipe that continues the vane into the hub (r < inboard end);
+      the heat pipes are centrifugally assisted (liquid returns outward) and also work when the vehicle is not spinning;
+    * vane-to-vane blocking from geometry (viewfactor.py); N chosen by the optimiser subject to passive spin stability.
+    ts.compute_on_rim = 0 gives the earlier layout (compute at the hub, IT coolant piped to a rim heat exchanger)."""
+    from .viewfactor import strip_view
     launch = v["launch.usd_per_kg"] if launch is None else launch
     Q = case.q_design_kw * 1e3
     t_s, t_r = temps(v, mode)
-    t_sat = (t_r if mode == "direct" else t_s - v["it.dt_hx"]) - v["ts.dt_evap"]
-    t_b = t_sat - v["ts.dt_cond"]
+    on_rim = v["ts.compute_on_rim"] >= 0.5
+    hub_on = v["ts.hub_radiator"] >= 0.5
+    # Rack layouts with compute on the rim: "tips" = racks line each vane tip so every tube's evaporator is a chip cold
+    # plate (chips boil the ammonia; the rack columns are as tall as the vanes); "ring" = racks in a ring at the rim and
+    # a short coolant loop runs up each vane tip to a heat exchanger on the evaporators. The cheaper one is kept.
+    layouts = ("tips", "ring") if (mode == "direct" and on_rim) else ("ring",)
     qa = q_abs(v, case, spun=True)
+    blk = v["env.view_eff_spun"]
     L = v["ts.segment_m"]
     l_c = L - v["ts.l_evap_m"] - v["ts.l_adiabatic_m"]
     r_hub = v["ts.hub_radius_m"]
     R = r_hub + L
     r_e = R - v["ts.l_evap_m"]
-    pr = spin.props(t_sat)
     n_sp = int(v["ts.n_spokes"])
+    hp_od = v["hub.hp_od_m"]
+    hp_wall = 0.0009
+    hp_kgm = tube_kg_per_m(hp_od, hp_wall) * HUB_HP_KG_FACTOR
+    m_veh = case.spacecraft_kg
+    m_rim = v["spin.rim_mass_frac"] * m_veh if on_rim else 0.0
     best = None
-    for od in TS_OD:
-        wall = ts_wall(v, od)
-        d_in = od - 2 * wall
-        tkm = tube_kg_per_m(od, wall)
-        for p in PITCHES:
-            if p < od + 0.005:
-                continue
-            for t in FIN_T:
-                q_pan = panel_flux(t_b + 273.15, p, od, t, v["env.eps"], qa, v["env.view_eff_spun"])
-                if q_pan <= 0:
+    for layout, N in ((lay, nv) for lay in layouts for nv in VANES):
+        direct = layout == "tips"
+        t_sat = (t_r if direct else t_s - v["it.dt_hx"]) - v["ts.dt_evap"]
+        t_b = t_sat - v["ts.dt_cond"]
+        t_hub = t_b - v["hub.dt_k"]
+        pr = spin.props(t_sat)
+        for od in TS_OD:
+            wall = ts_wall(v, od)
+            d_in = od - 2 * wall
+            tkm = tube_kg_per_m(od, wall)
+            for p in PITCHES:
+                if p < od + 0.005:
                     continue
-                q_tube_nom = q_pan * p * l_c
-                lam = mmod_rate(v, mmod_dc_mm(wall)) * od * L * v["life.years"]
-                over = 1.0
-                for _ in range(5):
+                for t in FIN_T:
+                    q0_s = panel_flux(t_b + 273.15, p, od, t, v["env.eps"], qa, 1.0)
+                    q0_h = panel_flux(t_hub + 273.15, p, hp_od, t, v["env.eps"], qa, 1.0) if hub_on else 0.0
+                    if q0_s <= 0:
+                        continue
+                    f_s, f_h, n, H, L_hp, over = 0.6, 0.6, 1, 10.0, 0.0, 1.0
+                    for _ in range(8):
+                        q_s, q_h = q0_s * f_s * blk, max(q0_h * f_h * blk, 0.0)
+                        L_hp = 0.0
+                        if hub_on and q_h > 0:
+                            L_hp = min(r_hub - v["hub.r_inner_m"], math.sqrt(2 * v["hub.hp_qL_wm"] / (q_h * p)))
+                        q_tube_nom = q_s * p * l_c + q_h * p * L_hp
+                        lam = mmod_rate(v, mmod_dc_mm(wall)) * od * L * v["life.years"]
+                        lam += mmod_rate(v, mmod_dc_mm(hp_wall)) * hp_od * L_hp * v["life.years"] * (q_h * p * L_hp / q_tube_nom)
+                        over = 1.0
+                        for _ in range(5):
+                            n = math.ceil(Q * over / q_tube_nom)
+                            over = _oversize(lam, n)
+                        n = math.ceil(Q * over / q_tube_nom)
+                        H_new = n * p / N
+                        r0 = r_hub - L_hp if L_hp > 0 else r_hub
+                        f_s_new = strip_view(N, r_hub, R, r0, R, H_new)
+                        f_h_new = strip_view(N, r0, r_hub, r0, R, H_new) if L_hp > 0 else 0.6
+                        done = abs(f_s_new - f_s) < 0.004 and abs(f_h_new - f_h) < 0.004
+                        f_s, f_h, H = f_s_new, f_h_new, H_new
+                        if done:
+                            break
+                    q_s, q_h = q0_s * f_s * blk, max(q0_h * f_h * blk, 0.0)
+                    q_tube_nom = q_s * p * l_c + q_h * p * L_hp
                     n = math.ceil(Q * over / q_tube_nom)
-                    over = _oversize(lam, n)
-                n = math.ceil(Q * over / q_tube_nom)
-                q_t = Q * over / n
-                a_fl = spin.a_for_flooding(q_t, d_in, t_sat, v["ts.flood_margin"], v["ts.flooding_C"])
-                a_bo = spin.a_for_bond(d_in, t_sat, v["ts.bond_min"]) * r_e / r_hub
-                a_e = max(a_fl, a_bo)
-                if not math.isfinite(a_e):
-                    continue
-                rpm = spin.rpm_for(a_e, r_e)
-                a_rim = spin.accel(rpm, R)
-                if a_rim > 9.80665 * v["ts.a_rim_max_g"]:    # arrays, deployables and racks sized for this
-                    continue
-                area = n * p * l_c
-                am = panel_areal_mass(p, od, t, tkm * L / l_c, v["panel.coat_kg_m2_side"], v["panel.struct_kg_m2_spun"],
-                                      v["panel.deploy_frac_spun"])
-                fin_al = t * RHO_AL * (p - od) / p * area
-                tube_al = n * tkm * L
-                struct = am * area - fin_al - tube_al - 2 * v["panel.coat_kg_m2_side"] * area
-                charge = pr["rho_l"] * (math.pi * d_in ** 2 / 4 * v["ts.l_evap_m"] * 0.6 + math.pi * d_in * l_c * 1e-4)
-                nh3 = n * charge
-                # IT coolant carried from the bus at the hub to the rim manifolds of each spoke (supply + return)
-                m_it = Q / (CP_IT * v["it.dt_glide"])
-                vol_it = m_it / RHO_IT
-                id_it = math.sqrt(4 * vol_it / n_sp / (math.pi * 2.0))
-                it_lines = n_sp * 2 * R * _line_kg_per_m(id_it + 0.002, 0.001)
-                it_fluid = n_sp * 2 * R * math.pi * id_it ** 2 / 4 * RHO_IT
-                p_extra = vol_it * v["spin.extra_it_dp_kpa"] * 1e3 / v["pl.pump_eff"]
-                solar_kg = p_extra / 1e3 * v["solar.kg_per_kw"]
-                hx_kg = v["it.hx_kg_per_kw"] * Q / 1e3
-                m_rad = am * area + nh3
-                m_rest = case.spacecraft_kg
-                mean_r2 = (R ** 3 - r_hub ** 3) / (3 * (R - r_hub))
-                I_eq = m_rest * 2.0 ** 2 + m_rad * mean_r2 + (hx_kg + it_fluid) * R ** 2
-                prop = v["spin.cycles"] * (I_eq * rpm * 2 * math.pi / 60 / R) / (v["spin.isp_s"] * 9.80665)
-                ctrl = v["spin.control_frac"] * (m_rest + m_rad)
-                fso = case.fso_terminals * v["spin.fso_kg_per_terminal"]
-                mass = dict(panels=am * area, ammonia=nh3, rim_hx=hx_kg, it_coolant_to_rim=it_lines + it_fluid,
-                            solar_for_pumps=solar_kg, spin_propellant=prop, spin_control=ctrl, despun_optics=fso)
-                raw_tube = (tkm * L + t * RHO_AL * (p - od) * l_c) * v["cost.al_usd_kg"] + charge * v["cost.nh3_usd_kg"]
-                unit_ind = raw_tube * v["cost.raw_conversion"] + L * v["cost.usd_per_tube_m"]     # industrial, ex coating
-                cost = dict(tubes_and_fins=n * unit_ind,
-                            flight_qa=n * v["ts.flight_qa_usd_per_tube"],
-                            coating_structure=area * v["panel.coat_usd_m2"] + struct * v["panel.struct_usd_per_kg"],
-                            rim_hx=v["it.hx_usd_per_kw"] * Q / 1e3,
-                            it_coolant_to_rim=it_lines * v["cost.al_usd_kg"] * v["cost.panel_index"],
-                            solar_for_pumps=p_extra * v["solar.usd_per_w"],
-                            spin_systems=ctrl * v["panel.struct_usd_per_kg"] + case.fso_terminals * v["spin.fso_usd_per_terminal"])
-                res = _finish(dict(arch="spun_ts", mode=mode, pitch_m=p, fin_mm=t * 1e3, tube_od_mm=od * 1e3, wall_mm=wall * 1e3,
-                                   tube_id_mm=d_in * 1e3, area_m2=area, t_rad_mean_c=t_b, t_sat_c=t_sat, q_w_m2=Q / area,
-                                   areal_kg_m2=am, pump_kw=p_extra / 1e3, pump_frac=p_extra / Q, independent_units=n,
-                                   n_tubes=n, kw_per_tube=q_t / 1e3, oversize=over, capacity_lost_eol=1 - 1 / over,
-                                   rim_radius_m=R, rpm=rpm, a_evap_g=a_e / 9.80665, a_rim_g=a_rim / 9.80665,
-                                   a_inner_g=spin.accel(rpm, r_hub) / 9.80665, flood_limited=a_fl >= a_bo,
-                                   coriolis_ratio=spin.coriolis_ratio(rpm, r_e, q_t, d_in, t_sat),
-                                   centrifugal_head_kpa=spin.centrifugal_head(rpm, r_hub, R, t_sat) / 1e3, q_abs_w_m2=qa,
-                                   tube_kg=n * tkm * L, usd_per_tube_flight=unit_ind + v["ts.flight_qa_usd_per_tube"]
-                                   + p * l_c * v["panel.coat_usd_m2"], mass=mass, cost=cost), v, case.q_design_kw, launch)
-                if best is None or res["usd_per_kw"] < best["usd_per_kw"]:
-                    best = res
+                    q_t = Q * over / n
+                    a_fl = spin.a_for_flooding(q_t, d_in, t_sat, v["ts.flood_margin"], v["ts.flooding_C"])
+                    a_bo = spin.a_for_bond(d_in, t_sat, v["ts.bond_min"]) * r_e / r_hub
+                    a_e = max(a_fl, a_bo)
+                    if not math.isfinite(a_e):
+                        continue
+                    rpm = spin.rpm_for(a_e, r_e)
+                    a_rim = spin.accel(rpm, R)
+                    if a_rim > 9.80665 * v["ts.a_rim_max_g"]:    # arrays, deployables and racks sized for this
+                        continue
+                    area_s = n * p * l_c
+                    area_h = n * p * L_hp
+                    am = panel_areal_mass(p, od, t, tkm * L / l_c, v["panel.coat_kg_m2_side"], v["panel.struct_kg_m2_spun"],
+                                          v["panel.deploy_frac_spun"])
+                    am_h = panel_areal_mass(p, hp_od, t, hp_kgm, v["panel.coat_kg_m2_side"], v["panel.struct_kg_m2_spun"],
+                                            v["panel.deploy_frac_spun"]) if L_hp > 0 else 0.0
+                    fin_al = t * RHO_AL * (p - od) / p * area_s
+                    tube_al = n * tkm * L
+                    struct = am * area_s - fin_al - tube_al - 2 * v["panel.coat_kg_m2_side"] * area_s
+                    fin_al_h = t * RHO_AL * (p - hp_od) / p * area_h
+                    hp_al = n * hp_kgm * L_hp
+                    struct_h = am_h * area_h - fin_al_h - hp_al - 2 * v["panel.coat_kg_m2_side"] * area_h
+                    m_hubrad = am_h * area_h + (n * v["hub.saddle_kg"] if L_hp > 0 else 0.0)
+                    charge = pr["rho_l"] * (math.pi * d_in ** 2 / 4 * v["ts.l_evap_m"] * 0.6 + math.pi * d_in * l_c * 1e-4)
+                    nh3 = n * charge + (n * 0.02 if L_hp > 0 else 0.0)
+                    m_rad = am * area_s + m_hubrad + nh3
+                    r_in = r_hub - L_hp if L_hp > 0 else r_hub
+                    ir = inertia_ratio(m_veh - m_rim, m_rim, R, m_rad, r_in, R, H, H if direct else 0.0)
+                    if ir < v["spin.min_inertia_ratio"]:
+                        continue
+                    mass = dict(panels=am * area_s, hub_radiator=m_hubrad, ammonia=nh3)
+                    cost = dict(tubes_and_fins=0.0, flight_qa=n * v["ts.flight_qa_usd_per_tube"],
+                                coating_structure=area_s * v["panel.coat_usd_m2"] + struct * v["panel.struct_usd_per_kg"])
+                    raw_tube = (tkm * L + t * RHO_AL * (p - od) * l_c) * v["cost.al_usd_kg"] + charge * v["cost.nh3_usd_kg"]
+                    unit_ind = raw_tube * v["cost.raw_conversion"] + L * v["cost.usd_per_tube_m"]     # industrial, ex coating
+                    cost["tubes_and_fins"] = n * unit_ind
+                    cost["hub_radiator"] = 0.0
+                    if L_hp > 0:
+                        hp_raw = (hp_kgm * L_hp + fin_al_h / n) * v["cost.al_usd_kg"]
+                        cost["hub_radiator"] = (n * (hp_raw * v["cost.raw_conversion"] + v["hub.hp_usd_per_m"] * L_hp + v["hub.hp_unit_usd"]
+                                                     + v["hub.hp_qa_usd"] + v["hub.saddle_usd"])
+                                                + area_h * v["panel.coat_usd_m2"] + struct_h * v["panel.struct_usd_per_kg"])
+                    # heat source interface and power/coolant routing
+                    if direct:
+                        mass["evaporator_interface"] = v["ts.evap_interface_kg_per_kw"] * Q / 1e3
+                        cost["evaporator_interface"] = v["ts.evap_interface_usd_per_kw"] * Q / 1e3
+                    else:
+                        mass["rim_hx"] = v["it.hx_kg_per_kw"] * Q / 1e3
+                        cost["rim_hx"] = v["it.hx_usd_per_kw"] * Q / 1e3
+                    it_lines = it_fluid = p_extra = 0.0
+                    if on_rim:
+                        mass["rim_power"] = v["spin.rim_power_kg_per_kw"] * Q / 1e3
+                        cost["rim_power"] = v["spin.rim_power_usd_per_kw"] * Q / 1e3
+                    if not direct:
+                        # coolant loop: from the hub bus out to each spoke's rim manifold (compute at hub), or from the
+                        # rack ring up and down each vane tip (compute on the rim); supply + return, 2 m/s
+                        n_run, run_len = (N, H) if on_rim else (n_sp, R)
+                        m_it = Q / (CP_IT * v["it.dt_glide"])
+                        vol_it = m_it / RHO_IT
+                        id_it = math.sqrt(4 * vol_it / n_run / (math.pi * 2.0))
+                        it_lines = n_run * 2 * run_len * _line_kg_per_m(id_it + 0.002, 0.001)
+                        it_fluid = n_run * 2 * run_len * math.pi * id_it ** 2 / 4 * RHO_IT
+                        p_extra = vol_it * v["spin.extra_it_dp_kpa"] * 1e3 / v["pl.pump_eff"]
+                        mass["it_coolant_to_rim"] = it_lines + it_fluid
+                        mass["solar_for_pumps"] = p_extra / 1e3 * v["solar.kg_per_kw"]
+                        cost["it_coolant_to_rim"] = it_lines * v["cost.al_usd_kg"] * v["cost.panel_index"]
+                        cost["solar_for_pumps"] = p_extra * v["solar.usd_per_w"]
+                    mean_r2 = (R ** 3 - r_in ** 3) / (3 * (R - r_in))
+                    I_eq = (m_veh - m_rim) * 2.0 ** 2 + m_rim * R ** 2 + m_rad * mean_r2 + (mass.get("rim_hx", 0.0) + it_fluid) * R ** 2
+                    mass["spin_propellant"] = v["spin.cycles"] * (I_eq * rpm * 2 * math.pi / 60 / R) / (v["spin.isp_s"] * 9.80665)
+                    mass["spin_control"] = v["spin.control_frac"] * (m_veh + m_rad)
+                    mass["despun_optics"] = case.fso_terminals * v["spin.fso_kg_per_terminal"]
+                    cost["spin_systems"] = mass["spin_control"] * v["panel.struct_usd_per_kg"] + case.fso_terminals * v["spin.fso_usd_per_terminal"]
+                    hub_kw = n * q_h * p * L_hp / over
+                    res = _finish(dict(arch="spun_ts", mode=mode, pitch_m=p, fin_mm=t * 1e3, tube_od_mm=od * 1e3, wall_mm=wall * 1e3,
+                                       tube_id_mm=d_in * 1e3, area_m2=area_s + area_h, area_spoke_m2=area_s, area_hub_m2=area_h,
+                                       t_rad_mean_c=t_b, t_hub_c=t_hub, t_sat_c=t_sat, q_w_m2=Q / (area_s + area_h),
+                                       areal_kg_m2=am, pump_kw=p_extra / 1e3, pump_frac=p_extra / Q, independent_units=n,
+                                       n_tubes=n, kw_per_tube=q_t / 1e3, oversize=over, capacity_lost_eol=1 - 1 / over,
+                                       n_vanes=N, vane_height_m=H, view_spoke=f_s, view_hub=f_h if L_hp > 0 else None,
+                                       hub_hp_len_m=L_hp, hub_inner_radius_m=r_in, hub_share=hub_kw / Q, inertia_ratio=ir,
+                                       compute_on_rim=on_rim, chips_are_evaporators=direct, rack_layout=layout if on_rim else "hub",
+                                       rim_radius_m=R, rpm=rpm, a_evap_g=a_e / 9.80665, a_rim_g=a_rim / 9.80665,
+                                       a_inner_g=spin.accel(rpm, r_hub) / 9.80665, flood_limited=a_fl >= a_bo,
+                                       coriolis_ratio=spin.coriolis_ratio(rpm, r_e, q_t, d_in, t_sat),
+                                       centrifugal_head_kpa=spin.centrifugal_head(rpm, r_hub, R, t_sat) / 1e3, q_abs_w_m2=qa,
+                                       tube_kg=n * tkm * L, usd_per_tube_flight=unit_ind + v["ts.flight_qa_usd_per_tube"]
+                                       + p * l_c * v["panel.coat_usd_m2"], mass=mass, cost=cost), v, case.q_design_kw, launch)
+                    if best is None or res["usd_per_kw"] < best["usd_per_kw"]:
+                        best = res
     return best
 
 
