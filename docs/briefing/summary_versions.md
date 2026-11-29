@@ -107,3 +107,5 @@ scripts: `docs/briefing/figures/vane_1mw/`. Briefing deck is now 31 pages.
 ## Added 28 Nov 2026 late night: briefing page "10b/10 · WHOLE-TUBE RADIATOR RISKS" (`jsd10b_slide`)
 Risk table for using the whole tube as the radiator (part load, outages and cold restarts, trapped gas, ammonia charge,
 uneven radiating), from side calculations only; no model change. Placed after deep dive 10. Briefing deck is now 32 pages.
+Page 5b updated: five panels (end view, side view, tube cross-section, 3D, 3D with an approximate solar array) and a note
+on the tube: a winged tube, with the 0.3 mm fin sheet laser-welded to lands on the extruded tube (not extruded in one piece).
