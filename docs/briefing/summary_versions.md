@@ -18,6 +18,48 @@ Flag: backup slide 34 (Mallory's original manufacturing intro) still says "6000-
 "glacier units >12 m get one field joint"; the current model has 6061-T6, 1.6–2.1× (2.0–2.6× with margin) and 83 friction-stir
 field joints per 1 km glacier unit. Left unchanged because it is her slide.
 
+## Revision, 28 Nov 2026 evening (comparison deck only)
+Builders: `build/levels/rounding.py` (50 deck-wide rounding swaps), `build/levels/build_v2i1.py` (new version-2 in-space
+slide 1 and slide 2 edits) and `build/levels/fix1.py` (layout fix). Tools and TEA were not changed; slide numbers are now
+rounded while the models keep full precision.
+
+Rounding rules applied to every slide: tube counts to ~500–1,000 per MW; dollars and lengths to at most 2 significant figures
+ending in 0 or 5; rpm to 1 significant figure; ratios to 2 decimals. Percent changes are still computed from unrounded values.
+Side effects to review: 11.9 m segments now read ~10 m (the 40-ft container fit depends on the real 11.9 m); 13.9 m and 16.9 m
+rims both read ~15 m.
+
+Version 2 in-space slide 1 was rebuilt on a copy of backup slide 27, so it keeps the animated data-center GIF. It adds a table
+comparing the spun thermosiphon with a pumped ammonia loop (ISS-style) and loop heat pipes, plus a band on dual use (tubes as
+spokes) and quiet failure (sealed tubes, no valves). Slide 2 gained a 100 kW → 1 MW ratio row and a mass verdict.
+
+Spacing: V3 bullets had "collapse list spacing" on, which hid space above; now NEVER_COLLAPSE with 12 pt above and 115% lines.
+V2 cards 112% with 4 pt above; V1 copies 108–110% where they fit (slide 4 right column kept at 100%, it is full).
+
+### Does the thermosiphon weigh more?
+Only at 100 kW. At 1 MW it is a wash: 6.7 kg/kW (high spin) vs 6.8 pumped loop vs 6.6 loop heat pipes. At 100 kW it is
+~13% heavier than the pumped loop and ~27% heavier than loop heat pipes, from despun laser terminals (0.6 kg/kW) and coolant
+lines out to the rim. Low spin (8.0 kg/kW) is heavier at every size.
+
+### Is structural dual use already counted?
+Partly. space_tea gives spun panels lighter structure (0.6 vs 0.9 kg/m²) and a smaller deploy fraction (0.20 vs 0.25),
+worth ~0.75 kg/kW (~10% of mass, ~0.1 on the cost ratio at $500/kg). That credit is an assumption, not a design. Not
+credited: the tubes replacing a separate spoke truss. That upside is probably small because rim loads at 0.35–0.5 g are low
+and the tubes have large tensile margin; bracing is still needed for spin-up torque, launch loads and bending. Pressure and
+structural stress combine in the same wall, and a punctured tube is also a damaged structural member.
+
+### Are thermosiphons more likely than a pumped loop to carry structure?
+Yes. The tubes already run hub to rim in tension, as many parallel load paths. Pumped-loop and loop-heat-pipe radiators are
+hinged, deployed wings whose flex hoses are deliberately kept out of the load path.
+
+### Passive failure
+Spun thermosiphon: ~500–1,000 sealed tubes per MW, one hit vents one tube (~0.1%), <1% lost over 5 years at P90, nothing to
+close. Pumped loop (2 loops × 4 valve-isolated zones): a hit means detecting the leak and valving off a zone (~12%), ~20% at
+P90 over 5 years. Loop heat pipes are also passive: ~0.3% per hit, ~2% over 5 years.
+
+### Flag: GIF vs model
+The GIF labels a radiator hub with thermosiphon spokes; the modeled design radiates from radial tube panels (spoke tubes are
+the radiator). The caption on slide 11 avoids claiming either.
+
 ## Manufacturing flow deep dive (briefing page 28)
 Two lanes of eight steps with schematic icons drawn from Slides shapes (editable):
 - Factory-sealed (cold storage, permafrost, in-space): extrude, cut/clean, fins, friction-welded caps, helium leak test,
