@@ -152,3 +152,13 @@ stand (rounded). Notes live only in the deck; the main deck was read, not change
 - 29 Nov: V2 in-space "Validate, cheapest first" card drops the parabolic flight: tilted-tube flooding rig → turntable →
   in-orbit demo on a rideshare or hosted-payload flight (notes explain why: ~20 s of low g adds little once a turntable
   sets the spin g-level). Builder also picks up Mallory's "(Starship Goal)" label on the $100/kg row.
+
+## Added 29 Nov 2026: main "Project Siphon" deck, new version of slide 22 (`s22v2_slide`, now slide 23)
+Mallory's request: the pumped loop is now the only alternative. The copy of slide 22 (original left in place) divides the
+thermosiphon's installed $/kW by the pumped loop's only: 0.68 / 0.71 / 0.68 at $100/kg, 0.79 / 0.84 / 0.85 at $500/kg,
+0.95 / 0.95 / 0.95 at ~$3,500/kg (100 kW / 500 kW / 1 MW), all below 1. HP tags and the PL/HP legend removed.
+Mallory's new Pros / Cons / Validate text kept (lightly tidied: capitals, "communications", NH₃), laid out as two cards
+beside the table plus full-width Validate and Pays-back strips. Pays back updated from the pumped-loop-only business case
+(`space_tea/studies/pumped_loop_only/run.py` → `results/space_radiators_pl_only/`: NPV $108.9M, 75% > 0, revenue
+$411.9M in 2041; shown rounded as +$100M, 75%, ~$400M). Speaker notes on the copy updated to match. Requests:
+`docs/briefing/build/main_deck/s22_pumped_loop_only.py`.
