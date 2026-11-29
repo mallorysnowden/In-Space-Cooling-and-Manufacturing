@@ -326,31 +326,36 @@ def launch_lbl(L):
 
 
 def v2i2():
-    """High spin only: one column per load, one cost-ratio row per launch price (table v2i2_tab is 7 x 4)."""
+    """High spin only: one column per load, one cost-ratio row per launch price (table v2i2_tab is 8 x 4; row 4 merged)."""
     R = []
     tab = "v2i2_tab"
     hs = {c: TWO[("high_spin", 500, c)] for c in KEYS}
     wins = sum(ratio("high_spin", L, c) < 1 for L in LAUNCH for c in KEYS)
     R += set_text("v2i2_title", [(f"High spin with the hub sized per load beats the best alternative in {wins} of {len(LAUNCH) * len(KEYS)} cases "
                                   "and pays back", False)], 26)
-    R += cell(tab, 0, 0, "High spin", size=9.5, bold=True, color="LIGHT1")
+    rpms = sorted(float(f"{float(hs[c]['rpm']):.1g}") for c in KEYS)
+    R += cell(tab, 0, 0, f"High spin ({rpms[0]:g}–{rpms[-1]:g} rpm)", size=9.5, bold=True, color="LIGHT1")
     for j, c in enumerate(KEYS, start=1):
         R += cell(tab, 0, j, LBLS[c], size=9.5, bold=True, align="CENTER", color="LIGHT1")
     body = [("Spin", [rpm(float(hs[c]["rpm"]), True) for c in KEYS]),
             ("Hub / rim radius", [hub_rim(hs[c], True) for c in KEYS]),
             ("Mass", [f"{float(hs[c]['kg_per_kw']):.1f} kg/kW" for c in KEYS])]
-    body += [(f"÷ best alt., {launch_lbl(L)}", [f"{ratio('high_spin', L, c):.2f} ({alt_of(L, c)})" for c in KEYS]) for L in LAUNCH]
     for i, (lbl, vals) in enumerate(body, start=1):
         R += cell(tab, i, 0, lbl, size=9.5, bold=True)
         for j, v in enumerate(vals, start=1):
             R += cell(tab, i, j, v, size=9.5, align="CENTER")
-    for i, L in enumerate(LAUNCH, start=4):
+    # row 4: cells 0-3 merged; says what the ratio rows divide
+    R += set_text(tab, [("Thermosiphon installed $/kW ÷ best alternative's", True), (" (hardware + launch)", False)],
+                  9, cell=(4, 0))
+    for i, L in enumerate(LAUNCH, start=5):
+        R += cell(tab, i, 0, f"{launch_lbl(L).replace('/kg', '/kg launch')}", size=9.5, bold=True)
         for j, c in enumerate(KEYS, start=1):
+            R += cell(tab, i, j, f"{ratio('high_spin', L, c):.2f} ({alt_of(L, c)})", size=9.5, align="CENTER")
             R.append(fill(tab, i, j, "ACCENT4" if ratio("high_spin", L, c) < 1 else "ACCENT5"))
     d = [ratio("low_spin", L, c) - ratio("high_spin", L, c) for L in LAUNCH for c in KEYS]
-    R += set_text("v2i2_leg", [("Best alt. = the cheaper of ", False), ("PL", True), (" (pumped ammonia loop) and ", False), ("HP", True),
-                               (" (loop heat pipes); ratio = installed cost with launch ÷ that option; teal = thermosiphon cheaper. "
-                                f"Lower spin (~2 rpm) adds {min(d):.2f}–{max(d):.2f} to the ratios: the exact numbers shift, the picture does not.", False)],
+    R += set_text("v2i2_leg", [("PL", True), (" = pumped ammonia loop, ", False), ("HP", True),
+                               (" = loop heat pipes; below 1 (teal) = thermosiphon cheaper. "
+                                f"Lower spin (~2 rpm) adds {min(d):.2f}–{max(d):.2f}: the numbers shift, not the picture.", False)],
                     8, color="ACCENT3")
     pred = float(ts5["kw_per_tube"]) / 0.6
     R += set_text("v2i2_kill", [("Kill if\n", True), (f"a spun test tube floods below ~1 kW (half the predicted ~{round(pred)} kW), or under a quarter of "
@@ -361,8 +366,8 @@ def v2i2():
                                  f"{usd(money_m(HI['Revenue in final year']), True)}M revenue in 2041. The edge is hardware cost "
                                  f"({usd(float(ts5['hw_usd_per_kw']), True)}/kW vs {usd(float(pl5['hw_usd_per_kw']), True)} for a pumped loop at 500 kW), "
                                  "more than mass.", False)], 9.5)
-    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Chips cooled directly; racks on the rim; hub radius optimized per load. "
-                                 "Flooding: Kutateladze and Wallis with g → ω²r, at 60% of the limit. Market: ABI Research (1.54 GW in orbit by 2035).",
+    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Chips cooled directly; racks on the rim; hub optimized per load. "
+                                 "Flooding: Kutateladze and Wallis, g → ω²r, 60% of the limit. Market: ABI Research (1.54 GW in orbit by 2035).",
                                  False)], 8, color="ACCENT3")
     return R
 

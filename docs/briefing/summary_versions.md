@@ -129,3 +129,7 @@ stiffness, and the deployment sequence. Own estimates; models unchanged. Briefin
   the loss is 100 kW at Falcon 9 prices, 1.17). Legend below the table notes that low spin adds 0.04–0.23 to the ratios
   without changing the picture. Business case moved into the band. Kill / validate cards narrowed to fit.
 - Builder: `build_space_summary.py` v2n()/v2i2() rewritten to match; structural change applied once by `levels/fix2.py`.
+- Follow-up: table header now reads "High spin (4–6 rpm)"; a full-width row above the launch-price rows says what they
+  divide: thermosiphon installed $/kW ÷ the cheaper alternative's installed $/kW, both hardware + launch (dimensionless;
+  below 1 = thermosiphon cheaper). Rows relabeled "$100/kg launch", "$500/kg launch", "~$3,500/kg launch (Falcon 9)".
+  Structural step in `levels/fix3.py`.
