@@ -99,3 +99,7 @@ Both decks: `spc1`, `spc2` (titles, tables, footers, notes). Briefing: `jsd04`�
 review page. Comparison: `v2n` (tube count, notes), `v2i2`, `v3i`, `mfg2`, `mfg3`, `v2m2`. Mallory's slides untouched.
 Remaining 1 MW lever: racks rated above 0.5 g (best fixed-hub cell 0.82 at 10 m and ≤ 1 g). Flags unchanged: v2n title
 still says the hub radiates; GIF labels pending.
+
+## Added 28 Nov 2026 late night: briefing page "5b/10 · 1 MW LAYOUT" (`jsd05b_slide`)
+End view, one-vane side view and a 3D sketch of the 1 MW high-spin design, inserted after deep dive 5. Drawings and their
+scripts: `docs/briefing/figures/vane_1mw/`. Briefing deck is now 31 pages.
