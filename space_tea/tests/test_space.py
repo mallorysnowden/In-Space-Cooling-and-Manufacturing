@@ -96,11 +96,11 @@ def test_lhp_capillary_budget():
 
 
 def test_low_spin_design_by_hand():
-    """Low-spin bound (inboard end 5 m, rim <= 0.1 g): kinematics and wall checked by hand."""
+    """Low-spin bound (rim <= 0.1 g) with the hub pinned at 5 m: kinematics and wall checked by hand."""
     from space_tea.run import DESIGNS, _design_overrides
-    v = {**V, **_design_overrides("low_spin")}
+    v = {**V, **_design_overrides("low_spin"), "ts.hub_radius_float": 0, "ts.hub_radius_m": 5.0}
     r = spun_ts(CASES["stampede"], v)
-    hi = spun_ts(CASES["stampede"], V)
+    hi = spun_ts(CASES["stampede"], {**V, "ts.hub_radius_float": 0, "ts.hub_radius_m": 2.0})
     R = 5.0 + V["ts.segment_m"]                       # 16.9 m
     assert r["rim_radius_m"] == pytest.approx(R)
     assert r["a_rim_g"] <= 0.1 + 1e-9
@@ -116,7 +116,7 @@ def test_low_spin_design_by_hand():
     assert r["tube_od_mm"] == pytest.approx(25.4)
     assert p * 0.0254 / (2 * 43e6) == pytest.approx(1.37e-3, abs=0.02e-3)
     assert r["wall_mm"] == pytest.approx(1.5)
-    # 29 Nov 2026 layout: racks line the vane tips, so stable spin limits vane height. The low-spin wheel's 16.9 m rim
+    # 28 Nov 2026 layout: racks line the vane tips, so stable spin limits vane height. The low-spin wheel's 16.9 m rim
     # carries the racks farther out, allowing fewer, taller vanes that see more of space than high spin's at 1 MW.
     assert r["inertia_ratio"] >= V["spin.min_inertia_ratio"] and hi["inertia_ratio"] >= V["spin.min_inertia_ratio"]
     assert r["n_vanes"] <= hi["n_vanes"] and r["view_spoke"] > hi["view_spoke"]
@@ -159,3 +159,20 @@ def test_new_layout_chips_evaporate_and_hub_heat_pipes_within_capacity():
     # with compute at the hub the chips cannot be evaporators, so "direct" falls back to a rim heat exchanger
     old = spun_ts(CASES["stampede"], {**V, "ts.compute_on_rim": 0, "spin.min_inertia_ratio": 0.0})
     assert not old["chips_are_evaporators"] and "rim_hx" in old["mass"]
+
+
+def test_floating_hub_picks_the_cheapest_radius_and_pays_for_standoffs():
+    """With ts.hub_radius_float the hub radius is the cheapest on the grid (checked against its neighbours and the
+    old fixed 2 m and 5 m hubs), and the vane standoff frame is costed: s x N x H x (r_hub - r_core)."""
+    from space_tea.architectures import HUB_GRID
+    c = CASES["stampede"]
+    best = spun_ts(c, V)
+    h = best["hub_radius_m"]
+    fixed = lambda x: spun_ts(c, {**V, "ts.hub_radius_float": 0, "ts.hub_radius_m": x})
+    for x in {2.0, 5.0} | {HUB_GRID[j] for j in (HUB_GRID.index(h) - 1, HUB_GRID.index(h) + 1) if 0 <= j < len(HUB_GRID)}:
+        r = fixed(x)
+        assert r is None or best["usd_per_kw"] <= r["usd_per_kw"] + 1e-6
+    assert best["mass"]["vane_standoffs"] == pytest.approx(
+        V["spin.standoff_kg_m2"] * best["n_vanes"] * best["vane_height_m"] * (h - V["hub.r_inner_m"]), rel=1e-6)
+    assert best["rim_radius_m"] == pytest.approx(h + V["ts.segment_m"])
+    assert best["inertia_ratio"] >= V["spin.min_inertia_ratio"]

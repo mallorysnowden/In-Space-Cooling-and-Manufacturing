@@ -17,7 +17,7 @@ from . import welding as W
 from .products import APPS, LINES
 
 ROOT = Path(__file__).resolve().parents[2]
-TUBES_PER_MW = 1448  # space_tea 29 Nov 2026, 1 MW high spin at $500/kg (6 vanes, ~0.69 kW per tube; 772/MW at 500 kW)
+TUBES_PER_MW = 911  # space_tea 28 Nov 2026 (floating hub, 9 m), 1 MW high spin at $500/kg (3 vanes, ~1.1 kW per tube; 772/MW at 500 kW)
 OUT = ROOT / "outputs"
 
 

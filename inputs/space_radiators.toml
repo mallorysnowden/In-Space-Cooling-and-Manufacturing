@@ -157,30 +157,30 @@ source = "ABI Research: operators must earn their return within a 3-5 year windo
 # kg = whole heat-rejection subsystem mass per kW (launch).
 
 [trade.ours_cost_mw]
-base = 817
-low = 642
-high = 1156
+base = 586
+low = 460
+high = 829
 unit = "$/kW, NOAK factory cost, MW class"
 source = "space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, hub heat pipes, evaporator saddles (compute on the rim). Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_cost_mid]
-base = 535
-low = 420
-high = 756
+base = 539
+low = 423
+high = 762
 unit = "$/kW"
 source = "space_tea (mid500, spun_ts) [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_cost_rack]
-base = 524
-low = 410
-high = 738
+base = 525
+low = 411
+high = 739
 unit = "$/kW"
 source = "space_tea (suncatcher, spun_ts) [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_extra_mw]
-base = 142
-low = 70.6
-high = 313
+base = 140
+low = 69.61
+high = 309
 unit = "$/kW customer-side (spin control, despun optics, solar for the IT-to-rim pumping)"
 source = "space_tea (stampede, spun_ts): spin_systems + power bus to the rim racks [space_tea 28 Nov 2026 layout]"
 
@@ -199,19 +199,19 @@ unit = "$/kW"
 source = "space_tea (suncatcher): four despun optical terminals at $50k each dominate [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_mw]
-base = 7.68
-low = 6.78
-high = 9.08
+base = 5.68
+low = 5.01
+high = 6.72
 unit = "kg/kW"
 source = "space_tea trade_summary.csv; range from outputs/scenarios.csv [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_mid]
-base = 5.32
+base = 5.35
 unit = "kg/kW"
 source = "space_tea [space_tea 28 Nov 2026 layout]"
 
 [trade.ours_kg_rack]
-base = 5.65
+base = 5.66
 unit = "kg/kW"
 source = "space_tea [space_tea 28 Nov 2026 layout]"
 
@@ -283,17 +283,17 @@ source = "space_tea [space_tea 28 Nov 2026 layout]"
 # --- Our cost structure and learning ---------------------------------------------------------------------
 
 [cost.share_hardware]
-base = 0.662
+base = 0.685
 unit = "share of our NOAK cost: tubes, fins, coating, structure"
 source = "space_tea cost_breakdown (stampede): 0.137 + 0.533 [space_tea 28 Nov 2026 layout]"
 
 [cost.share_qa]
-base = 0.301
+base = 0.264
 unit = "share: flight QA"
 source = "space_tea / factory_tea v1 ($169-170 per tube) [space_tea 28 Nov 2026 layout]"
 
 [cost.share_integration]
-base = 0.037
+base = 0.051
 unit = "share: evaporator saddles on the rim racks' cold plates (28 Nov 2026 layout)"
 source = "space_tea [space_tea 28 Nov 2026 layout]"
 

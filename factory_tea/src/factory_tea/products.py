@@ -129,10 +129,10 @@ GLACIER = Line(
           "joints per unit; leak test and charge in the field."))
 
 # -------------------------------------------------------------------------------------------------- space
-SPACE_FIN_AREA = 1.07          # m2 planform per tube (space_tea 29 Nov 2026 layout, 1 MW high spin: 0.10 m pitch x 10.7 m condenser; was 1.605 at 0.15 m)
+SPACE_FIN_AREA = 1.28          # m2 planform per tube (space_tea 28 Nov 2026 layout, floating hub, 1 MW high spin: 0.12 m pitch x 10.7 m condenser; was 1.07 at 0.10 m)
 SPACE_FIN_T = 0.0003           # 0.3 mm 6061-T6 fin sheet (v1.0; was 0.6 mm in v0.1)
 SPACE = Line(
-    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.1 m2 x 0.3 mm fin)",
+    "space", "In-space cooling (spun thermosiphon radiator)", "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.3 m2 x 0.3 mm fin)",
     al_tube_kg=0.189 * 11.9, al_strip_kg=SPACE_FIN_T * SPACE_FIN_AREA * 2700, al_misc_kg=0.1, fluid_kg_factory=0.1028,
     steps=[Step("clean_flight", 2.0, 1.0, 2.0, 1.0, 0.999), Step("end_close_flight", 3.0, 1.0, 3.0, 1.0, 0.99),
            Step("fsw_panel", 15.0, 0.5, 4.0, 6.0, 0.99),   # tube-to-fin seam join (laser seam weld on a 0.3 mm sheet)

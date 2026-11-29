@@ -57,26 +57,26 @@
    "index_noak_pooled_one_factory": 1.61
   },
   "space": {
-   "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.1 m2 x 0.3 mm fin)",
+   "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.3 m2 x 0.3 mm fin)",
    "base_units_per_yr": 50000,
-   "raw_usd": 17.11,
-   "factory_cost_usd": 329.81,
-   "index_noak": 19.28,
-   "index_low_volume": 22.78,
-   "index_high_volume": 17.61,
-   "index_foak_production": 93.25,
-   "index_foak_incl_nre": 186.78,
-   "price_level_index_plus_25pct": 24.1,
-   "index_noak_pooled_one_factory": 19.28,
-   "usd_per_tube_flight_grade": 330,
-   "usd_per_tube_industrial_grade": 162,
+   "raw_usd": 18.01,
+   "factory_cost_usd": 345.48,
+   "index_noak": 19.19,
+   "index_low_volume": 22.51,
+   "index_high_volume": 17.6,
+   "index_foak_production": 89.59,
+   "index_foak_incl_nre": 178.44,
+   "price_level_index_plus_25pct": 23.98,
+   "index_noak_pooled_one_factory": 19.19,
+   "usd_per_tube_flight_grade": 345,
+   "usd_per_tube_industrial_grade": 177,
    "flight_qa_premium_usd_per_tube": 168,
    "flight_qa_premium_low_high_usd_per_tube": [
     100,
     600
    ],
-   "usd_per_kw_at_design_tubes_per_mw": 478,
-   "note": "Raw is ~$17.1/tube: cost space hardware per tube, not as raw x index."
+   "usd_per_kw_at_design_tubes_per_mw": 314,
+   "note": "Raw is ~$18.0/tube: cost space hardware per tube, not as raw x index."
   }
  }
 }

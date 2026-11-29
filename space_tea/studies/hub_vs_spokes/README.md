@@ -3,6 +3,10 @@
 > **Adopted (evening, 28 Nov):** the base model now uses compute on the rim with the chips as evaporators, vane count set by spin
 > stability and ray-traced view factors. Per Mallory, only the spokes radiate in the base case (a bounding optimistic case);
 > a heat-pipe hub radiator is available behind `ts.hub_radiator` and adds ~$240/kW. See `space_tea/RESULTS.md` (top note).
+>
+> **Later (night, 28 Nov):** the hub radius now floats per load (1–20 m, `ts.hub_radius_float`), with a standoff frame
+> costed at `spin.standoff_kg_m2`. At 1 MW the optimum is a 9 m hub with 3 vanes of 36.6 m: 0.85 × best alternative at
+> $500/kg (was 1.14 with the fixed 2 m hub).
 
 Question (Mallory): the model makes the thermosiphon spokes the radiator; the deck GIF shows compute on the rim, thermosiphon
 spokes carrying heat inward, and a radiator hub. Which is better, by how much, and is there a useful hybrid?

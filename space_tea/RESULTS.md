@@ -13,7 +13,26 @@ All numbers come from `PYTHONPATH=src python -m space_tea.run` at the committed 
 Each architecture is re-optimized for every case and launch price: tube pitch, fin thickness and, for the thermosiphon, tube diameter.
 
 
-> **Update 2026-11-28 (evening): new base layout. Supersedes everything below where they differ; `outputs/` is authoritative.**
+> **Update 2026-11-28 (night): the hub radius now floats (Mallory: best foot forward per power level). Supersedes the evening note.**
+> The inboard end of the tubes (hub radius) is chosen per case and launch price from 1–20 m (`ts.hub_radius_float`, grid in
+> `architectures.HUB_GRID`). A bigger hub lets the racks sit farther out, so taller vanes stay spin-stable and see more of space, but it
+> costs an open standoff frame (`spin.standoff_kg_m2` = 0.15 kg/m² over the gap, new) and more spin-up propellant.
+>
+> | Spun ÷ best alternative, high / low spin | 100 kW | 500 kW | 1 MW |
+> |---|---|---|---|
+> | $100/kg | 0.79 / 0.83 | 0.71 / 0.78 | 0.68 / 0.76 |
+> | $500/kg | 0.94 / 1.05 | 0.84 / 1.00 | 0.85 / 0.99 |
+> | $3,600/kg | 1.17 / 1.41 | 0.98 / 1.21 | 0.96 / 1.16 |
+>
+> Hub radius chosen (high / low spin, $500/kg): 100 kW 1 / 3 m, 500 kW 2 / 3 m, 1 MW 9 / 11 m.
+> 1 MW high spin: 9 m hub, 20.9 m rim, 3 vanes × 36.6 m, view 0.88, 3.8 rpm, 911 tubes (1.1 kW each), 5.68 kg/kW (pumped loop 5.81),
+> $727/kW hardware, $3,566/kW installed (pumped loop $4,215). High spin now beats low spin at every load.
+> Business TEA: high spin NPV +$79.7M (70%, IRR 19%), low spin −$34.5M (37%); best design per class = high spin everywhere.
+> Kill metrics (high spin): MW-class cost ÷ incumbent price 0.80 (pass), product ÷ pumped loop 0.62 (pass).
+> Fixed-hub grid (`spin_rate_trade.csv`): best cell 0.82 at a 10 m hub and ≤ 1 g, so racks rated above 0.5 g are the remaining lever.
+> factory_tea: space element now 1.3 m² of fin (0.12 m pitch), 911 tubes/MW, $345 per flight tube.
+
+> **Update 2026-11-28 (evening): new base layout (fixed 2 m / 5 m hubs; superseded above). Supersedes everything below where they differ; `outputs/` is authoritative.**
 > Compute racks sit on the rim and the chips' cold plates are the tube evaporators (no interface heat exchanger), for every option:
 > the pumped loop and loop heat pipes now also cool the chips directly. Only the spokes radiate (hub radiator off: Mallory, a bounding
 > optimistic case). Vane count (3/4/6/8) and height are set by spin stability (inertia ratio >= 1.2, racks lining the vane tips) and

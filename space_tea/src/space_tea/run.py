@@ -1,6 +1,6 @@
 """Run the in-space radiator trade and write every output to space_tea/outputs/.
 
-    PYTHONPATH=src python -m space_tea.run            # full run (~10 min with the tornado)
+    PYTHONPATH=src python -m space_tea.run            # full run (~45 min with the tornado: the hub radius is optimised per case)
     PYTHONPATH=src python -m space_tea.run --quick    # skip the tornado
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ SCALAR_KEYS = ("arch", "mode", "area_m2", "t_rad_mean_c", "q_w_m2", "areal_kg_m2
                "wall_mm", "tube_id_mm", "t_sat_c", "n_tubes", "kw_per_tube", "rpm", "rim_radius_m", "a_evap_g", "a_rim_g", "a_inner_g", "coriolis_ratio",
                "centrifugal_head_kpa", "condenser_branches", "q_abs_w_m2", "usd_per_tube_flight", "rack_layout",
                "n_vanes", "vane_height_m", "view_spoke", "view_hub", "area_spoke_m2", "area_hub_m2", "hub_hp_len_m", "hub_share",
-               "t_hub_c", "inertia_ratio")
+               "t_hub_c", "inertia_ratio", "hub_radius_m")
 
 
 def run_all(v, mode="direct", launch=None) -> dict:
@@ -112,18 +112,34 @@ def launch_sweep(v) -> list[dict]:
     return rows
 
 
+# Inputs that move the hub-radius choice itself: re-optimise the hub for these. For every other input the hub radius is
+# held at each case's base optimum (re-optimising it for ~45 inputs x 2 x 3 cases would take hours; the effect is second order).
+HUB_KEYS = ("ts.hub_radius_max_m", "spin.standoff_kg_m2", "ts.a_rim_max_g", "spin.min_inertia_ratio")
+
+
 def tornado(v) -> list[dict]:
-    base = {ck: ratio_ts(r) for ck, r in run_all(v).items()}
+    res0 = run_all(v)
+    base = {ck: ratio_ts(r) for ck, r in res0.items()}
+    hub = {ck: r["spun_ts"]["hub_radius_m"] for ck, r in res0.items()}
+
+    def ratio(ck, vv):
+        c = CASES[ck]
+        r = {ak: f(c, vv) for ak, f in ARCHS.items()}
+        return ratio_ts(r)
+
     rows = []
     for key, p in PARAMS.items():
         if p.low is None or p.high is None:
             continue
-        lo = {ck: ratio_ts(r) for ck, r in run_all({**v, key: p.low}).items()}
-        hi = {ck: ratio_ts(r) for ck, r in run_all({**v, key: p.high}).items()}
+        out = {}
         for ck in CASES:
+            fixed = {} if key in HUB_KEYS else {"ts.hub_radius_float": 0, "ts.hub_radius_m": hub[ck]}
+            out[ck] = (ratio(ck, {**v, **fixed, key: p.low}), ratio(ck, {**v, **fixed, key: p.high}))
+        for ck in CASES:
+            lo, hi = out[ck]
             rows.append({"case": ck, "input": key, "low": p.low, "high": p.high, "ratio_base": round(base[ck], 3),
-                         "ratio_at_low": round(lo[ck], 3), "ratio_at_high": round(hi[ck], 3),
-                         "swing": round(abs(hi[ck] - lo[ck]), 3)})
+                         "ratio_at_low": round(lo, 3), "ratio_at_high": round(hi, 3), "swing": round(abs(hi - lo), 3),
+                         "hub_radius_m": "re-optimised" if key in HUB_KEYS else hub[ck]})
     rows.sort(key=lambda r: (r["case"], -r["swing"]))
     return rows
 
@@ -135,7 +151,7 @@ def spin_rate_trade(v) -> list[dict]:
         best_alt = min(ARCHS["pumped_loop"](CASES[ck], v)["usd_per_kw"], ARCHS["lhp"](CASES[ck], v)["usd_per_kw"])
         for hub in (2.0, 5.0, 10.0):
             for cap in (0.1, 0.2, 0.5, 1.0):
-                r = ARCHS["spun_ts"](CASES[ck], {**v, "ts.a_rim_max_g": cap, "ts.hub_radius_m": hub})
+                r = ARCHS["spun_ts"](CASES[ck], {**v, "ts.a_rim_max_g": cap, "ts.hub_radius_m": hub, "ts.hub_radius_float": 0})
                 row = {"case": ck, "hub_radius_m": hub, "rim_cap_g": cap}
                 if r is None:
                     rows.append({**row, "feasible": False})
@@ -148,11 +164,11 @@ def spin_rate_trade(v) -> list[dict]:
 
 
 # ------------------------------------------------------------------ two spin designs (bounds)
-# HIGH-SPIN is the base-case optimum. LOW-SPIN keeps the whole spoke inside slide 26's 0.02-0.1 g regime: inboard end
-# 5 m from the spin axis, rim capped at 0.1 g. Both are re-optimised (tube OD, pitch, fin) for each case and launch price.
+# HIGH-SPIN is the base-case optimum (rim <= 0.5 g). LOW-SPIN keeps the whole spoke inside slide 26's 0.02-0.1 g regime
+# (rim capped at 0.1 g). Since 28 Nov 2026 (night) the hub radius floats for both (best foot forward per power level). Both are re-optimised (tube OD, pitch, fin) for each case and launch price.
 DESIGNS = {
-    "high_spin": {"label": "High spin (base)", "ts.hub_radius_m": 2.0, "ts.a_rim_max_g": 0.5},
-    "low_spin": {"label": "Low spin (slide-26 regime)", "ts.hub_radius_m": 5.0, "ts.a_rim_max_g": 0.1},
+    "high_spin": {"label": "High spin (base)", "ts.a_rim_max_g": 0.5},
+    "low_spin": {"label": "Low spin (slide-26 regime)", "ts.a_rim_max_g": 0.1},
 }
 DESIGN_LAUNCH = (100, 200, 500, 3600)   # $/kg: Starship target, Suncatcher threshold, base, Falcon 9 (TechCrunch)
 TEA_CLASS = {"stampede": "mw", "mid500": "mid", "suncatcher": "rack"}
@@ -171,7 +187,7 @@ def two_designs(v) -> list[dict]:
             for dn in DESIGNS:
                 r = ARCHS["spun_ts"](case, {**v, **_design_overrides(dn)}, "direct", L)
                 rows.append({"design": dn, "launch_usd_per_kg": L, "case": ck, "design_kw": case.q_design_kw,
-                             "rpm": round(r["rpm"], 2), "inboard_radius_m": DESIGNS[dn]["ts.hub_radius_m"],
+                             "rpm": round(r["rpm"], 2), "inboard_radius_m": r["hub_radius_m"],
                              "rim_radius_m": round(r["rim_radius_m"], 2), "a_evap_g": round(r["a_evap_g"], 3),
                              "a_inboard_g": round(r["a_inner_g"], 3), "a_rim_g": round(r["a_rim_g"], 3),
                              "tube_od_mm": r["tube_od_mm"], "wall_mm": r["wall_mm"], "tube_id_mm": round(r["tube_id_mm"], 2),
@@ -252,7 +268,7 @@ def write_design_inputs(v, design: str, base_toml: Path, out_toml: Path) -> dict
     text = base_toml.read_text()
     text = _patch_toml(text, tomllib.loads(text), vals, f"{DESIGNS[design]['label']}: space_tea two_designs")
     header = (f"# GENERATED by `PYTHONPATH=src python -m space_tea.run --two-designs` from inputs/space_radiators.toml:\n"
-              f"# {DESIGNS[design]['label']} spun-thermosiphon design (inboard end {DESIGNS[design]['ts.hub_radius_m']:g} m, rim <= "
+              f"# {DESIGNS[design]['label']} spun-thermosiphon design (hub radius optimised per class, rim <= "
               f"{DESIGNS[design]['ts.a_rim_max_g']:g} g). Only the trade-derived per-kW values differ from the base file.\n")
     out_toml.write_text(header + text)
     return vals

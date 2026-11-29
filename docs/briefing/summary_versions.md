@@ -84,3 +84,18 @@ in-space values on `mfg2`, `mfg3`, `v2m2`. Mallory's slides (`_437`, `_492`) unt
 Flags: the v2n title still says "thermosiphons & hub are radiators", but the numbers count spokes only; the concept GIF labels
 are still to be changed (GIF file not reachable from here). The executive headline now reads "20–30%" without a minus sign
 because "−20–30%" wrapped at 30 pt.
+
+## Revision, 28 Nov 2026 late night: hub radius floats per load (both decks)
+Model change (space_tea): the hub radius (inboard end of the tubes) is now optimized per load and launch price over 1–20 m,
+with a light frame from hub to vane roots (`spin.standoff_kg_m2` 0.15 kg/m², tested 0.05–0.4) counted in mass, cost and
+spin stability. Hub chosen at $500/kg (high / low spin): 100 kW 1 / 3 m, 500 kW 2 / 3 m, 1 MW 9 / 11 m.
+
+Effect: 1 MW high spin goes from 1.14 to 0.85 × the best alternative at $500/kg (3 vanes × 36.6 m on a 9 m hub, 20.9 m rim,
+3.8 rpm, 911 tubes, 5.68 kg/kW, $727/kW hardware, $3,566/kW installed). High spin now beats low spin at every load, so
+best-per-class = high spin: NPV +$79.7M, 70% chance > 0, IRR 19%; low spin −$34.5M. factory_tea: in-space tube $345
+(1.28 m² fin), 1 MW installed $3,566/kW.
+
+Both decks: `spc1`, `spc2` (titles, tables, footers, notes). Briefing: `jsd04`–`jsd10`, `mfg2`, `mfg3`, `mfd01`, `mfd08`–`mfd10`,
+review page. Comparison: `v2n` (tube count, notes), `v2i2`, `v3i`, `mfg2`, `mfg3`, `v2m2`. Mallory's slides untouched.
+Remaining 1 MW lever: racks rated above 0.5 g (best fixed-hub cell 0.82 at 10 m and ≤ 1 g). Flags unchanged: v2n title
+still says the hub radiates; GIF labels pending.

@@ -33,15 +33,15 @@ launch.decline,0.15,0.05,0.25,fraction/yr,Assumption: reaches Suncatcher's $200/
 launch.floor,100,50,200,$/kg,Starship target
 fu.launch_usd_per_kg,500,100,2000,$/kg for the customer-cost comparison,Same base as the space_tea trade
 fu.life,5,3,7,yr satellite life,ABI Research: operators must earn their return within a 3-5 year window
-trade.ours_cost_mw,817,642,1156,"$/kW, NOAK factory cost, MW class","space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, hub heat pipes, evaporator saddles (compute on the rim). Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube [space_tea 28 Nov 2026 layout]"
-trade.ours_cost_mid,535,420,756,$/kW,"space_tea (mid500, spun_ts) [space_tea 28 Nov 2026 layout]"
-trade.ours_cost_rack,524,410,738,$/kW,"space_tea (suncatcher, spun_ts) [space_tea 28 Nov 2026 layout]"
-trade.ours_extra_mw,142,70.6,313,"$/kW customer-side (spin control, despun optics, solar for the IT-to-rim pumping)","space_tea (stampede, spun_ts): spin_systems + power bus to the rim racks [space_tea 28 Nov 2026 layout]"
+trade.ours_cost_mw,586,460,829,"$/kW, NOAK factory cost, MW class","space_tea outputs/cost_breakdown.csv (stampede, spun_ts): tubes+fins, flight QA, coating+structure, hub heat pipes, evaporator saddles (compute on the rim). Range: factory_tea volume curve ($437-339/tube) and QA $100-600/tube [space_tea 28 Nov 2026 layout]"
+trade.ours_cost_mid,539,423,762,$/kW,"space_tea (mid500, spun_ts) [space_tea 28 Nov 2026 layout]"
+trade.ours_cost_rack,525,411,739,$/kW,"space_tea (suncatcher, spun_ts) [space_tea 28 Nov 2026 layout]"
+trade.ours_extra_mw,140,69.61,309,"$/kW customer-side (spin control, despun optics, solar for the IT-to-rim pumping)","space_tea (stampede, spun_ts): spin_systems + power bus to the rim racks [space_tea 28 Nov 2026 layout]"
 trade.ours_extra_mid,433,198,991,$/kW,space_tea (mid500) [space_tea 28 Nov 2026 layout]
 trade.ours_extra_rack,2035,883,4904,$/kW,space_tea (suncatcher): four despun optical terminals at $50k each dominate [space_tea 28 Nov 2026 layout]
-trade.ours_kg_mw,7.68,6.78,9.08,kg/kW,space_tea trade_summary.csv; range from outputs/scenarios.csv [space_tea 28 Nov 2026 layout]
-trade.ours_kg_mid,5.32,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
-trade.ours_kg_rack,5.65,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
+trade.ours_kg_mw,5.68,5.01,6.72,kg/kW,space_tea trade_summary.csv; range from outputs/scenarios.csv [space_tea 28 Nov 2026 layout]
+trade.ours_kg_mid,5.35,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
+trade.ours_kg_rack,5.66,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
 trade.pl_cost_mw,942,730,1460,"$/kW incumbent cost (pumped NH3 loop: panels, QA, lines, valves, pumps, NH3, HX)","space_tea (stampede, pumped_loop) [space_tea 28 Nov 2026 layout]"
 trade.pl_cost_mid,1211,826,1908,$/kW,"space_tea (mid500, pumped_loop); pump packages are a fixed cost per loop [space_tea 28 Nov 2026 layout]"
 trade.pl_cost_rack,3648,1954,5862,$/kW,"space_tea (suncatcher, pumped_loop) [space_tea 28 Nov 2026 layout]"
@@ -53,9 +53,9 @@ trade.lhp_cost,3443,1435,7651,$/kW loop-heat-pipe system cost (all classes),spac
 trade.lhp_kg_mw,5.15,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
 trade.lhp_kg_mid,4.77,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
 trade.lhp_kg_rack,4.45,,,kg/kW,space_tea [space_tea 28 Nov 2026 layout]
-cost.share_hardware,0.662,,,"share of our NOAK cost: tubes, fins, coating, structure",space_tea cost_breakdown (stampede): 0.137 + 0.533 [space_tea 28 Nov 2026 layout]
-cost.share_qa,0.301,,,share: flight QA,space_tea / factory_tea v1 ($169-170 per tube) [space_tea 28 Nov 2026 layout]
-cost.share_integration,0.037,,,share: evaporator saddles on the rim racks' cold plates (28 Nov 2026 layout),space_tea [space_tea 28 Nov 2026 layout]
+cost.share_hardware,0.685,,,"share of our NOAK cost: tubes, fins, coating, structure",space_tea cost_breakdown (stampede): 0.137 + 0.533 [space_tea 28 Nov 2026 layout]
+cost.share_qa,0.264,,,share: flight QA,space_tea / factory_tea v1 ($169-170 per tube) [space_tea 28 Nov 2026 layout]
+cost.share_integration,0.051,,,share: evaporator saddles on the rim racks' cold plates (28 Nov 2026 layout),space_tea [space_tea 28 Nov 2026 layout]
 learning.rate_hardware,0.2,0.12,0.25,cost drop per doubling,"Implied by factory_tea v1: $1,640/tube at 500/yr vs $369 at 50k/yr is ~4.4x over ~100x volume (about 20%)"
 learning.rate_qa,0.2,0.12,0.25,cost drop per doubling,Assumption: QA automates with volume like the factory
 learning.rate_integration,0.15,0.08,0.2,cost drop per doubling,Assumption

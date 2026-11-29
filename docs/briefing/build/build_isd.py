@@ -492,11 +492,11 @@ def s4():
         ("Flooding sets the spin. ", f"Flooding correlations (Kutateladze C = {v['ts.flooding_C'].base:g}, Wallis 0.725) with g → ω²r at the evaporator "
          f"exit, run at ≤ {v['ts.flood_margin'].base * 100:.0f}% of the limit: {float(d['kw_per_tube']):.2f} kW per tube needs {float(d['a_evap_g']):.2f} g "
          f"at r = {r_e:.1f} m, i.e. {float(d['rpm']):.1f} rpm."),
-        ("Bond number ≥ 4 at the inboard end is close behind: ", f"{float(d['a_inner_g']):.3f} g at {v['ts.hub_radius_m'].base:g} m gives {bo_in:.1f}. "
-         "Below 4, liquid slugs plug the bore."),
+        (("Bond number ≥ 4 at the inboard end is close behind: " if bo_in < 6 else "Bond number at the inboard end does not bind: "),
+         f"{float(d['a_inner_g']):.3f} g at {float(d['hub_radius_m']):g} m gives {bo_in:.1f} (≥ 4 needed; below it, liquid slugs plug the bore)."),
         ("Rim cap: ", f"≤ {v['ts.a_rim_max_g'].base:g} g (arrays, racks); the {float(d['rim_radius_m']):.1f} m rim sees {float(d['a_rim_g']):.2f} g."),
-        ("Stable spin caps vane height: ", f"{int(float(d['n_vanes']))} vanes, {float(d['vane_height_m']):.0f} m along the axis, see "
-         f"{float(d['view_spoke']) * 100:.0f}% of space. Taller vanes see more but make the vehicle spin about an unstable axis."),
+        ("Hub size sets the vanes: ", f"a {float(d['hub_radius_m']):g} m hub (optimized) lets {int(float(d['n_vanes']))} vanes {float(d['vane_height_m']):.0f} m "
+         f"along the axis stay spin-stable and see {float(d['view_spoke']) * 100:.0f}% of space. Taller vanes on a smaller hub would spin about an unstable axis."),
         ("Pumping head never binds: ", f"{float(d['centrifugal_head_kpa']):.0f} kPa from spin vs {lhp_head:.0f} kPa for a loop-heat-pipe wick. "
          f"Coriolis on the vapor: {float(d['coriolis_ratio']) * 100:.0f}% of the field, not modeled."),
         ("Fairing and wall: ", f"11.9 m sealed tubes fit New Glenn (~22 m) and Starship (~17 m): no joints in orbit. At "
@@ -521,9 +521,9 @@ def s5():
     sid, R, s = new_slide(
         5, "TWO SPIN DESIGNS",
         (f"At 1 MW low spin beats high spin ({_rl:.2f} vs {_rh:.2f}): its bigger rim keeps taller vanes stable" if _rl < _rh else
-         f"High spin beats low spin at 1 MW ({_rh:.2f} vs {_rl:.2f}); low spin needs fatter tubes"),
+         f"With the hub free to grow ({float(_h['inboard_radius_m']):g} m at 1 MW), high spin beats low spin: {_rh:.2f} vs {_rl:.2f}"),
         "space_tea/outputs/two_designs.csv ($500/kg rows), spin_rate_trade.csv; space_tea/src/space_tea/run.py (DESIGNS, spin_rate_trade); "
-        "space_tea/RESULTS.md §4, §4b. Flight cost per tube is the space_tea fit; factory_tea gives $369 (high) and $378 (low, 1.40 mm wall).")
+        "space_tea/RESULTS.md §4, §4b. Flight cost per tube is the space_tea fit; factory_tea gives $" + str(FT_TUBE) + " for the 1 MW high-spin element.")
     h, l = TWO[("high_spin", 500, "stampede")], TWO[("low_spin", 500, "stampede")]
     lo_rpms = sorted({float(TWO[("low_spin", L, c)]["rpm"]) for L in (100, 200, 500, 3600) for c in CASES})
     def gstr(r):
@@ -543,11 +543,12 @@ def s5():
     L = PARAMS["ts.segment_m"].base
     mh = tube_kg_per_m(float(h["tube_od_mm"]) / 1e3, float(h["wall_mm"]) / 1e3) * L
     ml = tube_kg_per_m(float(l["tube_od_mm"]) / 1e3, float(l["wall_mm"]) / 1e3) * L
-    s.text(f"{sid}_note", 36, 300, 380, 52, [("Stable spin sets the vanes: ", {"bold": True}),
-           (NB(f"racks line the vane tips, so tall vanes make the vehicle long for its spin radius. Low spin's {float(l['rim_radius_m']):.1f} m rim "
-               f"allows {l['n_vanes']} vanes {float(l['vane_height_m']):.0f} m tall that see {float(l['view_spoke']) * 100:.0f}% of space; high spin's "
-               f"{float(h['rim_radius_m']):.1f} m rim needs {h['n_vanes']} shorter ones that see {float(h['view_spoke']) * 100:.0f}%."), {})], size=10)
+    s.text(f"{sid}_note", 36, 300, 380, 52, [("The hub radius is optimized: ", {"bold": True}),
+           (NB(f"racks line the vane tips, so a bigger hub lets taller vanes stay spin-stable, at the cost of a standoff frame and more spin-up "
+               f"propellant. Best at 1 MW: {float(h['inboard_radius_m']):g} m (high spin) and {float(l['inboard_radius_m']):g} m (low spin)."), {})], size=10)
     st = [r for r in SPINT if r["case"] == "stampede"]
+    _b = min((x for x in st if x["feasible"] == "True"), key=lambda x: float(x["vs_best_alternative"]))
+    best_cell = (float(_b["hub_radius_m"]), float(_b["rim_cap_g"]))
     hubs = sorted({float(r["hub_radius_m"]) for r in st})
     caps = sorted({float(r["rim_cap_g"]) for r in st})
     grid = [["Inboard r"] + [f"≤ {cp:g} g" for cp in caps]]
@@ -557,19 +558,19 @@ def s5():
         for j, cp in enumerate(caps, start=1):
             r = next(x for x in st if float(x["hub_radius_m"]) == hb and float(x["rim_cap_g"]) == cp)
             row.append(f2(r["vs_best_alternative"]) if r["feasible"] == "True" else "fails")
-            if (hb, cp) in ((2.0, 0.5), (5.0, 0.1)):
+            if (hb, cp) == best_cell:
                 fills[(i, j)] = "ACCENT4"
         grid.append(row)
-    s.text(f"{sid}_cap", 432, 106, 252, 34, [("Spin-rate trade at 1 MW: spun ÷ best alternative, $500/kg", {"bold": True})], size=11)
+    s.text(f"{sid}_cap", 432, 106, 252, 34, [("Fixed hubs at 1 MW: spun ÷ best alternative, $500/kg", {"bold": True})], size=11)
     mtable(s, f"{sid}_spin", 432, 144, [68, 46, 46, 46, 46], grid[0], grid[1:],
            emph={(i - 1, j): {"bold": True, "color": "ACCENT1"} for (i, j) in fills})
     best = min((x for x in st if x["feasible"] == "True"), key=lambda x: float(x["vs_best_alternative"]))
     g_in = 0.1 * 2.0 / float(h["rim_radius_m"])
     s.text(f"{sid}_sn", 432, 254, 252, 98, lead_items([
-        ("In bold: ", "the two designs. "),
+        ("Designs (hub floats): ", f"high spin {f2(h['vs_best_alternative'])}, low spin {f2(l['vs_best_alternative'])}. "),
         ("2 m at 0.1 g fails: ", f"the inboard end sees {g_in:.3f} g, Bond number < 4. "),
-        ("Best cell: ", f"{f2(best['vs_best_alternative'])} at a {float(best['hub_radius_m']):g} m inboard end and ≤ {float(best['rim_cap_g']):g} g "
-         f"({float(best['tube_od_mm']):g} mm tubes): a bigger, faster wheel is the next lever.")], sep=""),
+        ("Best cell (bold): ", f"{f2(best['vs_best_alternative'])} at {float(best['hub_radius_m']):g} m and ≤ {float(best['rim_cap_g']):g} g"
+         + (": racks rated above 0.5 g are the remaining lever." if float(best["rim_cap_g"]) > 0.5 else "."))], sep=""),
         size=10)
     return R + s.reqs
 
@@ -594,7 +595,7 @@ def s6():
     A = ("pumped_loop", "lhp", "spun_ts")
     k = "stampede"
     groups = [
-        ("Panels + quality checks", ["panels"], ["panels", "panel_qa", "tubes_and_fins", "flight_qa", "coating_structure"]),
+        ("Panels, frame, checks", ["panels", "vane_standoffs"], ["panels", "panel_qa", "tubes_and_fins", "flight_qa", "coating_structure"]),
         ("Lines, valves, NH₃", ["lines", "ammonia", "it_coolant_to_rim"], ["lines", "ammonia", "it_coolant_to_rim"]),
         ("Pumps or heat pipes", ["pumps_accumulators", "evaporators"], ["pumps", "lhp_units"]),
         ("Heat exchanger, saddles", ["interface_hx", "rim_hx", "evaporator_interface"], ["interface_hx", "rim_hx", "evaporator_interface"]),
@@ -626,14 +627,16 @@ def s6():
         ("Spin extras ", f"(spin systems + power to the rim): ${ti['trade.ours_extra_mw']}/kW at 1 MW (2 terminals), "
          f"${ti['trade.ours_extra_rack']:,}/kW at 100 kW (4 terminals)."),
         ("Flight tube ", f"${pt:.0f} = ${tf:.0f} tube and fin + ${qa:.0f} flight quality checks + ${pt - tf - qa:.0f} coating (factory_tea: ${FT_TUBE})."),
-        ("Mass: ", f"spun panels are heavier ({kw(k, 'spun_ts', 'panels'):.2f} vs {kw(k, 'pumped_loop', 'panels'):.2f} kg/kW: thicker wall, and "
-         f"{float(TS[(k, 'spun_ts')]['area_m2']) / float(TS[(k, 'pumped_loop')]['area_m2']) * 100 - 100:.0f}% more area, because "
-         f"{int(float(TS[(k, 'spun_ts')]['n_vanes']))} vanes see only {float(TS[(k, 'spun_ts')]['view_spoke']) * 100:.0f}% of space) but carry no pumps."),
+        ("Mass: ", f"spun panels weigh more ({kw(k, 'spun_ts', 'panels'):.2f} vs {kw(k, 'pumped_loop', 'panels'):.2f} kg/kW, thicker wall) "
+         + (lambda x: f"with {x:.0f}% more area" if x >= 0 else f"despite {-x:.0f}% less area")(
+             float(TS[(k, 'spun_ts')]['area_m2']) / float(TS[(k, 'pumped_loop')]['area_m2']) * 100 - 100)
+         + f" ({int(float(TS[(k, 'spun_ts')]['n_vanes']))} vanes see {float(TS[(k, 'spun_ts')]['view_spoke']) * 100:.0f}% of space); the "
+         f"{float(TS[(k, 'spun_ts')]['hub_radius_m']):g} m hub frame adds {kw(k, 'spun_ts', 'vane_standoffs'):.2f}; no pumps."),
     ]
     s.text(f"{sid}_txt", 468, 106, 216, 206, lead_items(items), size=10)
     space_below(s, f"{sid}_txt", 4)
     d = {g[0]: [sum(kw(k, a, p, "cost") for p in g[2]) for a in A] for g in groups}
-    pan = d["Panels + quality checks"][2] - d["Panels + quality checks"][0]
+    pan = d["Panels, frame, checks"][2] - d["Panels, frame, checks"][0]
     lin = d["Lines, valves, NH₃"][0] - d["Lines, valves, NH₃"][2]
     sol = d["Solar for pump power"][0] - d["Solar for pump power"][2]
     hx = d["Heat exchanger, saddles"][2] - d["Heat exchanger, saddles"][0]
@@ -669,7 +672,7 @@ def s7():
         return f"{LBL[c]} never" if w is None else (f"{LBL[c]} at every price" if w[1] else f"{LBL[c]} up to ${w[0]:,}/kg")
     sid, R, s = new_slide(
         7, "LAUNCH PRICE & SPIN TAX",
-        "High spin wins " + "; ".join(phrase(c) for c in ("mid500", "suncatcher", "stampede")),
+        s7_title(phrase),
         "space_tea/outputs/launch_sweep.csv, two_designs.csv, scenarios.csv ('no despun optics needed'), trade_summary.csv; space_tea/src/space_tea/cases.py "
         "(spin.fso_*). Break-even = hardware gap ÷ mass gap at the $500/kg designs. Launch: TechCrunch (Feb 2026), Satnews (Aug 2026).")
     labels = {100: "$100 (Starship Goal)", 3600: "$3,600 (Falcon 9)"}
@@ -716,17 +719,45 @@ def s7():
     return R + s.reqs
 
 
+def s7_title(phrase):
+    ph = {c: phrase(c) for c in ("mid500", "stampede", "suncatcher")}
+    allp = [LBL[c] for c, x in ph.items() if x.endswith("at every price")]
+    rest = [x for c, x in ph.items() if not x.endswith("at every price")]
+    head = " and ".join(allp) + " at every price" if allp else ""
+    return "High spin wins " + "; ".join(([head] if head else []) + rest)
+
+
 # ================================================================================================ 8
+FLIP_NAMES = {"lhp.q_max_kw": "10 kW heat pipes", "spin.fso_usd_per_terminal": "dearer despun optics", "launch.usd_per_kg": "Falcon 9 prices",
+              "panel.struct_kg_m2_spun": "heavier spun structure", "spin.min_inertia_ratio": "a stricter spin margin"}
+
+
+def s8_title():
+    """Which single inputs (over their ranges) lift 500 kW or 1 MW above 1, the fixed-hub test excluded."""
+    flips = {}
+    for (c, k), r in TORN.items():
+        if c in ("mid500", "stampede") and k != "ts.hub_radius_m":
+            vals = [float(r[x]) for x in ("ratio_at_low", "ratio_at_high") if r[x] not in ("nan", "")]
+            if vals and max(vals) > 1.0:
+                flips.setdefault(k, []).append(c)
+    if not flips:
+        return "No single input lifts 500 kW or 1 MW above 1 within its range"
+    def who(cs):
+        return "both" if len(cs) == 2 else ("500 kW" if cs[0] == "mid500" else "1 MW")
+    parts = [f"{FLIP_NAMES.get(k, k)} ({who(cs)})" for k, cs in sorted(flips.items(), key=lambda kv: -len(kv[1]))]
+    return "Only " + " or ".join(parts) + " lift 500 kW or 1 MW above 1"
+
+
 @slide
 def s8():
     sid, R, s = new_slide(
         8, "ASSUMPTIONS & SENSITIVITY",
-        "500 kW flips only on optics cost or 10 kW heat pipes; 1 MW wins only with a bigger wheel",
+        s8_title(),
         "space_tea/src/space_tea/cases.py (PARAMS base/low/high, sources); space_tea/outputs/tornado_ts_ratio.csv (one input at a time, "
         "$500/kg, every option re-optimized). Launch: TechCrunch, Satnews; impact flux: order of magnitude of NASA ORDEM 3.1; arrays: Starpath.")
     reg = [
         ("launch.usd_per_kg", "Launch price, $/kg", "{:,.0f}", "{:,.0f}–{:,.0f}", "Falcon 9 / Starship"),
-        ("ts.hub_radius_m", "Inboard radius, m", "{:g}", "{:g}–{:g}", "Assumption"),
+        ("spin.standoff_kg_m2", "Hub frame, kg/m²", "{:g}", "{:g}–{:g}", "Assumption"),
         ("ts.a_rim_max_g", "Rim cap, g", "{:g}", "{:g}–{:g}", "Assumption"),
         ("spin.min_inertia_ratio", "Spin stability margin", "{:g}", "{:g}–{:g}", "Major-axis rule"),
         ("panel.struct_kg_m2_spun", "Spun structure, kg/m²", "{:g}", "{:g}–{:g}", "Assumption"),
@@ -746,17 +777,17 @@ def s8():
         cells.append([lab, bf.format(p.base * sc), rf.format(p.low * sc, p.high * sc), basis, mw, sm])
         if max(float(t["mid500"][x]) for x in ("ratio_at_low", "ratio_at_high")) > 1.0:
             fills[(i, 5)] = "ACCENT5"
-        if min(float(t["stampede"][x]) for x in ("ratio_at_low", "ratio_at_high")) < 1.0:
-            fills[(i, 4)] = "ACCENT4"
+        if max(float(t["stampede"][x]) for x in ("ratio_at_low", "ratio_at_high")) > 1.0:
+            fills[(i, 4)] = "ACCENT5"
     mtable(s, f"{sid}_tab", 36, 108, [140, 48, 74, 120, 110, 156], cells[0], cells[1:],
            aligns=["START", "END", "END", "START", "START", "START"],
-           emph={(i - 1, j): {"bold": True, "color": "ACCENT2" if j == 5 else "ACCENT1"} for (i, j) in fills})
+           emph={(i - 1, j): {"bold": True, "color": "ACCENT2"} for (i, j) in fills})
     nxt = [TORN[("mid500", k2)] for k2 in ("solar.usd_per_w", "panel.struct_kg_m2_fixed", "panel.deploy_frac_spun")]
     tiny = max(float(TORN[("mid500", k2)]["swing"]) for k2 in ("ts.flood_margin", "cost.al_usd_kg", "cost.usd_per_tube_m"))
     s.text(f"{sid}_nxt", 36, 314, 648, 36, [("Also at 500 kW: ", {"bold": True}),
            (f"solar $/W {f2(nxt[0]['ratio_at_low'])} → {f2(nxt[0]['ratio_at_high'])}, fixed-panel structure {f2(nxt[1]['ratio_at_low'])} → "
             f"{f2(nxt[1]['ratio_at_high'])}, spun deployment share {f2(nxt[2]['ratio_at_low'])} → {f2(nxt[2]['ratio_at_high'])}. "
-            f"Flooding margin, aluminum price and tube $/m move it ≤ {tiny:.2f}. Blue: 1 MW drops below 1; orange: 500 kW rises above 1.", {})], size=10)
+            f"Flooding margin, aluminum price and tube $/m move it ≤ {tiny:.2f}. Orange: the ratio rises above 1.", {})], size=10)
     return R + s.reqs
 
 
@@ -824,8 +855,9 @@ def s9():
         v = float(x.replace("$", "").replace("M", "").replace(",", "")) if x.endswith("M") else float(x.replace("$", "").replace(",", "")) / 1e6
         return f"{'−' if v < 0 else '+'}${abs(v):.0f}M"
     bp = BP["head"]
-    txt = [("Better design per class ", {"bold": True}),
-           (f"(low spin at 1 MW, high spin below): {money(plus(bp['NPV']))}, {bp['Probability NPV > 0 (Monte Carlo)']} odds. ", {}),
+    same = bp["NPV"] == HI["head"]["NPV"]
+    txt = ([("High spin is the better design in every class ", {"bold": True}), ("(hub sized per load). ", {})] if same else
+           [("Better design per class: ", {"bold": True}), (f"{money(plus(bp['NPV']))}, {bp['Probability NPV > 0 (Monte Carlo)']} odds. ", {})]) + [
            ("NPV = 0 (high spin) at ", {"bold": True}),
            (f"a {float(brk['Price discount at which NPV = 0']) * 100:.1f}% discount, {float(brk['Orbital compute deployed in 2030 (MW) for NPV = 0']):.0f} MW in 2030, "
             f"or ${brk['2030 launch price ($/kg) at which NPV = 0']}/kg launch in 2030. ", {}),
@@ -867,7 +899,7 @@ def s10():
     ics = TOML["company"]["incumbent_cost_share"]["base"]
     cc = [float(TWO[(d, 500, "stampede")]["vs_best_alternative"]) for d in ("high_spin", "low_spin")]
     s.text(f"{sid}_kn", 36, 244, 354, 30, [("Row 1 ", {"bold": True}), (f"uses the incumbent's price (cost ÷ {ics:g}, a {1 / ics * 100 - 100:.0f}% margin). "
-           f"Cost ÷ cost it is {cc[0]:.2f} / {cc[1]:.2f}; both fail either way at $500/kg.", {})], size=10, color_="DARK1")
+           f"Cost ÷ cost it is {cc[0]:.2f} / {cc[1]:.2f} at $500/kg.", {})], size=10, color_="DARK1")
     s.text(f"{sid}_vcap", 36, 276, 354, 18, [("Validate, cheapest first", {"bold": True})], size=11)
     tilt = lambda g: math.degrees(math.asin(g))  # noqa: E731
     steps = [f"Tilted rig\n{tilt(0.02):.0f}–{tilt(0.5):.0f}° tilt: 0.02–0.5 g", "Turntable\nCoriolis, start-up", "Parabolic flight\nreal low g",
@@ -887,7 +919,8 @@ def s10():
         ("Assumed, wide ranges: ", "structure and deployment mass (a top driver), pump, heat-pipe and optics costs, impact flux (run NASA ORDEM), "
          "market size and spin shares."),
         ("Untested: ", f"flooding and Bond-number limits under rotation, Coriolis, start-up, racks lining {float(TS[('stampede', 'spun_ts')]['vane_height_m']):.0f} m vane tips, "
-         "deploying 20–40 m vanes, servicing a spinning vehicle. Not compared: pumped two-phase loops, vapor-chamber panels."),
+         f"deploying the vanes on a {float(TS[('stampede', 'spun_ts')]['hub_radius_m']):g} m hub frame, "
+         "servicing a spinning vehicle. Not compared: pumped two-phase loops, vapor-chamber panels."),
         ("Backup deck slide 26 fixes: ", f"0.02–0.1 g holds only at {a['radius_m_for_0p02g_at_2rpm']:.1f}–{a['radius_m_for_0p1g_at_4rpm']:.1f} m radius (rim: "
          f"{a['rim_g_2rpm']:.2f}–{a['rim_g_4rpm']:.2f} g); ~270× is vs a grooved heat pipe ({b['ratio_vs_grooved'][0]:.0f}–{b['ratio_vs_grooved'][1]:.0f}×) "
          f"but {b['ratio_vs_lhp'][0]:.1f}–{b['ratio_vs_lhp'][1]:.1f}× a loop-heat-pipe wick; a ground turntable puts 1 g across the tube."),

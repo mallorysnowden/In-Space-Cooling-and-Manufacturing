@@ -262,8 +262,8 @@ def inertia_ratio(m_hub: float, m_rim: float, R: float, m_vanes: float, r0: floa
     return ia / it
 
 
-def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
-    """Spun thermosiphon, 28 Nov 2026 layout (best foot forward):
+def _spun_ts_at(case: Case, v, mode="direct", launch=None) -> dict:
+    """Spun thermosiphon at a fixed inboard (hub) radius ts.hub_radius_m; 28 Nov 2026 layout (best foot forward):
     * compute racks on the rim; in "direct" mode the chips' cold plates are the tube evaporators (no rim HX, no coolant run);
     * sealed tubes run rim -> hub in N radial vanes (planes containing the Sun-pointed spin axis) and radiate along their length;
     * hub radiator: each tube's inboard end feeds a short heat pipe that continues the vane into the hub (r < inboard end);
@@ -364,12 +364,16 @@ def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
                     nh3 = n * charge + (n * 0.02 if L_hp > 0 else 0.0)
                     m_rad = am * area_s + m_hubrad + nh3
                     r_in = r_hub - L_hp if L_hp > 0 else r_hub
-                    ir = inertia_ratio(m_veh - m_rim, m_rim, R, m_rad, r_in, R, H, H if direct else 0.0)
+                    # open truss frame that holds each vane's inboard edge off the hub core (r_core .. r_in, full vane height);
+                    # it grows with the hub radius, so a bigger wheel is not free. Counted with the hub for stability (conservative).
+                    r_core = v["hub.r_inner_m"]
+                    m_so = v["spin.standoff_kg_m2"] * N * H * max(r_in - r_core, 0.0)
+                    ir = inertia_ratio(m_veh - m_rim + m_so, m_rim, R, m_rad, r_in, R, H, H if direct else 0.0)
                     if ir < v["spin.min_inertia_ratio"]:
                         continue
-                    mass = dict(panels=am * area_s, hub_radiator=m_hubrad, ammonia=nh3)
+                    mass = dict(panels=am * area_s, hub_radiator=m_hubrad, ammonia=nh3, vane_standoffs=m_so)
                     cost = dict(tubes_and_fins=0.0, flight_qa=n * v["ts.flight_qa_usd_per_tube"],
-                                coating_structure=area_s * v["panel.coat_usd_m2"] + struct * v["panel.struct_usd_per_kg"])
+                                coating_structure=area_s * v["panel.coat_usd_m2"] + (struct + m_so) * v["panel.struct_usd_per_kg"])
                     raw_tube = (tkm * L + t * RHO_AL * (p - od) * l_c) * v["cost.al_usd_kg"] + charge * v["cost.nh3_usd_kg"]
                     unit_ind = raw_tube * v["cost.raw_conversion"] + L * v["cost.usd_per_tube_m"]     # industrial, ex coating
                     cost["tubes_and_fins"] = n * unit_ind
@@ -405,7 +409,9 @@ def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
                         cost["it_coolant_to_rim"] = it_lines * v["cost.al_usd_kg"] * v["cost.panel_index"]
                         cost["solar_for_pumps"] = p_extra * v["solar.usd_per_w"]
                     mean_r2 = (R ** 3 - r_in ** 3) / (3 * (R - r_in))
-                    I_eq = (m_veh - m_rim) * 2.0 ** 2 + m_rim * R ** 2 + m_rad * mean_r2 + (mass.get("rim_hx", 0.0) + it_fluid) * R ** 2
+                    so_r2 = (r_in ** 3 - r_core ** 3) / (3 * (r_in - r_core)) if r_in > r_core else 0.0
+                    I_eq = ((m_veh - m_rim) * 2.0 ** 2 + m_rim * R ** 2 + m_rad * mean_r2 + m_so * so_r2
+                            + (mass.get("rim_hx", 0.0) + it_fluid) * R ** 2)
                     mass["spin_propellant"] = v["spin.cycles"] * (I_eq * rpm * 2 * math.pi / 60 / R) / (v["spin.isp_s"] * 9.80665)
                     mass["spin_control"] = v["spin.control_frac"] * (m_veh + m_rad)
                     mass["despun_optics"] = case.fso_terminals * v["spin.fso_kg_per_terminal"]
@@ -417,7 +423,7 @@ def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
                                        areal_kg_m2=am, pump_kw=p_extra / 1e3, pump_frac=p_extra / Q, independent_units=n,
                                        n_tubes=n, kw_per_tube=q_t / 1e3, oversize=over, capacity_lost_eol=1 - 1 / over,
                                        n_vanes=N, vane_height_m=H, view_spoke=f_s, view_hub=f_h if L_hp > 0 else None,
-                                       hub_hp_len_m=L_hp, hub_inner_radius_m=r_in, hub_share=hub_kw / Q, inertia_ratio=ir,
+                                       hub_hp_len_m=L_hp, hub_inner_radius_m=r_in, hub_radius_m=r_hub, hub_share=hub_kw / Q, inertia_ratio=ir,
                                        compute_on_rim=on_rim, chips_are_evaporators=direct, rack_layout=layout if on_rim else "hub",
                                        rim_radius_m=R, rpm=rpm, a_evap_g=a_e / 9.80665, a_rim_g=a_rim / 9.80665,
                                        a_inner_g=spin.accel(rpm, r_hub) / 9.80665, flood_limited=a_fl >= a_bo,
@@ -427,6 +433,48 @@ def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
                                        + p * l_c * v["panel.coat_usd_m2"], mass=mass, cost=cost), v, case.q_design_kw, launch)
                     if best is None or res["usd_per_kw"] < best["usd_per_kw"]:
                         best = res
+    return best
+
+
+# Inboard (hub) radius grid. With ts.hub_radius_float = 1 the hub radius is chosen per case and launch price (best foot
+# forward), up to ts.hub_radius_max_m; with 0 the fixed ts.hub_radius_m is used.
+HUB_GRID = (1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 7.5, 9.0, 10.0, 11.0, 12.5, 15.0, 17.5, 20.0)
+_SPUN_CACHE: dict = {}
+
+
+def spun_ts(case: Case, v, mode="direct", launch=None) -> dict:
+    """Spun thermosiphon, best design over tube, pitch, fin, vane count and (if floating) the inboard hub radius.
+    Coarse pass over a few hub radii, then the grid neighbours of the best one (the cost curve is smooth and one-humped)."""
+    key = (case, mode, launch, tuple(sorted(v.items())))
+    if key in _SPUN_CACHE:
+        return _SPUN_CACHE[key]
+    if v.get("ts.hub_radius_float", 0) < 0.5:
+        best = _spun_ts_at(case, v, mode, launch)
+    else:
+        grid = [h for h in HUB_GRID if h <= v["ts.hub_radius_max_m"] + 1e-9]
+        done: dict = {}
+
+        def ev(h):
+            if h not in done:
+                done[h] = _spun_ts_at(case, {**v, "ts.hub_radius_m": h}, mode, launch)
+            return done[h]
+
+        for h in grid[::3] + [grid[-1]]:
+            ev(h)
+        while True:
+            ok = {h: r for h, r in done.items() if r is not None}
+            if not ok:
+                break
+            hb = min(ok, key=lambda h: ok[h]["usd_per_kw"])
+            i = grid.index(hb)
+            nxt = [grid[j] for j in (i - 1, i + 1) if 0 <= j < len(grid) and grid[j] not in done]
+            if not nxt:
+                break
+            for h in nxt:
+                ev(h)
+        ok = {h: r for h, r in done.items() if r is not None}
+        best = min(ok.values(), key=lambda r: r["usd_per_kw"]) if ok else None
+    _SPUN_CACHE[key] = best
     return best
 
 

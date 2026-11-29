@@ -12,15 +12,15 @@
 
 | Metric | Value |
 |---|---|
-| NPV | -$38.0M |
-| IRR | 3% |
-| Probability NPV > 0 (Monte Carlo) | 36% |
-| Peak cash need | $187.7M |
+| NPV | -$34.5M |
+| IRR | 4% |
+| Probability NPV > 0 (Monte Carlo) | 37% |
+| Peak cash need | $186.0M |
 | Cash breakeven year | 15 |
-| Revenue in final year | $325.3M |
+| Revenue in final year | $330.5M |
 | NOAK reached in year | 11 |
-| Extra cost paid while learning (FOAK to NOAK) | $88.1M |
-| NPV if costs started at NOAK (no learning period) | -$4.9M |
+| Extra cost paid while learning (FOAK to NOAK) | $88.5M |
+| NPV if costs started at NOAK (no learning period) | -$1.2M |
 
 ## Customer cost vs BAU
 
@@ -31,7 +31,7 @@
 | Spun thermosiphon at our price | $947 | 1.00x |
 | Pumped NH3 loop (incumbent) | $1,115 | 1.18x |
 | Loop heat pipes | $1,723 | 1.82x |
-| Spun thermosiphon if priced at NOAK cost | $1,070 | 1.13x |
+| Spun thermosiphon if priced at NOAK cost | $1,048 | 1.11x |
 
 Installed cost incl. launch at $500/kg, annualized over 5 years. At this launch price the value-based price is below our NOAK cost, so this class is NOT served.
 
@@ -52,45 +52,45 @@ Cost multiplier vs the incumbent's cost for each component (1.00 = incumbent).
 
 | Component | FOAK | NOAK |
 |---|---|---|
-| hardware | 2.81 | 0.64 |
-| qa | 2.81 | 0.64 |
-| integration | 1.88 | 0.64 |
+| hardware | 2.87 | 0.65 |
+| qa | 2.87 | 0.65 |
+| integration | 1.92 | 0.65 |
 
 ## Cash flow
 
 | Year | Phase | Revenue | Gross profit | Operating cost | EBIT | Cumulative | Cost vs incumbent |
 |---|---|---|---|---|---|---|---|
-| 1 | R&D | $0 | $0 | $12.0M | -$12.0M | -$12.0M | 2.76 |
-| 2 | R&D | $0 | $0 | $12.0M | -$12.0M | -$24.0M | 2.76 |
-| 3 | R&D | $0 | $0 | $20.0M | -$20.0M | -$44.0M | 2.76 |
-| 4 | commercial | $0 | $0 | $8.0M | -$8.0M | -$52.0M | 2.76 |
-| 5 | commercial | $0 | $0 | $8.0M | -$8.0M | -$60.0M | 2.76 |
-| 6 | commercial | $0 | $0 | $8.0M | -$8.0M | -$68.0M | 2.76 |
-| 7 | commercial | $0 | $0 | $8.0M | -$8.0M | -$76.0M | 2.76 |
-| 8 | commercial | $0 | $0 | $8.0M | -$8.0M | -$84.0M | 2.76 |
-| 9 | commercial | $0 | $0 | $8.0M | -$8.0M | -$92.0M | 2.76 |
-| 10 | commercial | $20.6M | -$64.4M | $8.0M | -$72.4M | -$164.4M | 2.76 |
-| 11 | commercial | $65.3M | -$15.2M | $8.0M | -$23.2M | -$187.7M | 0.89 |
-| 12 | commercial | $102.9M | $21.9M | $8.0M | $13.9M | -$173.8M | 0.64 |
-| 13 | commercial | $157.7M | $44.3M | $8.0M | $36.3M | -$137.5M | 0.64 |
-| 14 | commercial | $237.1M | $78.2M | $8.0M | $70.2M | -$67.2M | 0.64 |
-| 15 | commercial | $325.3M | $119.3M | $8.0M | $111.3M | $44.1M | 0.64 |
+| 1 | R&D | $0 | $0 | $12.0M | -$12.0M | -$12.0M | 2.82 |
+| 2 | R&D | $0 | $0 | $12.0M | -$12.0M | -$24.0M | 2.82 |
+| 3 | R&D | $0 | $0 | $20.0M | -$20.0M | -$44.0M | 2.82 |
+| 4 | commercial | $0 | $0 | $8.0M | -$8.0M | -$52.0M | 2.82 |
+| 5 | commercial | $0 | $0 | $8.0M | -$8.0M | -$60.0M | 2.82 |
+| 6 | commercial | $0 | $0 | $8.0M | -$8.0M | -$68.0M | 2.82 |
+| 7 | commercial | $0 | $0 | $8.0M | -$8.0M | -$76.0M | 2.82 |
+| 8 | commercial | $0 | $0 | $8.0M | -$8.0M | -$84.0M | 2.82 |
+| 9 | commercial | $0 | $0 | $8.0M | -$8.0M | -$92.0M | 2.82 |
+| 10 | commercial | $20.7M | -$64.6M | $8.0M | -$72.6M | -$164.6M | 2.82 |
+| 11 | commercial | $68.1M | -$13.4M | $8.0M | -$21.4M | -$186.0M | 0.91 |
+| 12 | commercial | $106.2M | $24.2M | $8.0M | $16.2M | -$169.8M | 0.65 |
+| 13 | commercial | $161.7M | $46.9M | $8.0M | $38.9M | -$130.9M | 0.65 |
+| 14 | commercial | $241.8M | $81.1M | $8.0M | $73.1M | -$57.8M | 0.65 |
+| 15 | commercial | $330.5M | $122.1M | $8.0M | $114.1M | $56.3M | 0.65 |
 
 Revenue in the final year by stream:
 
-- MW class (Stampede-like): $159.8M (49%)
-- 500 kW class (next-generation satellite): $122.3M (38%)
-- Rack class (Suncatcher-like): $43.1M (13%)
+- MW class (Stampede-like): $164.8M (50%)
+- 500 kW class (next-generation satellite): $122.3M (37%)
+- Rack class (Suncatcher-like): $43.4M (13%)
 
 ## Break-evens
 
 | Question | Answer | Base input |
 |---|---|---|
-| Price discount at which NPV = 0 | 0.114 | 0.15 |
+| Price discount at which NPV = 0 | 0.111 | 0.15 |
 | Orbital compute deployed in 2030 (MW) for NPV = 0 | no crossing in range | 80 |
 | Spin-compatible share of MW-class vehicles for NPV = 0 | no crossing in range | 0.6 |
-| 2030 launch price ($/kg) at which NPV = 0 | 640 | 800 |
-| Launch price ($/kg) above which the MW-class spun thermosiphon (at NOAK cost) stops beating the best alternative | 642 | 500 |
+| 2030 launch price ($/kg) at which NPV = 0 | 619 | 800 |
+| Launch price ($/kg) above which the MW-class spun thermosiphon (at NOAK cost) stops beating the best alternative | 754 | 500 |
 
 ## Sensitivity (one input at a time)
 
@@ -98,21 +98,21 @@ Revenue in the final year by stream:
 
 | Input | Low | NPV at low | High | NPV at high |
 |---|---|---|---|---|
-| `trade.pl_extra` | 122 | -$66.8M | 1,217 | $196.9M |
-| `company.price_discount` | 0.05 | $74.0M | 0.3 | -$76.8M |
-| `launch.usd_per_kg_2030` | 300 | $49.4M | 2,000 | -$92.8M |
-| `trade.pl_cost_mid` | 826 | -$55.1M | 1,908 | $79.7M |
-| `trade.pl_cost_mw` | 730 | -$60.5M | 1,460 | $66.5M |
-| `launch.decline` | 0.05 | -$76.8M | 0.25 | $19.1M |
-| `trade.lhp_cost` | 1,435 | -$77.0M | 7,651 | $4.1M |
-| `trade.ours_extra_rack` | 883 | $19.9M | 4,906 | -$49.2M |
-| `trade.ours_extra_mid` | 198 | $3.2M | 993 | -$55.1M |
-| `company.commercial_opex` | 4,000,000 | -$17.5M | 15,000,000 | -$73.8M |
-| `trade.ours_kg_mw` | 6.23 | -$5.3M | 8.35 | -$57.5M |
-| `company.rd_opex` | 6,000,000 | -$23.1M | 25,000,000 | -$70.3M |
-| `learning.noak_experience` | 50 | -$25.9M | 300 | -$72.2M |
-| `odc.growth` | 0.2 | -$78.6M | 0.6 | -$33.6M |
-| `trade.ours_cost_mid` | 451 | -$9.9M | 813 | -$50.8M |
+| `trade.pl_extra` | 122 | -$65.3M | 1,217 | $203.2M |
+| `company.price_discount` | 0.05 | $70.9M | 0.3 | -$76.8M |
+| `launch.usd_per_kg_2030` | 300 | $51.3M | 2,000 | -$92.7M |
+| `trade.pl_cost_mid` | 826 | -$51.5M | 1,908 | $83.3M |
+| `trade.pl_cost_mw` | 730 | -$59.2M | 1,460 | $72.3M |
+| `launch.decline` | 0.05 | -$76.8M | 0.25 | $33.4M |
+| `trade.lhp_cost` | 1,435 | -$74.3M | 7,651 | $7.8M |
+| `trade.ours_extra_rack` | 883 | $23.6M | 4,904 | -$46.0M |
+| `trade.ours_extra_mid` | 198 | $6.7M | 993 | -$51.5M |
+| `trade.ours_kg_mw` | 6.05 | $1.7M | 8.12 | -$55.7M |
+| `trade.ours_cost_mw` | 481 | -$5.0M | 867 | -$61.4M |
+| `company.commercial_opex` | 4,000,000 | -$14.1M | 15,000,000 | -$70.4M |
+| `odc.growth` | 0.2 | -$77.7M | 0.6 | -$27.0M |
+| `company.rd_opex` | 6,000,000 | -$19.6M | 25,000,000 | -$66.9M |
+| `learning.noak_experience` | 50 | -$22.4M | 300 | -$69.0M |
 
 ## Monte Carlo
 
@@ -120,7 +120,7 @@ Revenue in the final year by stream:
 
 | P10 | P50 | P90 | P(NPV > 0) |
 |---|---|---|---|
-| -$124.0M | -$48.6M | $235.0M | 36% |
+| -$120.8M | -$45.0M | $244.5M | 37% |
 
 ![Monte Carlo](monte_carlo.png)
 
@@ -128,11 +128,11 @@ Revenue in the final year by stream:
 
 | Metric | Value | Threshold | Passes |
 |---|---|---|---|
-| MW class: our installed cost at NOAK / best non-spun alternative | 0.96 x (<=0.85 to pass) | 0.85 | no |
-| MW class: NOAK product cost / pumped-loop cost | 0.64 x (<=0.70 to pass) | 0.70 | yes |
+| MW class: our installed cost at NOAK / best non-spun alternative | 0.94 x (<=0.85 to pass) | 0.85 | no |
+| MW class: NOAK product cost / pumped-loop cost | 0.65 x (<=0.70 to pass) | 0.70 | yes |
 | Spin-compatible share of orbital compute (kW-weighted) | 0.29 fraction | 0.25 | yes |
 | Revenue at full scale vs big-enough line | 0.33 x | 1.00 | no |
-| Probability NPV > 0 | 36% | 50% | no |
+| Probability NPV > 0 | 37% | 50% | no |
 
 ## Scorecard
 

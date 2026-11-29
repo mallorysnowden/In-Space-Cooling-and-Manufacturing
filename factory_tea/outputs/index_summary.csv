@@ -3,4 +3,4 @@ icebank,"sealed unit (80 x 1.9 mm 6061-T6 x 12 m, 25 m2 wound fins)",64554,147.9
 wells,"well string (3,000 m L80 136 x 6 mm in 250 x 12 m segments)",50,100065.28,205989.5,2.06,2.16,2.04,2.18,2.69,4.69,2.57,n/a
 permafrost,"thermopile unit (6061-T6 80 x 3 mm, 12 m evaporator + 3 m riser, 6 m2 radiator, 2 segments)",1000,178.8,528.59,2.96,5.42,2.25,10.78,13.59,19.18,3.7,toll
 glacier,1 km unit (84 x 12 m 6061-T6 80 x 3.5 mm segments + 10 m2 condenser),1000,12078.04,19544.56,1.62,2.16,1.59,1.67,4.07,6.56,2.02,toll
-space,tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.1 m2 x 0.3 mm fin),50000,17.11,329.81,19.28,22.78,17.61,19.58,93.25,186.78,24.1,toll
+space,tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.3 m2 x 0.3 mm fin),50000,18.01,345.48,19.19,22.51,17.6,19.47,89.59,178.44,23.98,toll

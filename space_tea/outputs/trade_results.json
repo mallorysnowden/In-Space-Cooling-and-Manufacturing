@@ -1,8 +1,8 @@
 {
  "ratio_ts_vs_best_alternative": {
-  "suncatcher": 0.937,
-  "mid500": 0.837,
-  "stampede": 1.139
+  "suncatcher": 0.938,
+  "mid500": 0.841,
+  "stampede": 0.846
  },
  "slide26_checks": {
   "a": {
@@ -28,7 +28,7 @@
     3.225938890377328
    ],
    "verdict": "Holds against an axially grooved heat pipe (168-672x at 2-4 rpm), but a loop heat pipe's sintered wick already gives ~17 kPa, so the spun tube is only 0.8-3.2x an LHP. Pressure head is not what limits a spun tube: counter-current flooding is. 30 m tubes also do not fit any fairing (Starship extended volume <= 22 m), so they would need an on-orbit joint.",
-   "design_note": "Our 1 MW design uses 19.1 mm x 11.9 m tubes at 0.69 kW each; flooding sets the spin at 3.7 rpm (0.20 g at the evaporator, 0.031 g at the inboard end)."
+   "design_note": "Our 1 MW design uses 19.1 mm x 11.9 m tubes at 1.10 kW each; flooding sets the spin at 3.8 rpm (0.32 g at the evaporator, 0.146 g at the inboard end)."
   },
   "c": {
    "claim": "First test: finned thermosiphon on a turntable, 0.02-0.2 g",
@@ -77,36 +77,36 @@
    "design_pressure_note": "NH3 saturation at 85 degC non-operating hot case; wall = P D / (2 x 43 MPa), min 1.0 mm"
   },
   "layout": {
-   "n_vanes": 6,
-   "vane_height_m": 24.2,
-   "view_to_space_spoke": 0.625,
+   "n_vanes": 3,
+   "vane_height_m": 36.6,
+   "view_to_space_spoke": 0.878,
    "hub_share_of_heat": 0.0,
-   "inertia_ratio": 1.2,
+   "inertia_ratio": 1.25,
    "compute": "racks on the rim"
   },
   "panel": {
    "fin_alloy": "6061-T6 sheet",
    "fin_thickness_mm": 0.3,
-   "tube_pitch_m": 0.1,
+   "tube_pitch_m": 0.12,
    "joining": "laser seam weld of the 0.3 mm fin sheet to an extruded integral tube saddle/flange (factory; 0.3 mm is below the ~0.5-1 mm FSW floor, per factory_tea)",
    "coating": "AZ-93-class white, both faces",
    "radiating_sides": 2,
-   "panel_kg_per_m2_planform": 4.39,
-   "planform_m2_per_tube": 1.07
+   "panel_kg_per_m2_planform": 4.0,
+   "planform_m2_per_tube": 1.284
   },
   "fluid": {
    "name": "ammonia 99.999%",
    "charge_g_per_tube": 98.0
   },
   "counts": {
-   "kw_per_tube": 0.693,
-   "tubes_per_mw": 1448,
-   "tube_kg_per_mw": 3252,
-   "panel_m2_planform_per_mw": 1549,
+   "kw_per_tube": 1.102,
+   "tubes_per_mw": 911,
+   "tube_kg_per_mw": 2046,
+   "panel_m2_planform_per_mw": 1170,
    "tubes_per_case": {
     "suncatcher": 84,
     "mid500": 386,
-    "stampede": 1448
+    "stampede": 911
    },
    "mid500_check": {
     "n_tubes": 386,
@@ -186,10 +186,10 @@
     "t_rad_mean_c": 67.5,
     "q_w_m2": 927.1621,
     "areal_kg_m2": 3.9967,
-    "kg_per_kw": 5.6549,
-    "total_kg": 565.4925,
-    "hw_usd_per_kw": 2558.2856,
-    "usd_per_kw": 5385.748,
+    "kg_per_kw": 5.6597,
+    "total_kg": 565.9662,
+    "hw_usd_per_kw": 2559.4196,
+    "usd_per_kw": 5389.2508,
     "pump_kw": 0.0,
     "pump_frac": 0.0,
     "independent_units": 84.0,
@@ -202,26 +202,27 @@
     "t_sat_c": 68.5,
     "n_tubes": 84.0,
     "kw_per_tube": 1.2011,
-    "rpm": 5.1485,
-    "rim_radius_m": 13.9,
+    "rpm": 5.3605,
+    "rim_radius_m": 12.9,
     "a_evap_g": 0.3824,
-    "a_rim_g": 0.412,
-    "a_inner_g": 0.0593,
-    "coriolis_ratio": 0.0663,
-    "centrifugal_head_kpa": 14.5845,
+    "a_rim_g": 0.4145,
+    "a_inner_g": 0.0321,
+    "coriolis_ratio": 0.069,
+    "centrifugal_head_kpa": 13.8214,
     "q_abs_w_m2": 70.6344,
     "usd_per_tube_flight": 343.9338,
     "rack_layout": "tips",
     "n_vanes": 3.0,
     "vane_height_m": 3.36,
-    "view_spoke": 0.96,
+    "view_spoke": 0.9621,
     "view_hub": null,
     "area_spoke_m2": 107.856,
     "area_hub_m2": 0.0,
     "hub_hp_len_m": 0.0,
     "hub_share": 0.0,
     "t_hub_c": 64.0,
-    "inertia_ratio": 1.9538
+    "inertia_ratio": 1.946,
+    "hub_radius_m": 1.0
    }
   },
   "mid500": {
@@ -276,10 +277,10 @@
     "t_rad_mean_c": 67.5,
     "q_w_m2": 807.0634,
     "areal_kg_m2": 3.6077,
-    "kg_per_kw": 5.3198,
-    "total_kg": 2659.8831,
-    "hw_usd_per_kw": 968.6611,
-    "usd_per_kw": 3628.5443,
+    "kg_per_kw": 5.3458,
+    "total_kg": 2672.9115,
+    "hw_usd_per_kw": 972.5694,
+    "usd_per_kw": 3645.4809,
     "pump_kw": 0.0,
     "pump_frac": 0.0,
     "independent_units": 386.0,
@@ -311,7 +312,8 @@
     "hub_hp_len_m": 0.0,
     "hub_share": 0.0,
     "t_hub_c": 64.0,
-    "inertia_ratio": 1.3941
+    "inertia_ratio": 1.394,
+    "hub_radius_m": 2.0
    }
   },
   "stampede": {
@@ -362,46 +364,47 @@
    "spun_ts": {
     "arch": "spun_ts",
     "mode": "direct",
-    "area_m2": 1549.36,
+    "area_m2": 1169.724,
     "t_rad_mean_c": 67.5,
-    "q_w_m2": 645.4278,
-    "areal_kg_m2": 4.3856,
-    "kg_per_kw": 7.6846,
-    "total_kg": 7684.6125,
-    "hw_usd_per_kw": 958.8202,
-    "usd_per_kw": 4801.1265,
+    "q_w_m2": 854.9025,
+    "areal_kg_m2": 3.9967,
+    "kg_per_kw": 5.6781,
+    "total_kg": 5678.0697,
+    "hw_usd_per_kw": 726.9212,
+    "usd_per_kw": 3565.9561,
     "pump_kw": 0.0,
     "pump_frac": 0.0,
-    "independent_units": 1448.0,
-    "capacity_lost_eol": 0.0038,
-    "pitch_m": 0.1,
+    "independent_units": 911.0,
+    "capacity_lost_eol": 0.0042,
+    "pitch_m": 0.12,
     "fin_mm": 0.3,
     "tube_od_mm": 19.05,
     "wall_mm": 1.25,
     "tube_id_mm": 16.55,
     "t_sat_c": 68.5,
-    "n_tubes": 1448.0,
-    "kw_per_tube": 0.6932,
-    "rpm": 3.6968,
-    "rim_radius_m": 13.9,
-    "a_evap_g": 0.1971,
-    "a_rim_g": 0.2124,
-    "a_inner_g": 0.0306,
-    "coriolis_ratio": 0.0533,
-    "centrifugal_head_kpa": 7.5191,
+    "n_tubes": 911.0,
+    "kw_per_tube": 1.1024,
+    "rpm": 3.8046,
+    "rim_radius_m": 20.9,
+    "a_evap_g": 0.3221,
+    "a_rim_g": 0.3383,
+    "a_inner_g": 0.1457,
+    "coriolis_ratio": 0.0534,
+    "centrifugal_head_kpa": 14.9765,
     "q_abs_w_m2": 72.1263,
-    "usd_per_tube_flight": 329.7157,
+    "usd_per_tube_flight": 343.9338,
     "rack_layout": "tips",
-    "n_vanes": 6.0,
-    "vane_height_m": 24.2333,
-    "view_spoke": 0.6247,
+    "n_vanes": 3.0,
+    "vane_height_m": 36.6,
+    "view_spoke": 0.8784,
     "view_hub": null,
-    "area_spoke_m2": 1549.36,
+    "area_spoke_m2": 1169.724,
     "area_hub_m2": 0.0,
     "hub_hp_len_m": 0.0,
     "hub_share": 0.0,
     "t_hub_c": 64.0,
-    "inertia_ratio": 1.2002
+    "inertia_ratio": 1.2538,
+    "hub_radius_m": 9.0
    }
   }
  }

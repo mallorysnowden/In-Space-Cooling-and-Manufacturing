@@ -29,6 +29,7 @@ TWO = {(r["design"], int(r["launch_usd_per_kg"]), r["case"]): r for r in rows("t
 SWEEP = {(int(r["launch_usd_per_kg"]), r["case"]): r for r in rows("launch_sweep.csv")}
 SCEN = rows("scenarios.csv")
 KEYS = ("suncatcher", "mid500", "stampede")
+LBLS = {"suncatcher": "100 kW", "mid500": "500 kW", "stampede": "1 MW"}
 
 
 def head(path):
@@ -140,11 +141,27 @@ base = {r["case"]: float(r["ts_vs_best_alternative"]) for r in SCEN if r["scenar
 rpms_hi = [float(TWO[("high_spin", L, c)]["rpm"]) for L in (100, 200, 500, 3600) for c in KEYS]
 rpms_lo = [float(TWO[("low_spin", L, c)]["rpm"]) for L in (100, 200, 500, 3600) for c in KEYS]
 best100 = [min(ratio("high_spin", 100, c), ratio("low_spin", 100, c)) for c in KEYS]
+HUB_HI = {c: float(TWO[("high_spin", 500, c)]["inboard_radius_m"]) for c in KEYS}
+HUB_LO = {c: float(TWO[("low_spin", 500, c)]["inboard_radius_m"]) for c in KEYS}
+HIGH_EVERYWHERE = all(ratio("high_spin", 500, c) <= ratio("low_spin", 500, c) for c in KEYS)
+
+
+def hubtxt(x, rounded):
+    return f"{r2(x):g}" if rounded else f"{x:g}"
+
+
+def hub_rim(r, rounded):
+    """'9 / 20.9 m' (hub / rim radius)."""
+    hb, rim = float(r["inboard_radius_m"]), float(r["rim_radius_m"])
+    return f"{hubtxt(hb, rounded)} / {length(rim, rounded).replace('~', '').replace(' m', '')} m" if rounded else f"{hb:g} / {rim:.1f} m"
 
 
 def spc1(rounded):
     R = []
-    R += set_text("spc1_title", [("At Starship-era prices a spun thermosiphon wins all three cases; 500 kW is its sweet spot", False)], 26)
+    wins500 = [c for c in KEYS if ratio("high_spin", 500, c) < 1]
+    tail = " and ".join(LBLS[c] for c in wins500)
+    tail = "and at $500/kg" if len(wins500) == len(KEYS) else f"and {tail} at $500/kg"
+    R += set_text("spc1_title", [(f"A spun thermosiphon wins all three loads at Starship prices {tail}", False)], 26)
     R += set_text("spc1_cap2", [("500 kW: installed $/kW including launch at $200/kg", True)], 12)
     sw = SWEEP[(200, "mid500")]
     pl, lh, hi = float(sw["pumped_loop_usd_per_kw"]), float(sw["lhp_usd_per_kw"]), float(TWO[("high_spin", 200, "mid500")]["installed_usd_per_kw"])
@@ -166,7 +183,8 @@ def spc1(rounded):
             R += cell("spc1_tab", i, j, f"{a:.2f} / {b:.2f}", align="END")
             R.append(fill("spc1_tab", i, j, "ACCENT4" if min(a, b) < 1 else "LIGHT1"))
     tubes = int(h5["tubes_per_mw"])
-    R += set_text("spc1_r1", [("Cheapest hardware, and lighter at 500 kW: ", True),
+    light1 = float(h1["kg_per_kw"]) < float(TS[("stampede", "pumped_loop")]["kg_per_kw"])
+    R += set_text("spc1_r1", [("Cheapest hardware, and lighter at 500 kW" + (" and 1 MW: " if light1 else ": "), True),
                               (f"{usd(float(ts5['hw_usd_per_kw']), rounded)}/kW vs {usd(float(pl5['hw_usd_per_kw']), rounded)} for a pumped loop; "
                                f"{float(ts5['kg_per_kw']):.1f} vs {float(pl5['kg_per_kw']):.1f} kg/kW. Racks sit on the rim, so the chips boil the ammonia.", False)], 12)
     # Tube counts as a range over the 500 kW and 1 MW designs (both spin rates), per Mallory's rule.
@@ -181,12 +199,13 @@ def spc1(rounded):
     R += set_text("spc1_r3", [("Spin tax: ", True),
                               (f"despinning four optical terminals (~$200k per satellite) cuts the 100 kW case's saving from "
                                f"~{(1 - nodes['suncatcher']) * 100:.0f}% to ~{(1 - base['suncatcher']) * 100:.0f}% at $500/kg. "
-                               "Stable spin caps vane height, which hurts most at 1 MW.", False)], 12)
+                               f"At 1 MW a {hubtxt(HUB_HI['stampede'], rounded)} m hub lets {int(h1['n_vanes'])} tall vanes stay spin-stable.", False)], 12)
     hr = f"{float(f'{min(rpms_hi):.1g}'):g}–{float(f'{max(rpms_hi):.1g}'):g} rpm" if rounded else f"{min(rpms_hi):.1f}–{max(rpms_hi):.1f} rpm"
     lr = "2 rpm" if rounded else f"{min(rpms_lo):.1f}–{max(rpms_lo):.1f} rpm"
     R += set_text("spc1_foot", [("Own analysis (space_tea): chips cooled directly at 70/60 °C; racks on the rim, spokes only, vanes set by stable spin; "
                                  "NOAK costs, P90 micrometeoroid margin, 5-yr life. "
-                                 f"High spin {hr}, {length(13.9, rounded)} rim; low spin {lr}, {length(16.9, rounded)} rim. "
+                                 f"Hub radius optimized per load: high spin {hr}, hub {hubtxt(min(HUB_HI.values()), rounded)}–{hubtxt(max(HUB_HI.values()), rounded)} m; "
+                                 f"low spin {lr}, hub {hubtxt(min(HUB_LO.values()), rounded)}–{hubtxt(max(HUB_LO.values()), rounded)} m. "
                                  "Loads like Google Suncatcher (100 kW), past SpaceX Starmind AI1 (500 kW), Cowboy Space Stampede (1 MW). "
                                  f"Falcon 9 ~{'$3,500' if rounded else '$3,600'}/kg (TechCrunch).", False)], 9, color="ACCENT3")
     return R
@@ -197,14 +216,17 @@ def spc2(rounded):
     seg = "~10 m" if rounded else "12 m"
     lo_rpm, hi_rpm = min(rpms_lo + rpms_hi), max(rpms_lo + rpms_hi)
     span = f"{float(f'{lo_rpm:.1g}'):g}–{float(f'{hi_rpm:.1g}'):g} rpm"
-    R += set_text("spc2_title", [(f"Modeled {seg} ammonia tubes work at {span}; mixing both spin designs pays back ({npv(BP['NPV'], rounded)} NPV)", False)], 26)
+    if HIGH_EVERYWHERE:
+        ttl = f"{seg[0].upper()+seg[1:]} ammonia tubes work at {span}; with the hub sized per load, high spin pays back ({npv(HI['NPV'], rounded)} NPV)"
+    else:
+        ttl = f"Modeled {seg} ammonia tubes work at {span}; mixing both spin designs pays back ({npv(BP['NPV'], rounded)} NPV)"
+    R += set_text("spc2_title", [(ttl, False)], 26)
     R.append({"insertTableRows": {"tableObjectId": "spc2_cmp", "cellLocation": {"rowIndex": 5, "columnIndex": 0}, "insertBelow": True, "number": 1}})
     tab = "spc2_cmp"
     def g(r):
         return f"{int(r['n_vanes'])} × {length(float(r['vane_height_m']), rounded).replace('~', '').replace(' m', '')} m; {float(r['view_spoke']):.2f}"
     body = [
-        ("Spin, rim radius", f"{rpm(float(h1['rpm']), rounded)}, {length(float(h1['rim_radius_m']), rounded)}",
-         f"{rpm(float(l1['rpm']), rounded)}, {length(float(l1['rim_radius_m']), rounded)}"),
+        ("Spin; hub / rim radius", f"{rpm(float(h1['rpm']), rounded)}; {hub_rim(h1, rounded)}", f"{rpm(float(l1['rpm']), rounded)}; {hub_rim(l1, rounded)}"),
         ("Vanes × height; view", g(h1), g(l1)),
         ("Tube, kW per tube", f"{mm(float(h1['tube_od_mm']), rounded).replace('19.05', '19').replace('25.4', '25')}, {float(h1['kw_per_tube']):.1f} kW",
          f"{mm(float(l1['tube_od_mm']), rounded).replace('19.05', '19').replace('25.4', '25')}, {float(l1['kw_per_tube']):.1f} kW"),
@@ -233,17 +255,23 @@ def spc2(rounded):
               "fields": "tableCellBackgroundFill.solidFill.color"}})
     R.append({"updateTableRowProperties": {"objectId": tab, "rowIndices": list(range(9)), "tableRowProperties": {
         "minRowHeight": {"magnitude": 22 * E, "unit": "EMU"}}, "fields": "minRowHeight"}})
-    R += set_text("spc2_tp", [("Both bounds beat the incumbent at Starship prices. ", True),
-                              (f"Alone, high spin breaks even ({npv(HI['NPV'], rounded)}, {HI['Probability NPV > 0 (Monte Carlo)']}) and low spin loses "
-                               f"({npv(LO['NPV'], rounded)}); each where cheaper: {npv(BP['NPV'], rounded)}, {BP['Probability NPV > 0 (Monte Carlo)']}.", False)], 11)
+    if HIGH_EVERYWHERE:
+        R += set_text("spc2_tp", [("High spin is cheaper at every load. ", True),
+                                  (f"Its NPV is {npv(HI['NPV'], rounded)} ({HI['Probability NPV > 0 (Monte Carlo)']} chance > 0); low spin, which keeps the "
+                                   f"whole tube ≤ 0.1 g, loses ({npv(LO['NPV'], rounded)}). A bigger hub mainly helps 1 MW.", False)], 11)
+    else:
+        R += set_text("spc2_tp", [("Both bounds beat the incumbent at Starship prices. ", True),
+                                  (f"Alone, high spin {npv(HI['NPV'], rounded)} ({HI['Probability NPV > 0 (Monte Carlo)']}) and low spin "
+                                   f"{npv(LO['NPV'], rounded)}; each where cheaper: {npv(BP['NPV'], rounded)}, {BP['Probability NPV > 0 (Monte Carlo)']}.", False)], 11)
     bore = "~15 mm" if rounded else f"{float(ts5['tube_id_mm']):.1f} mm"
     pred = float(ts5["kw_per_tube"]) / 0.6
     R += set_text("spc2_kt", [("Kill if ", True),
                               (f"a spun rig floods below ~1 kW per {bore} tube at {float(ts5['a_evap_g']):.2f} g (half the predicted "
                                f"{'~' + str(round(pred)) if rounded else f'{pred:.1f}'} kW), or if under a quarter of orbital compute can spin", False)], 11)
     head_kpa = float(ts5["centrifugal_head_kpa"])
-    R += set_text("spc2_foot", [("Own analysis (space_tea, tea/space_radiators). Low spin keeps the whole spoke ≤ 0.1 g with a 5 m inboard end and "
-                                 f"{'25' if rounded else '25.4'} mm tubes; its larger rim keeps taller vanes stable, so it wins at 1 MW. Flooding: Kutateladze and "
+    R += set_text("spc2_foot", [("Own analysis (space_tea, tea/space_radiators). Hub radius optimized per load and launch price (1 MW: "
+                                 f"{hubtxt(HUB_HI['stampede'], rounded)} m high spin, {hubtxt(HUB_LO['stampede'], rounded)} m low spin); low spin keeps the whole "
+                                 f"spoke ≤ 0.1 g with {'25' if rounded else '25.4'} mm tubes. Flooding: Kutateladze and "
                                  f"Wallis correlations with g → ω²r, at 60% of the limit. Pumping head from spin ~{head_kpa:.0f} kPa, never binds. "
                                  f"{seg.replace('~', '~')} sealed tubes fit Starship and New Glenn fairings. Market: ABI Research (1.54 GW in orbit by 2035).", False)],
                          9, color="ACCENT3")
@@ -282,9 +310,9 @@ def span_rpm():
 def v2i2():
     R = []
     tab = "v2i2_tab"
-    R += set_text("v2i2_title", [("Two spin rates bound the design; using each where it is cheaper pays back", False)], 26)
-    body = [("Spin, rim radius", f"{rpm(float(h1['rpm']), True)}, {length(float(h1['rim_radius_m']), True)}",
-             f"{rpm(float(l1['rpm']), True)}, {length(float(l1['rim_radius_m']), True)}"),
+    R += set_text("v2i2_title", [("With the hub sized per load, high spin beats low spin at every size and pays back" if HIGH_EVERYWHERE else
+                                  "Two spin rates bound the design; using each where it is cheaper pays back", False)], 26)
+    body = [("Spin; hub / rim radius", f"{rpm(float(h1['rpm']), True)}; {hub_rim(h1, True)}", f"{rpm(float(l1['rpm']), True)}; {hub_rim(l1, True)}"),
             ("Mass", f"{float(h1['kg_per_kw']):.1f} kg/kW", f"{float(l1['kg_per_kw']):.1f} kg/kW"),
             ("÷ best alt., 1 MW, $100 / $500 per kg", f"{ratio('high_spin', 100, 'stampede'):.2f} / {ratio('high_spin', 500, 'stampede'):.2f}",
              f"{ratio('low_spin', 100, 'stampede'):.2f} / {ratio('low_spin', 500, 'stampede'):.2f}"),
@@ -306,11 +334,13 @@ def v2i2():
     R[-2]["updateTextStyle"]["style"]["foregroundColor"] = {"opaqueColor": {"themeColor": "DARK1"}}
     R += set_text("v2i2_band", [("Mass: ", True),
                                 (f"at 500 kW the thermosiphon is lighter than a pumped loop ({float(ts5['kg_per_kw']):.1f} vs {float(pl5['kg_per_kw']):.1f} kg/kW; heat pipes "
-                                 f"{float(lh5['kg_per_kw']):.1f}). At 1 MW stable spin caps vane height, so vanes shade each other and it is heavier "
-                                 f"({float(l1['kg_per_kw']):.1f}–{float(h1['kg_per_kw']):.1f} vs {float(TS[('stampede', 'pumped_loop')]['kg_per_kw']):.1f}). "
+                                 f"{float(lh5['kg_per_kw']):.1f}). At 1 MW a ~{hubtxt(HUB_HI['stampede'], True)} m hub lets {int(h1['n_vanes'])} tall vanes see "
+                                 f"{float(h1['view_spoke']) * 100:.0f}% of space, so high spin is "
+                                 f"{'lighter' if float(h1['kg_per_kw']) < float(TS[('stampede', 'pumped_loop')]['kg_per_kw']) else 'heavier'} there too "
+                                 f"({float(h1['kg_per_kw']):.1f} vs {float(TS[('stampede', 'pumped_loop')]['kg_per_kw']):.1f}). "
                                  f"Hardware: {usd(float(ts5['hw_usd_per_kw']), True)}/kW vs {usd(float(pl5['hw_usd_per_kw']), True)} for a pumped loop.", False)], 9.5)
-    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Every option cools the chips directly; racks on the rim, spokes only. Low spin "
-                                 "keeps the whole spoke ≤ 0.1 g with 25 mm tubes; its larger rim keeps taller vanes stable, so it wins at 1 MW. Flooding: "
+    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Every option cools the chips directly; racks on the rim, spokes only; hub "
+                                 f"radius optimized per load (1 MW: ~{hubtxt(HUB_HI['stampede'], True)} m). Low spin keeps the whole spoke ≤ 0.1 g with 25 mm tubes. Flooding: "
                                  "Kutateladze and Wallis with g → ω²r, at 60% of the limit. ~10 m sealed tubes fit Starship and New Glenn fairings. "
                                  "Market: ABI Research (1.54 GW in orbit by 2035).", False)], 8, color="ACCENT3")
     return R
@@ -322,20 +352,22 @@ def v3i():
     rng = f"{r2(lo_pct):g}–{r2(hi_pct):g}%"
     R += set_text("v3i_title", [(f"Spinning data centers can use passive ammonia radiators that cost {rng} less", False)], 26)
     R += set_text("v3i_body", [
-        ("How: put the racks on the rim and spin at 2–6 rpm; the chips boil ammonia in ~10 m sealed tubes that radiate and return the liquid "
-         "with no pumps.\n", False),
-        ("Catch: at $500/kg only 500 kW still wins clearly (~15% cheaper); at 1 MW stable spin limits vane height, and despinning laser "
-         "crosslinks erases the 100 kW saving.\n", False),
+        ("How: put the racks on the rim, size the hub to the load and spin at 2–6 rpm; the chips boil ammonia in ~10 m sealed tubes that "
+         "radiate and return the liquid with no pumps.\n", False),
+        (f"Catch: at $500/kg it still wins {' and '.join(LBLS[c] for c in KEYS if ratio('high_spin', 500, c) < 0.9)} by ~15%; despinning laser "
+         "crosslinks cuts the 100 kW saving to ~5%.\n", False),
         ("Next: a tilted-tube flooding rig, then a turntable. Kill if a tube floods below ~1 kW.", False)], 14)
     R += set_text("v3i_n1", [(rng, True)], 30, color="ACCENT2")  # no minus sign: "−20–30%" wraps at 30 pt
     R += set_text("v3i_c1", [("lower installed cost at $100/kg launch", False)], 11, color="DARK1")
-    R += set_text("v3i_n2", [(npv(BP["NPV"], True), True)], 30, color="ACCENT2")
-    R += set_text("v3i_c2", [(f"NPV, better spin design per vehicle ({BP['Probability NPV > 0 (Monte Carlo)']} chance > 0)", False)], 11, color="DARK1")
+    best = HI if HIGH_EVERYWHERE else BP
+    R += set_text("v3i_n2", [(npv(best["NPV"], True), True)], 30, color="ACCENT2")
+    R += set_text("v3i_c2", [((f"NPV, high spin ({HI['Probability NPV > 0 (Monte Carlo)']} chance > 0)" if HIGH_EVERYWHERE else
+                               f"NPV, better spin design per vehicle ({BP['Probability NPV > 0 (Monte Carlo)']} chance > 0)"), False)], 11, color="DARK1")
     R += set_text("v3i_n3", [(str(FY_HI), True)], 30, color="ACCENT2")
     R += set_text("v3i_c3", [("first sales, high spin", False)], 11, color="DARK1")
     R += set_text("v3i_foot", [("Own analysis (space_tea, tea/space_radiators). Racks on the rim, spokes only; every option cools the chips directly; "
                                 "100 kW–1 MW loads; installed $/kW including launch, NOAK factory costs; best alternative = pumped ammonia loop or loop "
-                                f"heat pipes. High spin alone: {npv(HI['NPV'], True)} NPV; low spin alone: {npv(LO['NPV'], True)}.", False)], 8, color="ACCENT3")
+                                f"heat pipes; hub radius optimized per load. Low spin: {npv(LO['NPV'], True)} NPV.", False)], 8, color="ACCENT3")
     return R
 
 

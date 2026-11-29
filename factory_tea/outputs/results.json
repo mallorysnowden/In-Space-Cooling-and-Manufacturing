@@ -62,27 +62,27 @@
   },
   {
    "line": "space",
-   "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.1 m2 x 0.3 mm fin)",
+   "unit": "tube-fin element (6061-T6 19.05 x 1.25 mm x 11.9 m + 1.3 m2 x 0.3 mm fin)",
    "base_units_per_yr": 50000,
-   "raw_usd": 17.11,
-   "factory_cost_usd": 329.81,
-   "index_noak": 19.28,
-   "index_low_volume": 22.78,
-   "index_high_volume": 17.61,
-   "index_noak_dedicated_alone": 19.58,
-   "index_foak_production": 93.25,
-   "index_foak_incl_nre": 186.78,
-   "price_level_index_plus_25pct": 24.1,
+   "raw_usd": 18.01,
+   "factory_cost_usd": 345.48,
+   "index_noak": 19.19,
+   "index_low_volume": 22.51,
+   "index_high_volume": 17.6,
+   "index_noak_dedicated_alone": 19.47,
+   "index_foak_production": 89.59,
+   "index_foak_incl_nre": 178.44,
+   "price_level_index_plus_25pct": 23.98,
    "extrusion": "toll"
   }
  ],
  "space": {
-  "flight_usd_per_tube": 330,
-  "industrial_usd_per_tube": 162,
+  "flight_usd_per_tube": 345,
+  "industrial_usd_per_tube": 177,
   "flight_premium_usd_per_tube": 168,
-  "raw_usd_per_tube": 17.1,
-  "tubes_per_mw": 1448,
-  "usd_per_kw_at_design_tubes_per_mw": 478
+  "raw_usd_per_tube": 18.0,
+  "tubes_per_mw": 911,
+  "usd_per_kw_at_design_tubes_per_mw": 314
  },
  "extrusion": {
   "breakeven_t": 4239,

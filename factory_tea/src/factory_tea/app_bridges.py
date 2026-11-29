@@ -220,12 +220,13 @@ def glacier(ix: dict) -> dict:
 # ------------------------------------------------------------------------------------------------ space
 # space_tea (outputs/two_designs.csv), base $500/kg launch. Loads: 100 kW (early demo, Suncatcher-class), 500 kW
 # (next-generation satellite), 1 MW (upper-stage class, Stampede-like).
-# 29 Nov 2026 layout: compute on the rim, spokes only (no hub radiator), vane count set by passive spin stability.
+# 28 Nov 2026 layout: compute on the rim, spokes only (no hub radiator), vane count set by passive spin stability, hub radius
+# optimised per load (1 MW: 9 m).
 SPACE_A = {
-    "high_spin": {"tubes_per_mw": 1448, "our_scope_usd_kw_1mw": 817,
-                  "installed_usd_kw": {"100 kW": 5386, "500 kW": 3629, "1 MW": 4801}},
-    "low_spin": {"tubes_per_mw": 795, "our_scope_usd_kw_1mw": 601,
-                 "installed_usd_kw": {"100 kW": 6070, "500 kW": 4321, "1 MW": 4274}},
+    "high_spin": {"tubes_per_mw": 911, "our_scope_usd_kw_1mw": 586,
+                  "installed_usd_kw": {"100 kW": 5389, "500 kW": 3645, "1 MW": 3566}},
+    "low_spin": {"tubes_per_mw": 788, "our_scope_usd_kw_1mw": 613,
+                 "installed_usd_kw": {"100 kW": 6051, "500 kW": 4320, "1 MW": 4186}},
 }
 
 
