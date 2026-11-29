@@ -322,7 +322,7 @@ def alt_of(L, c):
 
 
 def launch_lbl(L):
-    return f"{usd(L, True, tilde=L == 3600)}/kg" + (" (Falcon 9)" if L == 3600 else "")
+    return f"{usd(L, True, tilde=L == 3600)}/kg" + {3600: " (Falcon 9)", 100: " (Starship Goal)"}.get(L, "")
 
 
 def v2i2():
@@ -349,7 +349,7 @@ def v2i2():
     R += set_text(tab, [("Thermosiphon installed $/kW ÷ best alternative's", True), (" (hardware + launch)", False)],
                   9, cell=(5, 0))
     for i, L in enumerate(LAUNCH, start=6):
-        R += cell(tab, i, 0, f"{launch_lbl(L).replace('/kg', '/kg launch')}", size=9.5, bold=True)
+        R += cell(tab, i, 0, launch_lbl(L).replace("/kg", "/kg launch"), size=9.5, bold=True)
         for j, c in enumerate(KEYS, start=1):
             R += cell(tab, i, j, f"{ratio('high_spin', L, c):.2f} ({alt_of(L, c)})", size=9.5, align="CENTER")
             R.append(fill(tab, i, j, "ACCENT4" if ratio("high_spin", L, c) < 1 else "ACCENT5"))

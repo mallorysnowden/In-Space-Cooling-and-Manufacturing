@@ -149,3 +149,6 @@ Rewritten to match the main "Project Siphon" deck's voice: spoken first person, 
 framing, "the monkey" for the hardest problem (flooding in a spun tube), "validate, cheapest first", plain names for
 abbreviations (PL / HP, 90th percentile), and a hand-off to the manufacturing pages. Numbers match the slides as they
 stand (rounded). Notes live only in the deck; the main deck was read, not changed.
+- 29 Nov: V2 in-space "Validate, cheapest first" card drops the parabolic flight: tilted-tube flooding rig → turntable →
+  in-orbit demo on a rideshare or hosted-payload flight (notes explain why: ~20 s of low g adds little once a turntable
+  sets the spin g-level). Builder also picks up Mallory's "(Starship Goal)" label on the $100/kg row.

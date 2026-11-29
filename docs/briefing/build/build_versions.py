@@ -123,7 +123,7 @@ s.table(f"{p}_tab", 36, 106, [170, 115, 115], [22, 24, 24, 24, 24, 24, 24],
 card(s, f"{p}_kill", 452, 106, 232, 86, "Kill if",
      "a spun test tube floods below ~1 kW (half the predicted 1.9 kW), or under a quarter of orbital compute can spin.", "ACCENT5", "ACCENT2")
 card(s, f"{p}_val", 452, 200, 232, 86, "Validate, cheapest first",
-     "Tilted-tube flooding rig → turntable → parabolic flight → rideshare demo.", "ACCENT6", "ACCENT1")
+     "Tilted-tube flooding rig → turntable → in-orbit demo on a rideshare or hosted-payload flight.", "ACCENT6", "ACCENT1")
 s.text(f"{p}_band", 36, 302, 648, 46, [("Both designs beat the incumbent at Starship prices. ", {"bold": True}),
         ("A vehicle limited to ~0.1 g waits until ~2037 and does not pay back within 15 years.", {})],
        size=11, fill="ACCENT4", kind="ROUND_RECTANGLE", valign="MIDDLE")
