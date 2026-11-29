@@ -119,3 +119,8 @@ Drawings and assumptions: `docs/briefing/figures/stow_1mw/`. Briefing deck is no
 How the 1 MW vehicle spins up (rim thrusters: hydrazine ~23 min / ~55 kg, or electric on its own power ~7 h / ~8 kg),
 what keeps the axis on the Sun (~0.5 N·m continuous; not in the model), what spin does and doesn't do for deployment and
 stiffness, and the deployment sequence. Own estimates; models unchanged. Briefing deck is now 34 pages.
+
+## Comparison deck, 29 Nov 2026: "Cheapest rival" row on the V2 in-space concept slide (`v2n`)
+Added a row to the alternatives table: the spun tube is compared with the cheaper of the two; the pumped loop is the
+cheaper one at 500 kW–1 MW up to ~$2,000/kg; loop heat pipes at 100 kW (every price) and at all sizes at Falcon 9 prices
+(launch_sweep.csv). To make room: cost row relabelled "500 kW, $500/kg"; the band under the table shortened to one line.
