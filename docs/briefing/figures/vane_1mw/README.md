@@ -8,8 +8,10 @@ an extruded land (land size is an assumed detail).
 Current page (5 panels): `python3 figs.py` → `e1_end.png`, `e2_side.png`, `e3_xsec.png`; `python3 three.py` →
 `e4_3d.png`, `e5_3d_solar.png`.
 
-Solar array (not in the model): ≈ 1.05 MWe at ~300 W/m² ≈ 3,500 m², drawn as a Sun-facing ring 22.5–40.3 m in radius,
-outside the rim as `viewfactor.py` assumes. At 3.8 rpm its edge sees ~0.65 g, above the 0.5 g the model allows.
+Solar array (not in the model): ≈ 1.05 MWe at ~300 W/m² ≈ 3,500 m², drawn as a Sun-facing disk 3–33.5 m in radius that
+shades the vanes (edge ~0.54 g at 3.8 rpm). A ring outside the rim (22.5–40.3 m) was drawn first. The shading disk caps the
+vanes' sun end: `array_cap_viewfactor.py` gives a vane view of space of 0.71 vs 0.88 uncapped (array back treated as a
+non-emitting blocker). The cost model still assumes the uncapped value.
 
 Earlier 3-panel version: `draw.py`, `iso.py`, `v1_end_view.png`, `v2_vane_side.png`, `v3_3d.png`.
 The PNGs were uploaded to Drive and link-shared so Slides could insert them.
