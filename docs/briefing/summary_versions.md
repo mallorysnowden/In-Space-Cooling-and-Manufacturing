@@ -119,3 +119,13 @@ Drawings and assumptions: `docs/briefing/figures/stow_1mw/`. Briefing deck is no
 How the 1 MW vehicle spins up (rim thrusters: hydrazine ~23 min / ~55 kg, or electric on its own power ~7 h / ~8 kg),
 what keeps the axis on the Sun (~0.5 N·m continuous; not in the model), what spin does and doesn't do for deployment and
 stiffness, and the deployment sequence. Own estimates; models unchanged. Briefing deck is now 34 pages.
+
+## Changed 29 Nov 2026: comparison deck V2 in-space slides tightened (`v2n_slide`, `v2i2_slide`)
+- "Concept and the alternatives": dropped the "Structural role" row (the band already covers it), shortened the band
+  and footnote, and tagged the incumbents in the header as PL (pumped ammonia loop) and HP (loop heat pipes).
+- "Design, business case and validation": high spin only. New 7 x 4 table, one column per load (100 kW / 500 kW / 1 MW):
+  spin, hub / rim radius, mass, then one "÷ best alternative" row per launch price ($100, $500, ~$3,500/kg Falcon 9),
+  each cell tagged with the cheaper incumbent (PL or HP) and shaded teal when the thermosiphon wins (8 of 9 cases;
+  the loss is 100 kW at Falcon 9 prices, 1.17). Legend below the table notes that low spin adds 0.04–0.23 to the ratios
+  without changing the picture. Business case moved into the band. Kill / validate cards narrowed to fit.
+- Builder: `build_space_summary.py` v2n()/v2i2() rewritten to match; structural change applied once by `levels/fix2.py`.

@@ -108,8 +108,8 @@ def set_text(oid, runs, size, color=None, cell=None):
     return out
 
 
-def cell(tab, r, c, text, size=10, bold=False, align=None):
-    out = set_text(tab, [(text, bold)], size, cell=(r, c))
+def cell(tab, r, c, text, size=10, bold=False, align=None, color=None):
+    out = set_text(tab, [(text, bold)], size, color=color, cell=(r, c))
     if align:
         out.append({"updateParagraphStyle": {"objectId": tab, "cellLocation": {"rowIndex": r, "columnIndex": c}, "textRange": {"type": "ALL"},
                                              "style": {"alignment": align}, "fields": "alignment"}})
@@ -281,24 +281,29 @@ def spc2(rounded):
 # ------------------------------------------------------------------ comparison deck: version 2 and 3
 def v2n():
     R = []
-    pl_lost = [1 / (1 - float(TS[(c, "pumped_loop")]["capacity_lost_eol"])) * 0 + float(TS[(c, "pumped_loop")]["capacity_lost_eol"]) for c in KEYS]
+    pl_lost = [float(TS[(c, "pumped_loop")]["capacity_lost_eol"]) for c in KEYS]
     tubes = sorted(int(TWO[("high_spin", 500, c)]["tubes_per_mw"]) for c in KEYS)
+    R += cell("v2n_tab", 0, 2, "Pumped NH₃ loop (PL)", size=8.5, bold=True, color="LIGHT1")
+    R += cell("v2n_tab", 0, 3, "Loop heat pipes (HP)", size=8.5, bold=True, color="LIGHT1")
     rows_ = [("Liquid moved by", f"spin ({span_rpm()}), no pumps", "pumps, accumulators", "capillary wicks"),
              ("Sealed units / MW", f"~{r2(tubes[0]):,}–{r2(tubes[-1]):,} tubes", "8 valved zones", f"~{r2(int(float(lh5['independent_units'])) * 2):,} loops"),
              ("One debris hit", "1 tube vents (~0.1%)", "valves shut a zone (~12%)", "1 loop lost (~0.3%)"),
              ("Lost in 5 yr (P90)", "<1%", f"~{min(pl_lost) * 100:.0f}–{max(pl_lost) * 100:.0f}%", "~2%"),
-             ("Structural role", "tubes are the spokes", "hinged wings, flex hoses", "hinged wings"),
              ("Installed, 500 kW, $500/kg", usd(float(ts5["usd_per_kw"]), True) + "/kW", usd(float(pl5["usd_per_kw"]), True) + "/kW",
               usd(float(lh5["usd_per_kw"]), True) + "/kW")]
+    last = len(rows_)
     for i, row in enumerate(rows_, start=1):
         for j, t in enumerate(row):
-            R += cell("v2n_tab", i, j, t, size=8.5, bold=(j == 0 or (i == 6 and j == 1)))
-    R += set_text("v2n_cap", [(f"Concept animation: sealed thermosiphon tubes double as tension spokes (~{r2(tubes[0]):,}–{r2(tubes[-1]):,} per MW)", False)], 8,
+            R += cell("v2n_tab", i, j, t, size=8.5, bold=(j == 0 or (i == last and j == 1)))
+    R += set_text("v2n_cap", [(f"Concept animation: sealed tubes double as tension spokes (~{r2(tubes[0]):,}–{r2(tubes[-1]):,} per MW)", False)], 8,
                   color="ACCENT3")
-    R += set_text("v2n_foot", [("Own analysis (space_tea): 500 kW, 5-yr life, 90th-percentile micrometeoroid margin; every option cools the chips directly; "
-                                "racks on the rim, spokes only; pumped loop ISS-style (2 loops × 4 valve-isolated zones). Mass at 500 kW: "
-                                f"{float(ts5['kg_per_kw']):.1f} (thermosiphon), {float(pl5['kg_per_kw']):.1f} (pumped loop), {float(lh5['kg_per_kw']):.1f} (heat pipes) kg/kW.",
-                                False)], 8, color="ACCENT3")
+    R += set_text("v2n_band", [("Dual purpose: ", True),
+                               ("the tubes run hub to rim in tension, so they are also the spokes (the model credits only ~0.75 kg/kW of lighter panels).\n", False),
+                               ("Fails gracefully: ", True),
+                               ("a debris hole vents one sealed tube (~0.1 kg of ammonia); the rest keep working, with no valves.", False)], 8.5)
+    R += set_text("v2n_foot", [("Own analysis (space_tea): 500 kW, 5-yr life, 90th-percentile micrometeoroid margin; chips cooled directly; pumped loop "
+                                f"ISS-style (2 loops × 4 valved zones). Mass: {float(ts5['kg_per_kw']):.1f} / {float(pl5['kg_per_kw']):.1f} / "
+                                f"{float(lh5['kg_per_kw']):.1f} kg/kW (thermosiphon / PL / HP).", False)], 8, color="ACCENT3")
     return R
 
 
@@ -307,42 +312,58 @@ def span_rpm():
     return f"{float(f'{lo_rpm:.1g}'):g}–{float(f'{hi_rpm:.1g}'):g} rpm"
 
 
+LAUNCH = (100, 500, 3600)
+
+
+def alt_of(L, c):
+    """Cheaper incumbent at this launch price and load: PL = pumped ammonia loop, HP = loop heat pipes."""
+    s = SWEEP[(L, c)]
+    return "PL" if float(s["pumped_loop_usd_per_kw"]) < float(s["lhp_usd_per_kw"]) else "HP"
+
+
+def launch_lbl(L):
+    return f"{usd(L, True, tilde=L == 3600)}/kg" + (" (Falcon 9)" if L == 3600 else "")
+
+
 def v2i2():
+    """High spin only: one column per load, one cost-ratio row per launch price (table v2i2_tab is 7 x 4)."""
     R = []
     tab = "v2i2_tab"
-    R += set_text("v2i2_title", [("With the hub sized per load, high spin beats low spin at every size and pays back" if HIGH_EVERYWHERE else
-                                  "Two spin rates bound the design; using each where it is cheaper pays back", False)], 26)
-    body = [("Spin; hub / rim radius", f"{rpm(float(h1['rpm']), True)}; {hub_rim(h1, True)}", f"{rpm(float(l1['rpm']), True)}; {hub_rim(l1, True)}"),
-            ("Mass", f"{float(h1['kg_per_kw']):.1f} kg/kW", f"{float(l1['kg_per_kw']):.1f} kg/kW"),
-            ("÷ best alt., 1 MW, $100 / $500 per kg", f"{ratio('high_spin', 100, 'stampede'):.2f} / {ratio('high_spin', 500, 'stampede'):.2f}",
-             f"{ratio('low_spin', 100, 'stampede'):.2f} / {ratio('low_spin', 500, 'stampede'):.2f}"),
-            ("÷ best alt., $100/kg: 100 kW / 500 kW", f"{ratio('high_spin', 100, 'suncatcher'):.2f} / {ratio('high_spin', 100, 'mid500'):.2f}",
-             f"{ratio('low_spin', 100, 'suncatcher'):.2f} / {ratio('low_spin', 100, 'mid500'):.2f}"),
-            ("NPV, chance NPV > 0", f"{npv(HI['NPV'], True)}, {HI['Probability NPV > 0 (Monte Carlo)']}",
-             f"{npv(LO['NPV'], True)}, {LO['Probability NPV > 0 (Monte Carlo)']}"),
-            ("Revenue in 2041", usd(money_m(HI["Revenue in final year"]), True) + "M", usd(money_m(LO["Revenue in final year"]), True) + "M"),
-            ("First sales", str(FY_HI), str(FY_LO))]
-    for i, (a, b, c) in enumerate(body, start=1):
-        R += cell(tab, i, 0, a, size=9.5, bold=True)
-        R += cell(tab, i, 1, b, size=9.5)
-        R += cell(tab, i, 2, c, size=9.5)
-    R.append(fill(tab, 5, 1, "LIGHT1"))
-    R.append(fill(tab, 5, 2, "LIGHT1"))
+    hs = {c: TWO[("high_spin", 500, c)] for c in KEYS}
+    wins = sum(ratio("high_spin", L, c) < 1 for L in LAUNCH for c in KEYS)
+    R += set_text("v2i2_title", [(f"High spin with the hub sized per load beats the best alternative in {wins} of {len(LAUNCH) * len(KEYS)} cases "
+                                  "and pays back", False)], 26)
+    R += cell(tab, 0, 0, "High spin", size=9.5, bold=True, color="LIGHT1")
+    for j, c in enumerate(KEYS, start=1):
+        R += cell(tab, 0, j, LBLS[c], size=9.5, bold=True, align="CENTER", color="LIGHT1")
+    body = [("Spin", [rpm(float(hs[c]["rpm"]), True) for c in KEYS]),
+            ("Hub / rim radius", [hub_rim(hs[c], True) for c in KEYS]),
+            ("Mass", [f"{float(hs[c]['kg_per_kw']):.1f} kg/kW" for c in KEYS])]
+    body += [(f"÷ best alt., {launch_lbl(L)}", [f"{ratio('high_spin', L, c):.2f} ({alt_of(L, c)})" for c in KEYS]) for L in LAUNCH]
+    for i, (lbl, vals) in enumerate(body, start=1):
+        R += cell(tab, i, 0, lbl, size=9.5, bold=True)
+        for j, v in enumerate(vals, start=1):
+            R += cell(tab, i, j, v, size=9.5, align="CENTER")
+    for i, L in enumerate(LAUNCH, start=4):
+        for j, c in enumerate(KEYS, start=1):
+            R.append(fill(tab, i, j, "ACCENT4" if ratio("high_spin", L, c) < 1 else "ACCENT5"))
+    d = [ratio("low_spin", L, c) - ratio("high_spin", L, c) for L in LAUNCH for c in KEYS]
+    R += set_text("v2i2_leg", [("Best alt. = the cheaper of ", False), ("PL", True), (" (pumped ammonia loop) and ", False), ("HP", True),
+                               (" (loop heat pipes); ratio = installed cost with launch ÷ that option; teal = thermosiphon cheaper. "
+                                f"Lower spin (~2 rpm) adds {min(d):.2f}–{max(d):.2f} to the ratios: the exact numbers shift, the picture does not.", False)],
+                    8, color="ACCENT3")
     pred = float(ts5["kw_per_tube"]) / 0.6
     R += set_text("v2i2_kill", [("Kill if\n", True), (f"a spun test tube floods below ~1 kW (half the predicted ~{round(pred)} kW), or under a quarter of "
                                                      "orbital compute can spin.", False)], 10)
     R[-2]["updateTextStyle"]["style"]["foregroundColor"] = {"opaqueColor": {"themeColor": "DARK1"}}
-    R += set_text("v2i2_band", [("Mass: ", True),
-                                (f"at 500 kW the thermosiphon is lighter than a pumped loop ({float(ts5['kg_per_kw']):.1f} vs {float(pl5['kg_per_kw']):.1f} kg/kW; heat pipes "
-                                 f"{float(lh5['kg_per_kw']):.1f}). At 1 MW a ~{hubtxt(HUB_HI['stampede'], True)} m hub lets {int(h1['n_vanes'])} tall vanes see "
-                                 f"{float(h1['view_spoke']) * 100:.0f}% of space, so high spin is "
-                                 f"{'lighter' if float(h1['kg_per_kw']) < float(TS[('stampede', 'pumped_loop')]['kg_per_kw']) else 'heavier'} there too "
-                                 f"({float(h1['kg_per_kw']):.1f} vs {float(TS[('stampede', 'pumped_loop')]['kg_per_kw']):.1f}). "
-                                 f"Hardware: {usd(float(ts5['hw_usd_per_kw']), True)}/kW vs {usd(float(pl5['hw_usd_per_kw']), True)} for a pumped loop.", False)], 9.5)
-    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Every option cools the chips directly; racks on the rim, spokes only; hub "
-                                 f"radius optimized per load (1 MW: ~{hubtxt(HUB_HI['stampede'], True)} m). Low spin keeps the whole spoke ≤ 0.1 g with 25 mm tubes. Flooding: "
-                                 "Kutateladze and Wallis with g → ω²r, at 60% of the limit. ~10 m sealed tubes fit Starship and New Glenn fairings. "
-                                 "Market: ABI Research (1.54 GW in orbit by 2035).", False)], 8, color="ACCENT3")
+    R += set_text("v2i2_band", [("Pays back: ", True),
+                                (f"{npv(HI['NPV'], True)} NPV ({HI['Probability NPV > 0 (Monte Carlo)']} chance > 0), first sales {FY_HI}, "
+                                 f"{usd(money_m(HI['Revenue in final year']), True)}M revenue in 2041. The edge is hardware cost "
+                                 f"({usd(float(ts5['hw_usd_per_kw']), True)}/kW vs {usd(float(pl5['hw_usd_per_kw']), True)} for a pumped loop at 500 kW), "
+                                 "more than mass.", False)], 9.5)
+    R += set_text("v2i2_foot", [("Own analysis (space_tea, tea/space_radiators). Chips cooled directly; racks on the rim; hub radius optimized per load. "
+                                 "Flooding: Kutateladze and Wallis with g → ω²r, at 60% of the limit. Market: ABI Research (1.54 GW in orbit by 2035).",
+                                 False)], 8, color="ACCENT3")
     return R
 
 
