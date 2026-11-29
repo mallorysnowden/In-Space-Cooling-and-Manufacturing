@@ -162,3 +162,6 @@ beside the table plus full-width Validate and Pays-back strips. Pays back update
 (`space_tea/studies/pumped_loop_only/run.py` → `results/space_radiators_pl_only/`: NPV $108.9M, 75% > 0, revenue
 $411.9M in 2041; shown rounded as +$100M, 75%, ~$400M). Speaker notes on the copy updated to match. Requests:
 `docs/briefing/build/main_deck/s22_pumped_loop_only.py`.
+- 29 Nov: main-deck slide 22 (now titled "Case Studies") gets a "Market takeaway" stack in the right column:
+  3 GW/yr of orbital compute by 2041 → × ~29% could spin → × 40% we win → ≈ 12% effective capture (~350 MW/yr,
+  ~$400M revenue in 2041), plus a matching speaker-notes paragraph. Requests: `docs/briefing/build/main_deck/s22_market_funnel.py`.
